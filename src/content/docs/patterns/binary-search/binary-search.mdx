@@ -1,0 +1,73 @@
+---
+title: Binary Search
+description: Find a target in a sorted array in O(log n), or report that it is missing.
+difficulty: Easy
+leetcode: 704
+leetcodeSlug: binary-search
+time: O(log n)
+space: O(1)
+sidebar:
+  order: 1
+---
+
+import Solution from '@components/Solution.astro';
+
+## The problem
+
+You get an array of integers sorted in ascending order (all distinct) and a target.
+Return the index of the target, or `-1` if it is not there. It must run in O(log n).
+
+```text
+nums = [-1, 0, 3, 5, 9, 12], target = 9   ->   4      (nums[4] = 9)
+nums = [-1, 0, 3, 5, 9, 12], target = 2   ->   -1     (2 is not in the array)
+```
+
+## Key insight
+
+Scanning from the left is O(n) and ignores the one thing you were given: the array is
+sorted. Look at the middle element. If it is smaller than the target, the target and
+everything to the left of the middle are ruled out. If it is larger, the middle and
+everything to its right are ruled out. Each step throws away half the candidates, so
+you need about log2(n) steps.
+
+Keep an inclusive range `[lo, hi]` of positions that could still hold the target. When
+`lo > hi` the range is empty and the target is not present.
+
+<Solution />
+
+## Complexity
+
+- **Time: O(log n)** — the range halves every iteration, so at most about log2(n) + 1 iterations.
+- **Space: O(1)** — three integers, no extra structures.
+
+## Watch out for
+
+- **`while lo <= hi`, not `<`.** With `<`, a one-element range `lo == hi` is never
+  checked and you miss targets like `[5]` with target 5.
+- **Always move past `mid`.** `lo = mid + 1` and `hi = mid - 1`. Writing `lo = mid` can
+  loop forever on two elements.
+- **Compute `mid = lo + (hi - lo) / 2`.** `(lo + hi) / 2` can overflow `int` in Java.
+  It is harmless in Python and TypeScript, but one habit works everywhere.
+- **Empty array.** `hi = -1` makes the loop skip, and you correctly return `-1`.
+
+## Variations
+
+### Search Insert Position (LeetCode 35)
+
+Return the index where the target is, or where it would be inserted to keep the array
+sorted. **The trick:** use the "first index with `nums[i] >= target`" form with
+`lo < hi`, `hi = n` and `hi = mid` on a hit. The answer is `lo` when the loop ends.
+
+### First Bad Version (LeetCode 278)
+
+Versions go good, good, bad, bad, ...; find the first bad one using as few calls to
+`isBadVersion` as possible. **The trick:** binary search on a monotonic yes/no test. If
+`mid` is bad, the answer is `mid` or earlier (`hi = mid`); otherwise it is later
+(`lo = mid + 1`).
+
+### Koko Eating Bananas (LeetCode 875)
+
+Find the slowest eating speed that finishes all piles within `h` hours. **The trick:**
+binary search on the answer. Search speeds from 1 to the biggest pile; for a guess, the
+hours needed is the sum of `ceil(pile / speed)`. A faster speed never takes more hours,
+so the test is monotonic. O(n log max).

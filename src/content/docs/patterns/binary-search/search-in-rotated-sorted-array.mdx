@@ -1,0 +1,75 @@
+---
+title: Search in Rotated Sorted Array
+description: Find a target in a sorted array that was rotated at an unknown pivot, in O(log n).
+difficulty: Medium
+leetcode: 33
+leetcodeSlug: search-in-rotated-sorted-array
+time: O(log n)
+space: O(1)
+sidebar:
+  order: 2
+---
+
+import Solution from '@components/Solution.astro';
+
+## The problem
+
+A sorted array of distinct integers was rotated at some unknown position, so
+`[0, 1, 2, 4, 5, 6, 7]` might become `[4, 5, 6, 7, 0, 1, 2]`. Given the rotated array
+and a target, return the target's index, or `-1`. It must run in O(log n).
+
+```text
+nums = [4, 5, 6, 7, 0, 1, 2], target = 0   ->   4
+nums = [4, 5, 6, 7, 0, 1, 2], target = 3   ->   -1
+```
+
+## Key insight
+
+The whole array is not sorted, so you cannot just compare the middle to the target and
+pick a side. But the rotation point lies in only one of the two halves, so **at least
+one half around `mid` is always fully sorted**.
+
+At each step, find the sorted half. If `nums[lo] <= nums[mid]`, the left half
+`[lo, mid]` is sorted; otherwise the right half `[mid, hi]` is. Then check whether the
+target lies inside that sorted half's value range. If so, search it; if not, the target
+can only be in the other half. Either way you discard half the array, in one pass.
+
+<Solution />
+
+## Complexity
+
+- **Time: O(log n)** — each iteration discards half of the range; no pivot-finding pre-pass is needed.
+- **Space: O(1)** — only `lo`, `hi` and `mid`.
+
+## Watch out for
+
+- **`<=` in `nums[lo] <= nums[mid]`.** When `lo == mid` (a one- or two-element range),
+  the left "half" is a single element and counts as sorted. Using `<` sends `[3, 1]`
+  with target 1 down the wrong branch.
+- **Strict on the `mid` side of the range check.** You already tested `nums[mid]`, so
+  use `target < nums[mid]` (left) and `nums[mid] < target` (right). The other end of
+  the range is inclusive.
+- **Distinct values only.** Duplicates break the "which half is sorted" test (see
+  Variations).
+
+## Variations
+
+### Find Minimum in Rotated Sorted Array (LeetCode 153)
+
+Return the smallest element of a rotated sorted array of distinct values. **The trick:**
+compare `nums[mid]` with `nums[hi]`. If `nums[mid] > nums[hi]`, the minimum is to the
+right (`lo = mid + 1`); otherwise it is at `mid` or left (`hi = mid`). Stop when
+`lo == hi`.
+
+### Search in Rotated Sorted Array II (LeetCode 81)
+
+Same problem, but values may repeat, and you only return whether the target exists.
+**The trick:** when `nums[lo] == nums[mid] == nums[hi]` you cannot tell which half is
+sorted, so shrink both ends by one. That makes the worst case O(n), for example on
+all-equal arrays.
+
+### Find First and Last Position of Element in Sorted Array (LeetCode 34)
+
+Return the first and last index of the target in a sorted array with duplicates.
+**The trick:** run the "first index with `nums[i] >= x`" binary search twice, for
+`target` and for `target + 1`. The range is `[first, second - 1]`.
