@@ -1,0 +1,70 @@
+---
+title: Number of Islands
+description: Count the groups of connected land cells in a grid of land and water.
+difficulty: Medium
+leetcode: 200
+leetcodeSlug: number-of-islands
+time: O(m·n)
+space: O(m·n)
+sidebar:
+  order: 1
+---
+
+import Solution from '@components/Solution.astro';
+
+## The problem
+
+You get a grid of `"1"` (land) and `"0"` (water). An island is a group of land cells
+linked up, down, left or right (not diagonally). Return how many islands there are.
+
+```text
+11000
+11000      ->   3
+00100
+00011
+```
+
+## Key insight
+
+Scan every cell. When you hit land you haven't seen, that is a **new island**, so add 1.
+Then immediately **flood fill** from that cell: visit every land cell connected to it so
+you never count the same island twice.
+
+The grid is an implicit graph: each cell's neighbors are the 4 cells around it. To avoid a
+separate visited set, overwrite visited land with `"0"` ("sink" it). The solution is DFS
+with recursion. DFS can go as deep as the island is big, so a 300x300 all-land grid can
+overflow the stack (Python's default limit is about 1000). The fix is the same idea with
+an explicit stack, or BFS with a queue. Mention this in the interview.
+
+<Solution />
+
+## Complexity
+
+- **Time: O(m·n)** — the scan touches each cell once, and each land cell is sunk (visited) once.
+- **Space: O(m·n)** — worst case the recursion stack holds every cell (all land). No extra visited set.
+
+## Watch out for
+
+- **Bounds check first.** Test `r`, `c` are inside the grid before reading `grid[r][c]`.
+- **Mutating the input.** Sinking cells destroys the grid. If the interviewer says not to,
+  use a `visited` set (O(m·n) extra space) or restore the cells afterwards.
+- **Characters, not numbers.** LeetCode gives `"1"` strings (`'1'` chars in Java). Comparing to `1` is a classic bug.
+- **Diagonals don't connect.** Only 4 directions.
+
+## Variations
+
+### Max Area of Island (LeetCode 695)
+
+Return the size of the largest island. **The trick:** make the flood fill return the
+number of cells it sank (1 plus the sum of the four recursive calls) and track the maximum.
+
+### Surrounded Regions (LeetCode 130)
+
+Flip every `O` region fully enclosed by `X`. **The trick:** work backwards. Flood fill
+from the `O` cells on the border and mark them safe; everything unmarked is enclosed and
+gets flipped.
+
+### Number of Provinces (LeetCode 547)
+
+The input is an adjacency matrix of cities, not a grid. **The trick:** the same "count
+components" loop. For each unvisited city, DFS through everything it connects to and add 1.

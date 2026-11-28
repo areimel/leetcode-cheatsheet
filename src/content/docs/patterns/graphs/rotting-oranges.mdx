@@ -1,0 +1,66 @@
+---
+title: Rotting Oranges
+description: Find how many minutes until every fresh orange in a grid has rotted, or report that some never will.
+difficulty: Medium
+leetcode: 994
+leetcodeSlug: rotting-oranges
+time: O(m·n)
+space: O(m·n)
+sidebar:
+  order: 4
+---
+
+import Solution from '@components/Solution.astro';
+
+## The problem
+
+A grid holds `0` (empty), `1` (fresh orange) and `2` (rotten orange). Each minute, every
+fresh orange next to a rotten one (up, down, left, right) becomes rotten. Return the
+minutes until no fresh orange is left, or `-1` if that never happens.
+
+```text
+2 1 1
+1 1 0     ->   4
+0 1 1
+```
+
+## Key insight
+
+Rot spreads outward from **all rotten oranges at the same time**, one step per minute.
+That is BFS where each level is a minute. Because several oranges start rotten, put **all
+of them in the queue at the start** (multi-source BFS) instead of running one BFS per source.
+
+Count the fresh oranges first. Process the queue one level at a time; each level that
+turns something rotten costs 1 minute. Every time a fresh orange rots, decrement the
+count. At the end, a nonzero count means some orange was unreachable, so return `-1`.
+
+<Solution />
+
+## Complexity
+
+- **Time: O(m·n)** — each cell is queued at most once and checked a constant number of times.
+- **Space: O(m·n)** — the queue can hold a large part of the grid. The grid is updated in place.
+
+## Watch out for
+
+- **Off-by-one on minutes.** Stop the loop as soon as no fresh oranges remain. Otherwise a
+  final level that rots nothing adds an extra minute. The loop condition `queue and fresh`
+  handles this, and it also makes "no fresh oranges at all" return 0.
+- **Mark rotten when you enqueue**, not when you pop. Otherwise the same orange is queued
+  by several neighbors.
+- **Two different failure answers.** No fresh oranges means `0`; fresh oranges that can't
+  be reached (blocked by empty cells, or no rotten source) means `-1`.
+- **Process by level.** Take `len(queue)` items per minute; don't mix levels.
+
+## Variations
+
+### 01 Matrix (LeetCode 542)
+
+For each cell, find the distance to the nearest `0`. **The trick:** multi-source BFS
+again. Enqueue every `0` at distance 0 and let the distances spread outward.
+
+### Shortest Path in Binary Matrix (LeetCode 1091)
+
+Shortest path from top-left to bottom-right through `0` cells, moving in 8 directions.
+**The trick:** plain single-source BFS with 8 neighbors. The BFS level is the path
+length, so return it the first time you reach the goal.
