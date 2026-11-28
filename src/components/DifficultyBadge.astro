@@ -1,0 +1,13 @@
+---
+import { Badge } from '@astrojs/starlight/components';
+import type { Difficulty } from '@lib/problems';
+
+interface Props {
+	difficulty: Difficulty;
+}
+
+const VARIANTS = { Easy: 'success', Medium: 'caution', Hard: 'danger' } as const;
+const { difficulty } = Astro.props;
+---
+
+<Badge text={difficulty} variant={VARIANTS[difficulty]} />

@@ -29,6 +29,7 @@ src/content/docs/patterns/<pattern>/index.md    pattern intro
 src/content/docs/patterns/<pattern>/<slug>.mdx  one article per problem
 src/content/docs/reference/      pattern-cheatsheet.md, big-o.md
 src/components/Solution.astro    reveal + language tabs; reads solutions/<slug>/
+src/components/DifficultyBadge.astro  Easy/Medium/Hard badge (use this everywhere a difficulty is shown)
 src/components/ProblemMeta.astro difficulty, LeetCode link, complexity, progress toggle
 src/components/PageTitle.astro   Starlight override: title + ProblemMeta on problem pages
 src/components/Sidebar.astro     Starlight override: sidebar + done-ticks script
