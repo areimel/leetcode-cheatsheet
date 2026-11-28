@@ -7,7 +7,9 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "verify": "node scripts/verify.mjs",
+    "check-content": "node scripts/check-content.mjs"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.43.2",

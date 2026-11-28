@@ -1,25 +1,26 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import { PATTERNS } from './src/lib/patterns.mjs';
 
 // https://astro.build/config
 export default defineConfig({
 	integrations: [
 		starlight({
-			title: 'My Docs',
-			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/withastro/starlight' }],
+			title: 'LeetCode Cheatsheet',
+			description: '50 common interview problems, organized by pattern.',
+			components: {
+				PageTitle: './src/components/PageTitle.astro',
+				Sidebar: './src/components/Sidebar.astro',
+			},
 			sidebar: [
-				{
-					label: 'Guides',
-					items: [
-						// Each item here is one entry in the navigation menu.
-						{ label: 'Example Guide', slug: 'guides/example' },
-					],
-				},
-				{
-					label: 'Reference',
-					items: [{ autogenerate: { directory: 'reference' } }],
-				},
+				{ label: 'Home', link: '/' },
+				{ label: 'Reference', items: [{ autogenerate: { directory: 'reference' } }] },
+				...PATTERNS.map(({ slug, label }) => ({
+					label,
+					collapsed: true,
+					items: [{ autogenerate: { directory: `patterns/${slug}` } }],
+				})),
 			],
 		}),
 	],
