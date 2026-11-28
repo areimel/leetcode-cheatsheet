@@ -81,7 +81,7 @@ Java primitive arrays use dual-pivot quicksort, which is not stable. Stability d
 | Topological sort | O(V + E) | O(V) | Kahn's algorithm (queue) or DFS |
 | Dijkstra (binary heap) | O((V + E) log V) | O(V + E) | Non-negative weights only |
 | Binary search | O(log n) | O(1) iterative | O(log n) space if recursive |
-| Tree traversal | O(n) | O(h) | h is height: O(log n) balanced, O(n) skewed |
+| Tree traversal (DFS) | O(n) | O(h) | h is height: O(log n) balanced, O(n) skewed |
 
 ## Language built-ins that bite
 

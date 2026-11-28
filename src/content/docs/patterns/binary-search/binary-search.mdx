@@ -25,8 +25,8 @@ nums = [-1, 0, 3, 5, 9, 12], target = 2   ->   -1     (2 is not in the array)
 ## Key insight
 
 Scanning from the left is O(n) and ignores the one thing you were given: the array is
-sorted. Look at the middle element. If it is smaller than the target, the target and
-everything to the left of the middle are ruled out. If it is larger, the middle and
+sorted. Look at the middle element. If it is smaller than the target, the middle and
+everything to its left are ruled out. If it is larger, the middle and
 everything to its right are ruled out. Each step throws away half the candidates, so
 you need about log2(n) steps.
 

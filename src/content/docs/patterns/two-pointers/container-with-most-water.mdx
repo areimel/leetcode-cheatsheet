@@ -30,10 +30,9 @@ Brute force tries every pair: O(n²). Start instead with the widest container, t
 ends, and ask how to find something better.
 
 Moving a pointer inward makes the width smaller. So the area can only grow if the
-**shorter** wall gets taller. The taller wall is not the limit: keeping it and moving
-the other pointer can never beat the current area for that shorter wall, because width
-shrinks and the height is still capped by the same short wall. So the shorter wall's
-pointer can be discarded safely. Move it inward, track the best area, and repeat until
+**shorter** wall gets taller. Every other container that keeps the shorter wall is
+narrower and still capped by that same short height, so none of them can beat the
+current area. So the shorter wall's pointer can be discarded safely. Move it inward, track the best area, and repeat until
 the pointers meet.
 
 <Solution />

@@ -65,4 +65,4 @@ then move `prev` to `first`.
 
 Rotate the list right by `k` places. **The trick:** find the length and tail, reduce `k`
 modulo the length, link the tail to the head to make a ring, then break it at the right
-spot: `length - k` steps from the head.
+spot: the new head is `length - k` steps from the old head, so cut just before it.

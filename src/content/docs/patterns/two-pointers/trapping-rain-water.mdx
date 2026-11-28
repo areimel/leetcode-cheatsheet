@@ -49,8 +49,8 @@ tall (the bar under the other pointer), so the lower of the two walls is known. 
 
 - **Update the max before computing water.** If the current bar is a new max, the
   water above it is 0, and `max - height` gives exactly that.
-- **Move the shorter side.** Moving the taller one uses a bound that might be too high
-  for the other side.
+- **Move the shorter side.** If you move the taller side, its own running max may be
+  higher than the real limit, which is the lower wall on the other side.
 - **Empty and tiny inputs.** `[]`, one bar, or strictly rising or falling bars trap
   nothing. The loop returns 0 for all of them.
 

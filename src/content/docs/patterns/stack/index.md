@@ -31,7 +31,7 @@ for item in items:
 return not stack                  # nothing left unmatched
 
 # Monotonic stack: indices whose answer is still unknown.
-stack = []                        # values at these indices stay decreasing
+stack = []                        # values at these indices never increase
 for i, x in enumerate(nums):
     while stack and nums[stack[-1]] < x:   # x is the answer for them
         j = stack.pop()

@@ -45,7 +45,8 @@ costs O(log k), not O(log n).
   can throw away, which is the smallest of the keepers.
 - **Duplicates count.** In `[5, 5, 5, 1]` with `k = 3` the answer is 5. Don't dedupe.
 - **Quickselect is the other answer.** It averages O(n) time and O(1) extra space, but the
-  worst case is O(n²) without random pivots, and it modifies the input. Mention it, then
+  worst case is O(n²) (random pivots make it unlikely, not impossible), and it modifies
+  the input. Mention it, then
   code the heap unless asked.
 - **JS/TS interviews.** There is no built-in heap. Say you will assume a heap helper
   exists (LeetCode gives you `MinPriorityQueue`) and offer to implement it.

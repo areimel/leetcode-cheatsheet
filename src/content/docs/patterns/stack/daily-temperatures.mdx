@@ -31,8 +31,8 @@ sequence like `[90, 80, 70, ...]`. The waste is that many days are waiting for t
 warmer day, and we rescan for each.
 
 Flip the view: walk left to right and keep a stack of **indices of days that are still
-waiting**. Their temperatures are always decreasing from bottom to top, because a warmer
-day would have resolved the colder ones. When today is warmer than the day on top, that
+waiting**. Their temperatures never increase from bottom to top, because a warmer day
+would have resolved the colder ones. When today is warmer than the day on top, that
 day's wait is over: pop it and record `i - j`. Keep popping while today beats the top,
 then push today.
 
