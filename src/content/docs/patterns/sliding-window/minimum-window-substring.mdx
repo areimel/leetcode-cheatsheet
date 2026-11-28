@@ -1,0 +1,71 @@
+---
+title: Minimum Window Substring
+description: Find the shortest substring of s that contains every character of t, counting duplicates.
+difficulty: Hard
+leetcode: 76
+leetcodeSlug: minimum-window-substring
+time: O(m + n)
+space: O(k)
+sidebar:
+  order: 3
+---
+
+import Solution from '@components/Solution.astro';
+
+## The problem
+
+You get strings `s` and `t`. Return the shortest substring of `s` that contains every
+character of `t`, including repeats (if `t` has two `A`s, the window needs two). Return
+`""` if no such substring exists.
+
+```text
+s = "ADOBECODEBANC", t = "ABC"   ->   "BANC"
+```
+
+## Key insight
+
+Brute force checks every substring of `s`, which is O(m² · n) or worse. Instead, slide a
+window and track **what is still missing**.
+
+Keep a `need` count per character (start with the counts in `t`) and a single number
+`missing`, the count of required characters not yet covered. Expanding `right` over a
+needed character lowers `missing`. When `missing` hits 0 the window is valid, so shrink
+from the left: drop surplus characters (their `need` is negative) for free, record the
+window, then drop one required character to make it invalid and keep expanding. The
+single `missing` counter avoids re-comparing two maps at every step.
+
+<Solution />
+
+## Complexity
+
+- **Time: O(m + n)** — `m = len(s)`, `n = len(t)`. Building `need` is O(n). Then `right`
+  and `left` each move forward at most m times.
+- **Space: O(k)** — the count table, where `k` is the number of distinct characters.
+
+## Watch out for
+
+- **Duplicates in `t` matter.** Track counts, not a set. `t = "aa"` needs two `a`s.
+- **Decrement `need` for every character**, even ones not in `t`. They go negative, which
+  is how the shrink loop recognizes surplus. Only decrement `missing` when `need` was
+  positive before the decrement.
+- **Return `""` when nothing fits**, and take the substring only after the loop, using the
+  saved start and length.
+
+## Variations
+
+### Find All Anagrams in a String (LeetCode 438)
+
+Return every start index where `s` has an anagram of `p`. **The trick:** a fixed-size
+window of `len(p)` with a character count. Slide it and compare counts (or keep a
+single matched counter like `missing`).
+
+### Permutation in String (LeetCode 567)
+
+Same fixed-size window, but only ask "does any window match?" **The trick:** stop at the
+first window where the counts equal those of `s1`.
+
+### Substring with Concatenation of All Words (LeetCode 30)
+
+Find where `s` is a concatenation of all given equal-length words. **The trick:** slide
+over word-sized steps instead of characters, one pass for each offset `0..wordLen-1`,
+with a word-count map playing the role of `need`.

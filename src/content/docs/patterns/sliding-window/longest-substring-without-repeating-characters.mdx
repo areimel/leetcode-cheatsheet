@@ -1,0 +1,70 @@
+---
+title: Longest Substring Without Repeating Characters
+description: Find the length of the longest substring of a string that has no repeated character.
+difficulty: Medium
+leetcode: 3
+leetcodeSlug: longest-substring-without-repeating-characters
+time: O(n)
+space: O(k)
+sidebar:
+  order: 2
+---
+
+import Solution from '@components/Solution.astro';
+
+## The problem
+
+Given a string, return the length of its longest **substring** (contiguous, not a
+subsequence) in which every character is distinct.
+
+```text
+s = "abcabcbb"   ->   3      ("abc")
+```
+
+## Key insight
+
+Brute force checks every substring for duplicates, which is O(n²) or worse. The waste is
+that when you extend a valid substring by one character, almost everything is already
+known to be unique.
+
+Use a window `[left, right]` that is always duplicate-free. Move `right` one step at a
+time. If the new character already appeared **inside the window**, the window is broken,
+so move `left` to just after that earlier copy. Storing each character's last index in a
+map lets `left` jump in one step instead of shrinking one character at a time.
+
+<Solution />
+
+## Complexity
+
+- **Time: O(n)** — `right` visits each character once, and `left` only moves forward.
+- **Space: O(k)** — the map holds at most one entry per distinct character, where `k` is
+  the alphabet size (at most `n`).
+
+## Watch out for
+
+- **Only react to duplicates inside the window.** In `"abba"`, when the final `a` arrives
+  its old index 0 is already left of `left`. Without the `>= left` check, `left` jumps
+  backwards and the answer comes out as 3 instead of 2.
+- **Window length is `right - left + 1`.** Off-by-one here is the most common slip.
+- **The empty string returns 0.** The loop never runs, so `best` stays 0. No special
+  case needed.
+
+## Variations
+
+### Longest Repeating Character Replacement (LeetCode 424)
+
+Replace at most `k` characters to get the longest run of one letter. **The trick:** a
+window is valid when `window size - count of its most frequent char <= k`. Keep a
+frequency count and shrink only when that fails.
+
+### Permutation in String (LeetCode 567)
+
+Does `s2` contain a permutation of `s1`? **The trick:** a fixed-size window of length
+`len(s1)` with a letter-count comparison. Slide it one step at a time, adding the new
+character and removing the old one.
+
+### Minimum Size Subarray Sum (LeetCode 209)
+
+Shortest subarray of positive numbers with sum at least `target`. **The trick:** grow
+`right`, and while the sum is big enough, record the length and shrink `left`. This
+works because all numbers are positive.
