@@ -1,0 +1,72 @@
+---
+title: Implement Trie (Prefix Tree)
+description: Design a class that stores words and answers exact-word and starts-with-prefix queries.
+difficulty: Medium
+leetcode: 208
+leetcodeSlug: implement-trie-prefix-tree
+time: O(L)
+space: O(total chars)
+sidebar:
+  order: 1
+---
+
+import Solution from '@components/Solution.astro';
+
+## The problem
+
+Build a class `Trie` with three methods. `insert(word)` stores a word. `search(word)`
+returns true only if that exact word was inserted. `startsWith(prefix)` returns true if
+any inserted word begins with the prefix.
+
+```text
+insert("apple")   search("apple") -> true    search("app") -> false
+startsWith("app") -> true    insert("app")   search("app") -> true
+```
+
+"app" is a prefix of "apple" but was not inserted as a word, so `search` says false
+until it is.
+
+## Key insight
+
+A hash set answers `search` in O(L) for a word of length L, but `startsWith` forces you
+to scan every stored word. Brute force is O(total characters) per query.
+
+Store the words as a tree instead: one character per edge, so words with the same
+beginning share one path. Each node keeps a map from character to child, plus a flag
+saying "a word ends here". All three operations are the same walk from the root. Insert
+creates missing nodes and sets the flag at the end. `search` walks and checks the flag.
+`startsWith` walks and only checks that the path exists.
+
+<Solution />
+
+## Complexity
+
+- **Time: O(L)** — each of insert, search and startsWith touches one node per character of the argument, with O(1) map work per step (L = length of the word or prefix).
+- **Space: O(total chars)** — at most one node per inserted character; shared prefixes cost nothing extra.
+
+## Watch out for
+
+- **Search and startsWith differ only in the flag.** Forgetting `is_word` makes `search("app")` return true after inserting only "apple".
+- **Set the flag on the last node, not on every node on the path.** Otherwise every prefix looks like a word.
+- **Don't build the node before checking.** In `search` and `startsWith`, never create children while walking; only insert may add nodes.
+
+## Variations
+
+### Design Add and Search Words Data Structure (LeetCode 211)
+
+Same trie, but `search` accepts `.` as a wildcard for any one letter. **The trick:** on a
+normal letter follow that child; on `.` try every child recursively (DFS). Insert is
+unchanged.
+
+### Word Search II (LeetCode 212)
+
+Find all words from a list that can be traced on a letter grid. **The trick:** put the
+words in a trie and run one DFS from each cell, walking the trie alongside the grid. Stop
+a path as soon as the trie has no child for the next letter; that pruning beats running
+Word Search once per word.
+
+### Replace Words (LeetCode 648)
+
+Replace each word in a sentence with its shortest dictionary root. **The trick:** insert
+the roots, then for each word walk the trie and return the prefix at the first node with
+`is_word` set. If the walk dies first, keep the original word.
