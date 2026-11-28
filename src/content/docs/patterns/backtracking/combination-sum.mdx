@@ -1,0 +1,72 @@
+---
+title: Combination Sum
+description: Find every unique combination of numbers, each reusable, that adds up to a target.
+difficulty: Medium
+leetcode: 39
+leetcodeSlug: combination-sum
+time: O(N^(T/M))
+space: O(T/M)
+sidebar:
+  order: 2
+---
+
+import Solution from '@components/Solution.astro';
+
+## The problem
+
+You get an array of **distinct** positive integers and a target. Return every unique
+combination of those numbers that sums to the target. You may use the same number any
+number of times. Two combinations are the same if they use the same counts of each number.
+
+```text
+candidates = [2, 3, 6, 7], target = 7   ->   [[2, 2, 3], [7]]
+```
+
+## Key insight
+
+Think of a tree where each step picks a number and subtracts it from the target. A branch
+ends when the remaining value hits 0 (record it) or goes negative (dead end).
+
+Two details make it correct:
+
+- **Reuse:** recurse with `i`, not `i + 1`, so the same number can be picked again.
+- **No duplicates:** the loop starts at `start`, never earlier. So you can pick `2` then `3`,
+  but never `3` then `2`. Each combination is built in one fixed order.
+
+Sorting the candidates adds a cheap prune: once `candidates[i] > remaining`, every later
+number is bigger too, so `break` out of the loop.
+
+<Solution />
+
+## Complexity
+
+- **Time: O(N^(T/M))** — N candidates, target T, smallest candidate M. The tree is at most T/M deep with up to N branches per level. This is a loose upper bound; pruning and the start index make real runs much smaller. Copying each answer adds a factor of up to T/M.
+- **Space: O(T/M)** — recursion depth and `path` hold at most T/M numbers (all the smallest candidate). The output is not counted.
+
+## Watch out for
+
+- **`i`, not `i + 1`, for the recursive call.** Using `i + 1` solves a different problem
+  (each number used once).
+- **Don't restart the loop at 0.** That generates `[2, 3, 2]`, `[3, 2, 2]` and `[2, 2, 3]`
+  as three separate answers.
+- **Subtract as you go.** Passing `remaining` is cheaper and clearer than re-summing the path.
+
+## Variations
+
+### Combination Sum II (LeetCode 40)
+
+Candidates may repeat, and each can be used **once**. Answers must be unique. **The trick:**
+sort, recurse with `i + 1`, and skip a value when `i > start` and it equals the previous
+one. That removes duplicate combinations at the same level.
+
+### Combination Sum III (LeetCode 216)
+
+Choose exactly `k` distinct numbers from 1 to 9 that sum to `n`. **The trick:** same
+template with `i + 1`, recording only when the path has `k` numbers and the sum is `n`.
+Stop early when the path is already too long.
+
+### Coin Change II (LeetCode 518)
+
+Count (not list) the ways to make an amount from coins with unlimited reuse. **The trick:**
+backtracking is too slow. The same "loop coins outermost, allow reuse" order becomes a
+1-D DP over amounts, which is also why combinations don't count orderings twice.
