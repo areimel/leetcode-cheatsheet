@@ -1,0 +1,59 @@
+---
+import { Badge } from '@astrojs/starlight/components';
+import DifficultyBadge from './DifficultyBadge.astro';
+import ProgressToggle from './ProgressToggle.astro';
+
+const { entry } = Astro.locals.starlightRoute;
+const { difficulty, leetcode, leetcodeSlug, time, space, premium } = entry.data;
+const slug = entry.id.split('/').pop() as string;
+---
+
+<div class="problem-meta">
+	{difficulty && <DifficultyBadge difficulty={difficulty} />}
+	{
+		leetcodeSlug && (
+			<span class="lc">
+				<a href={`https://leetcode.com/problems/${leetcodeSlug}/`} target="_blank" rel="noopener">
+					LeetCode #{leetcode}
+				</a>
+				{premium && <Badge text="Premium" variant="note" size="small" />}
+			</span>
+		)
+	}
+	{time && <span class="chip">Time <strong>{time}</strong></span>}
+	{space && <span class="chip">Space <strong>{space}</strong></span>}
+	<ProgressToggle slug={slug} />
+</div>
+
+<style>
+	.problem-meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem 0.875rem;
+		margin-top: 0.75rem;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-2);
+	}
+	.lc {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+	}
+	.lc a {
+		color: var(--sl-color-text-accent);
+		text-decoration: underline;
+		text-underline-offset: 0.15em;
+	}
+	.chip {
+		padding: 0.1rem 0.5rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.25rem;
+		color: var(--sl-color-gray-3);
+	}
+	.chip strong {
+		font-weight: 600;
+		color: var(--sl-color-white);
+		font-family: var(--sl-font-mono);
+	}
+</style>

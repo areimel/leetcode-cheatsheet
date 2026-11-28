@@ -1,5 +1,9 @@
 ---
 import Default from '@astrojs/starlight/components/PageTitle.astro';
+import ProblemMeta from './ProblemMeta.astro';
+
+const isProblem = Astro.locals.starlightRoute.entry.data.difficulty !== undefined;
 ---
 
 <Default><slot /></Default>
+{isProblem && <ProblemMeta />}
