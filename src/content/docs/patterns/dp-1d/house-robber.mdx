@@ -24,8 +24,8 @@ nums = [2, 7, 9, 3, 1]   ->   12      (rob 2 + 9 + 1)
 ## Key insight
 
 Brute force tries every subset with no two adjacent, which is O(2^n). Greedy ("always
-take the biggest") fails: in `[2, 1, 1, 2]` it takes a 2 and then can only add a 1, but
-the best is 2 + 2.
+take the biggest") fails: in `[2, 3, 2]` it takes the 3 and then can take nothing else,
+but the best is 2 + 2.
 
 At each house you make one choice: skip it, or rob it and give up the previous house.
 So `best[i] = max(best[i-1], best[i-2] + nums[i])`, with `best` of nothing equal to 0.
@@ -41,7 +41,7 @@ Each value depends only on the previous two, so two rolling variables are enough
 ## Watch out for
 
 - **Update both variables together.** Overwriting `one_back` before using it to set
-  `two_back` mixes up the two days. Use a tuple swap or a temp variable.
+  `two_back` mixes up the two houses. Use a tuple swap or a temp variable.
 - **Short inputs.** One house must return its value, and an array of zeros must return 0.
   Starting both variables at 0 handles these without special cases.
 - **Don't think "alternate houses".** The best plan can skip two in a row, such as

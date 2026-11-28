@@ -11,12 +11,14 @@ export function canFinish(numCourses: number, prerequisites: number[][]): boolea
 	const queue: number[] = [];
 	for (let i = 0; i < numCourses; i++) if (indegree[i] === 0) queue.push(i);
 	let head = 0;
+	let taken = 0;
 	while (head < queue.length) {
 		const course = queue[head++];
+		taken++;
 		for (const next of graph[course]) {
 			if (--indegree[next] === 0) queue.push(next);
 		}
 	}
-	return queue.length === numCourses; // anything left over is stuck in a cycle
+	return taken === numCourses; // anything left over is stuck in a cycle
 }
 // @end

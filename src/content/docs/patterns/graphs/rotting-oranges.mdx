@@ -48,7 +48,7 @@ count. At the end, a nonzero count means some orange was unreachable, so return 
   handles this, and it also makes "no fresh oranges at all" return 0.
 - **Mark rotten when you enqueue**, not when you pop. Otherwise the same orange is queued
   by several neighbors.
-- **Two different failure answers.** No fresh oranges means `0`; fresh oranges that can't
+- **Two different edge-case answers.** No fresh oranges means `0`; fresh oranges that can't
   be reached (blocked by empty cells, or no rotten source) means `-1`.
 - **Process by level.** Take `len(queue)` items per minute; don't mix levels.
 

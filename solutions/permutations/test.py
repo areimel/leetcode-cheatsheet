@@ -1,10 +1,6 @@
 from solution import permute
 
 
-def norm(lists):
-    return sorted(sorted(x) for x in lists)
-
-
 def exact(lists):
     return sorted(tuple(x) for x in lists)
 

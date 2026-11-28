@@ -46,7 +46,8 @@ Each step is the same three moves: choose a number, recurse, un-choose it.
 
 - **Copy the path.** `res.append(path)` stores a reference, and every entry ends up empty
   after the final un-choose. Use `path[:]` / `new ArrayList<>(path)` / `[...path]`.
-- **Recurse with `i + 1`, not `start + 1`.** Passing `start + 1` repeats subsets.
+- **Recurse with `i + 1`, not `start + 1`.** Passing `start + 1` lets a number be picked
+  again, so you get repeated subsets and invalid ones like `[2, 2]`.
 - **Don't forget the empty subset.** Recording at the top of the function covers it.
 
 ## Variations

@@ -48,6 +48,8 @@ pass.
 - **Guard the empty tree.** Don't put `None` in the queue; start with an empty queue when
   the root is missing, or you will read `None.val`.
 - **Use a real queue.** In Python use `deque.popleft()`; `list.pop(0)` is O(n) per call.
+  JavaScript arrays have the same problem with `shift()`, so the TypeScript solution
+  builds each level as its own array instead: same BFS, no dequeue needed.
 
 ## Variations
 

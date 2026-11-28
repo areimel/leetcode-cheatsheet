@@ -46,8 +46,9 @@ The `found` result is returned only after the restore, so the board is always le
 
 ## Watch out for
 
-- **Restore the cell on every exit.** Return the result only after writing the letter back.
-  An early `return True` before restoring leaves a dirty board, which breaks later starts.
+- **Restore the cell on every exit.** If a failed branch returns without writing the letter
+  back, the cell stays `#` and later paths and starts that need it wrongly fail. Restore
+  before returning `True` too, so the caller gets its board back intact.
 - **Check the bounds before indexing.** Test row and column first, then compare the letter.
 - **Check `k == len(word)` first.** It must come before the bounds check, or a word that
   ends at the board's edge is wrongly rejected.
