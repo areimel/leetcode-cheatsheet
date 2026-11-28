@@ -38,7 +38,7 @@ const solutions = LANGUAGES.map((language) => {
 ---
 
 <details class="solution">
-	<summary>Show solution</summary>
+	<summary><span class="when-closed">Show solution</span><span class="when-open">Hide solution</span></summary>
 	<Tabs syncKey="lang">
 		{
 			solutions.map(({ label, lang, code }) => (
@@ -63,5 +63,9 @@ const solutions = LANGUAGES.map((language) => {
 	}
 	.solution[open] summary {
 		margin-bottom: 0.75rem;
+	}
+	.solution[open] .when-closed,
+	.solution:not([open]) .when-open {
+		display: none;
 	}
 </style>
