@@ -1,0 +1,240 @@
+---
+import { getProblems } from '@lib/problems';
+import DifficultyBadge from './DifficultyBadge.astro';
+
+const problems = await getProblems();
+const groups: { pattern: string; label: string; items: typeof problems }[] = [];
+for (const p of problems) {
+	let group = groups.find((g) => g.pattern === p.pattern);
+	if (!group) groups.push((group = { pattern: p.pattern, label: p.patternLabel, items: [] }));
+	group.items.push(p);
+}
+const FILTERS = [
+	['all', 'All'],
+	['todo', 'To do'],
+	['review', 'Needs review'],
+	['done', 'Done'],
+] as const;
+---
+
+<div class="overview not-content" data-overview data-total={problems.length}>
+	<div class="summary">
+		<p class="stats">
+			<strong><span data-done>0</span> of {problems.length} done</strong>
+			<span class="sep" aria-hidden="true">·</span>
+			<span><span data-review>0</span> to review</span>
+		</p>
+		<div
+			class="bar"
+			role="progressbar"
+			aria-label="Problems done"
+			aria-valuemin="0"
+			aria-valuemax={problems.length}
+			aria-valuenow="0"
+			data-bar
+		>
+			<div class="fill" data-fill></div>
+		</div>
+	</div>
+
+	<div class="toolbar">
+		<div class="filters" role="group" aria-label="Filter problems">
+			{
+				FILTERS.map(([value, label]) => (
+					<button type="button" data-filter={value} aria-pressed={value === 'all' ? 'true' : 'false'}>
+						{label}
+					</button>
+				))
+			}
+		</div>
+		<button type="button" class="reset" data-reset>Reset progress</button>
+	</div>
+
+	{
+		groups.map((group) => (
+			<section class="group" data-group>
+				<h3>
+					<a href={`/patterns/${group.pattern}/`}>{group.label}</a>
+					<span class="count">
+						<span data-group-done>0</span>/{group.items.length}
+					</span>
+				</h3>
+				<ul>
+					{group.items.map((p) => (
+						<li data-slug={p.slug} data-status="todo">
+							<span class="marker" aria-hidden="true" />
+							<a class="title" href={p.href}>
+								{p.title}
+								<span class="sr-only" data-status-label>
+									{' '}
+									(to do)
+								</span>
+							</a>
+							<DifficultyBadge difficulty={p.difficulty} />
+							<span class="num">#{p.leetcode}</span>
+						</li>
+					))}
+				</ul>
+			</section>
+		))
+	}
+	<p class="empty" data-empty hidden>Nothing here.</p>
+</div>
+
+<script>
+	import '@scripts/overview';
+</script>
+
+<style>
+	.overview {
+		margin-top: 1.5rem;
+		font-size: var(--sl-text-sm);
+	}
+	.summary {
+		margin-bottom: 0.75rem;
+	}
+	.stats {
+		margin: 0 0 0.4rem;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		font-size: var(--sl-text-base);
+		color: var(--sl-color-white);
+	}
+	.sep {
+		color: var(--sl-color-gray-3);
+	}
+	.bar {
+		height: 0.6rem;
+		border-radius: 999px;
+		background: var(--sl-color-gray-5);
+		overflow: hidden;
+	}
+	.fill {
+		height: 100%;
+		width: 0;
+		background: var(--sl-color-green);
+		transition: width 0.3s;
+	}
+	.toolbar {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 0.5rem;
+		margin-bottom: 1rem;
+	}
+	.filters {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35rem;
+	}
+	button {
+		font: inherit;
+		cursor: pointer;
+		padding: 0.2rem 0.7rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 999px;
+		background: transparent;
+		color: var(--sl-color-text);
+	}
+	button:hover {
+		border-color: var(--sl-color-gray-3);
+	}
+	button[aria-pressed='true'] {
+		background: var(--sl-color-text-accent);
+		border-color: var(--sl-color-text-accent);
+		color: var(--sl-color-black);
+	}
+	.reset {
+		color: var(--sl-color-gray-2);
+	}
+	.reset.armed {
+		border-color: var(--sl-color-red);
+		color: var(--sl-color-red);
+		font-weight: 600;
+	}
+	.group {
+		margin-bottom: 1rem;
+	}
+	h3 {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		margin: 0;
+		padding-bottom: 0.2rem;
+		border-bottom: 1px solid var(--sl-color-gray-5);
+		font-size: var(--sl-text-base);
+	}
+	h3 a {
+		color: var(--sl-color-white);
+		text-decoration: none;
+	}
+	h3 a:hover {
+		text-decoration: underline;
+	}
+	.count {
+		font-size: var(--sl-text-xs);
+		color: var(--sl-color-gray-2);
+		font-variant-numeric: tabular-nums;
+	}
+	ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	li {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		margin: 0;
+		padding: 0.25rem 0.15rem;
+		border-bottom: 1px solid var(--sl-color-hairline);
+	}
+	li[hidden],
+	.group[hidden] {
+		display: none;
+	}
+	.marker {
+		flex: none;
+		width: 1.2rem;
+		text-align: center;
+		color: var(--sl-color-gray-3);
+	}
+	li[data-status='done'] .marker {
+		color: var(--sl-color-green);
+		font-weight: 700;
+	}
+	li[data-status='review'] .marker {
+		color: var(--sl-color-orange);
+		font-weight: 700;
+	}
+	.title {
+		flex: 1;
+		min-width: 0;
+		color: var(--sl-color-text);
+		text-decoration: none;
+	}
+	.title:hover {
+		color: var(--sl-color-text-accent);
+		text-decoration: underline;
+	}
+	li[data-status='done'] .title {
+		color: var(--sl-color-gray-2);
+	}
+	.num {
+		flex: none;
+		min-width: 3.2rem;
+		text-align: right;
+		color: var(--sl-color-gray-3);
+		font-size: var(--sl-text-xs);
+		font-variant-numeric: tabular-nums;
+	}
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+	}
+</style>

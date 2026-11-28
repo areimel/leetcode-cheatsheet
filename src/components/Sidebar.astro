@@ -3,3 +3,38 @@ import Default from '@astrojs/starlight/components/Sidebar.astro';
 ---
 
 <Default><slot /></Default>
+
+<script>
+	import { getAll, onChange } from '@scripts/progress';
+
+	const PROBLEM_PATH = /\/patterns\/[^/]+\/([^/]+)\/?$/;
+
+	function mark() {
+		const all = getAll();
+		for (const link of document.querySelectorAll<HTMLAnchorElement>('nav a[href*="/patterns/"]')) {
+			const slug = PROBLEM_PATH.exec(link.getAttribute('href') ?? '')?.[1];
+			if (!slug) continue;
+			const status = all[slug];
+			if (status === 'done' || status === 'review') link.dataset.progress = status;
+			else delete link.dataset.progress;
+		}
+	}
+
+	mark();
+	onChange(mark);
+</script>
+
+<style is:global>
+	a[data-progress]::after {
+		margin-inline-start: 0.4em;
+		font-weight: 700;
+	}
+	a[data-progress='done']::after {
+		content: '✓' / ' (done)';
+		color: var(--sl-color-green);
+	}
+	a[data-progress='review']::after {
+		content: '↻' / ' (needs review)';
+		color: var(--sl-color-orange);
+	}
+</style>
