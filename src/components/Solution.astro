@@ -1,0 +1,67 @@
+---
+import { Code, TabItem, Tabs } from '@astrojs/starlight/components';
+
+interface Props {
+	/** Folder under solutions/. Defaults to the current page's slug. */
+	slug?: string;
+}
+
+const LANGUAGES = [
+	{ label: 'Python', file: 'solution.py', lang: 'python' },
+	{ label: 'TypeScript', file: 'solution.ts', lang: 'ts' },
+	{ label: 'Java', file: 'Solution.java', lang: 'java' },
+] as const;
+
+const sources = import.meta.glob<string>('/solutions/*/{solution.py,solution.ts,Solution.java}', {
+	query: '?raw',
+	import: 'default',
+	eager: true,
+});
+
+const slug = Astro.props.slug ?? Astro.locals.starlightRoute.entry.id.split('/').pop();
+
+/** Keep only the lines between the `@start` and `@end` marker comments. */
+function shownCode(source: string, path: string): string {
+	const lines = source.split('\n');
+	const start = lines.findIndex((line) => line.includes('@start'));
+	const end = lines.findIndex((line) => line.includes('@end'));
+	if (start === -1 || end <= start) throw new Error(`${path}: missing @start/@end markers`);
+	return lines.slice(start + 1, end).join('\n').trim();
+}
+
+const solutions = LANGUAGES.map((language) => {
+	const path = `/solutions/${slug}/${language.file}`;
+	const source = sources[path];
+	if (source === undefined) throw new Error(`<Solution />: ${path} not found`);
+	return { ...language, code: shownCode(source, path) };
+});
+---
+
+<details class="solution">
+	<summary>Show solution</summary>
+	<Tabs syncKey="lang">
+		{
+			solutions.map(({ label, lang, code }) => (
+				<TabItem label={label}>
+					<Code code={code} lang={lang} />
+				</TabItem>
+			))
+		}
+	</Tabs>
+</details>
+
+<style>
+	.solution {
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+		padding: 0.75rem 1rem;
+	}
+	.solution summary {
+		cursor: pointer;
+		font-weight: 600;
+		color: var(--sl-color-white);
+	}
+	.solution[open] summary {
+		margin-bottom: 0.75rem;
+	}
+</style>
