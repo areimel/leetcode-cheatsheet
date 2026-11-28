@@ -1,0 +1,73 @@
+---
+title: Daily Temperatures
+description: For each day, count how many days you wait until a warmer temperature.
+difficulty: Medium
+leetcode: 739
+leetcodeSlug: daily-temperatures
+time: O(n)
+space: O(n)
+sidebar:
+  order: 3
+---
+
+import Solution from '@components/Solution.astro';
+
+## The problem
+
+Given a list of daily temperatures, return a list where each entry is the number of days
+you must wait after that day to see a **strictly warmer** temperature. If it never gets
+warmer, the entry is `0`.
+
+```text
+[73, 74, 75, 71, 69, 72, 76, 73]  ->  [1, 1, 4, 2, 1, 1, 0, 0]
+```
+
+Day 2 (75) waits 4 days for day 6 (76).
+
+## Key insight
+
+Brute force looks right from each day until it finds a warmer one, which is O(n²) on a
+sequence like `[90, 80, 70, ...]`. The waste is that many days are waiting for the same
+warmer day, and we rescan for each.
+
+Flip the view: walk left to right and keep a stack of **indices of days that are still
+waiting**. Their temperatures are always decreasing from bottom to top, because a warmer
+day would have resolved the colder ones. When today is warmer than the day on top, that
+day's wait is over: pop it and record `i - j`. Keep popping while today beats the top,
+then push today.
+
+<Solution />
+
+## Complexity
+
+- **Time: O(n)** — the `while` loop looks nested, but every index is pushed once and popped at most once.
+- **Space: O(n)** — the stack (and the output) can hold every index, for example with falling temperatures.
+
+## Watch out for
+
+- **Store indices, not temperatures.** You need the index to compute the distance and to
+  write into the answer slot.
+- **Strictly warmer.** Use `<`, not `<=`. Equal temperatures stay on the stack and wait.
+- **Leftovers are zeros.** Days still on the stack at the end never saw a warmer day, and
+  the answer array is pre-filled with `0`, so there is nothing more to do.
+
+## Variations
+
+### Next Greater Element I (LeetCode 496)
+
+For each value in `nums1` (a subset of `nums2`), find the next greater value to its right
+in `nums2`. **The trick:** run the same monotonic stack over `nums2`, storing results in
+a map from value to next greater. Then look up each `nums1` value.
+
+### Online Stock Span (LeetCode 901)
+
+For each incoming price, return how many consecutive previous days (including today) had
+a price at or below it. **The trick:** a monotonic stack of `(price, span)` pairs. Pop
+every price `<=` today's, adding their spans to today's span, then push.
+
+### Largest Rectangle in Histogram (LeetCode 84)
+
+Find the largest rectangle in a bar chart. **The trick:** keep a stack of indices with
+increasing heights. When a shorter bar arrives, pop taller bars; each popped bar's width
+runs from the new stack top to the current index. A sentinel bar of height 0 at the end
+flushes the stack.
