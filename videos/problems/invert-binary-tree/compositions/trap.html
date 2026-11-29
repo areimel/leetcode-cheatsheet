@@ -1,0 +1,40 @@
+<!-- III · Save Both Children: overwriting left first loses a subtree; compute both, then assign. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="trap" data-width="1080" data-height="1920">
+    <div id="trap-ground" class="lc-ground">
+      <div id="trap-stage" class="lc-stage"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('trap'), S = '#trap-stage', I = LC.invertBinaryTree;
+      LC.backdrop('#trap-ground', 'night');
+      LC.screen(tl, '#trap-ground', { from: 'down' });
+      const T = I.tree(S, 'trap-t');
+      const bad = I.code(S, 'trap-bad', 'root.left = <em>invert</em>(root.right)', 110, 1085, 40);
+      const good = I.code(S, 'trap-good', 'root.left, root.right =\n  <em>invert</em>(root.right), <em>invert</em>(root.left)', 70, 1075, 36);
+      const lost = LC.label(S, { id: 'trap-lost', text: 'lost', x: 300, y: 820, color: LC.C.red });
+      lost.style.fontSize = '56px';
+      LC.hide(bad); LC.hide(good);
+      const sub = [T.nodes[1], T.nodes[3], T.nodes[4], T.edges[3], T.edges[4]];
+
+      // "overwrite left first": the old left (the 2-subtree) is gone.
+      LC.pop(tl, bad, c.t(0) + 0.2);
+      LC.strike(tl, T.nodes[1], c.t(0) + 1.3, { angle: -40 });
+      LC.out(tl, sub, c.t(0) + 1.9, { dur: 0.3 });
+      LC.out(tl, T.edges[1], c.t(0) + 1.9, { dur: 0.3 });
+      LC.blurIn(tl, lost, c.t(0) + 2.0);
+      // "compute both, then assign": both results exist first, then both children land at once.
+      const bar = T.nodes[1].querySelector('.lc-strike');
+      tl.set(bar, { opacity: 0 }, c.t(1) - 0.1);
+      LC.out(tl, [bad, lost], c.t(1) - 0.1);
+      tl.to([...sub, T.edges[1]], { opacity: 1, filter: 'blur(0px)', duration: 0.3, ease: 'power1.out' }, c.t(1) + 0.1);
+      LC.pop(tl, good, c.t(1) + 0.3);
+      I.swapSubtrees(tl, T, c.t(1) + 1.2);
+      window.__timelines['trap'] = tl;
+    })();
+  </script>
+</template>

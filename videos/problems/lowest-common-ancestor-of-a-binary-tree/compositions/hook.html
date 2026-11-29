@@ -1,0 +1,39 @@
+<!-- Hook: the whole example at frame 0 (tree, p = 7, q = 1); no search order; each call reports. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #hook-seal { position: absolute; right: 96px; top: 118px; }
+    #hook-rule { position: absolute; left: 210px; top: 1105px; width: 660px; display: flex; justify-content: center; font-size: 46px; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-ground" class="lc-ground">
+      <div id="hook-stage" class="lc-stage">
+        <div id="hook-seal" class="lc-seal">祖</div>
+        <div id="hook-rule" class="lc-code"><span><em>left</em> &lt; root &lt; <em>right</em></span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('hook'), S = '#hook-stage', L = LC.lca;
+      LC.backdrop('#hook-ground', 'paper');
+      const T = L.tree(S, 'hook-t');
+      L.note(S, 'hook-note', 'p = <b>7</b>, q = <b>1</b>', 330);
+      L.badge(S, T, 'hook-bp', 'p', 7, -1, true, { color: LC.C.coral });
+      L.badge(S, T, 'hook-bq', 'q', 1, 1, true, { color: LC.C.teal });
+      LC.ink(tl, T.nodes[L.N[7]], 0.01, L.ink.p);
+      LC.ink(tl, T.nodes[L.N[1]], 0.01, L.ink.q);
+      const tok = LC.token(S, { id: 'hook-tok', size: T.size }), r = T.pos(0);
+
+      // "no search order": the BST rule appears and is struck out.
+      LC.pop(tl, '#hook-rule', c.t(1) + 0.3);
+      LC.strike(tl, '#hook-rule', c.t(1) + 1.2, { angle: -3 });
+      // "each call reports": a ring lands on the root, a "?" asks.
+      LC.out(tl, '#hook-rule', c.t(2) - 0.1);
+      gsap.set(tok, { x: r.x - tok._half, y: r.y - tok._half });
+      LC.pop(tl, tok, c.t(2) + 0.2);
+      LC.pop(tl, L.badge(S, T, 'hook-bask', '?', 3, 1, false), c.t(2) + 0.9);
+      window.__timelines['hook'] = tl;
+    })();
+  </script>
+</template>

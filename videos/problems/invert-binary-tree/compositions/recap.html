@@ -1,0 +1,52 @@
+<!-- Recap: three ideas in three rows, then time and space. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .recap-row { position: absolute; left: 90px; display: flex; align-items: center; height: 92px; }
+    .recap-row p { font: 500 58px/1 var(--lc-serif); letter-spacing: 0.02em; white-space: nowrap; }
+    #recap-r2c { left: 90px; top: 1010px; font-size: 32px; padding: 12px 22px 14px; }
+    #recap-cx { position: absolute; left: 0; top: 1170px; width: 1080px; display: flex; justify-content: center; }
+    #recap-cx .lc-stamp { position: static; font-size: 56px; padding: 8px 28px 14px; }
+    #recap-seal { position: absolute; left: 456px; top: 1300px; width: 168px; height: 168px; font-size: 110px; }
+  </style>
+  <div id="root" data-composition-id="recap" data-width="1080" data-height="1920">
+    <div id="recap-ground" class="lc-ground">
+      <div id="recap-stage" class="lc-stage">
+        <div id="recap-r0" class="recap-row" style="top: 520px"><p>One node's job</p></div>
+        <div id="recap-r1" class="recap-row" style="top: 720px"><p>Leaves up</p></div>
+        <div id="recap-r2" class="recap-row" style="top: 920px"><p>Compute both, then assign</p></div>
+        <div id="recap-r2c" class="lc-code">root.left, root.right =
+  <em>invert</em>(root.right), <em>invert</em>(root.left)</div>
+        <div id="recap-cx"><div id="recap-stamp" class="lc-stamp">O(n) time, O(h) space</div></div>
+        <div id="recap-seal" class="lc-seal">反</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('recap'), S = '#recap-stage';
+      LC.backdrop('#recap-ground', 'paper');
+      LC.screen(tl, '#recap-ground', { from: 'left' });
+      const rowIn = (i, t) => tl.fromTo(`#recap-r${i}`, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: 'expo.out' }, t);
+      const mini = (id, y, vals, cols) => {
+        const m = LC.tree(S, { id, values: vals, x: 880, y, width: 120, levelGap: 70, size: 56 });
+        m.nodes.forEach((n, i) => gsap.set(n, { backgroundColor: cols[i] }));
+        return m;
+      };
+      // row I: a node, its two subtrees; row II: the same three after the swap
+      const m0 = mini('recap-m0', 495, [4, 2, 7], [LC.C.paper, LC.C.coral, LC.C.teal]);
+      const m1 = mini('recap-m1', 695, [4, 7, 2], [LC.C.paper, LC.C.teal, LC.C.teal]);
+      const l1 = LC.label(S, { id: 'recap-n1', text: '1', x: 745, y: 793, color: LC.C.ink }), l2 = LC.label(S, { id: 'recap-n2', text: '2', x: 810, y: 723, color: LC.C.ink });
+      [l1, l2].forEach((l) => { l.style.fontSize = '44px'; });
+      rowIn(0, c.t(0)); LC.pop(tl, m0.all(), c.t(0) + 0.25, { stagger: 0.08 });
+      rowIn(1, c.t(1)); LC.pop(tl, m1.all(), c.t(1) + 0.25, { stagger: 0.08 });
+      LC.blurIn(tl, l1, c.t(1) + 0.4);
+      LC.ink(tl, m1.nodes[0], c.t(1) + 0.7, { bg: LC.C.teal, fg: LC.C.ink });
+      LC.blurIn(tl, l2, c.t(1) + 0.7);
+      rowIn(2, c.t(2)); LC.pop(tl, '#recap-r2c', c.t(2) + 0.25);
+      LC.stamp(tl, '#recap-stamp', c.t(3) + 0.1);
+      LC.stamp(tl, '#recap-seal', c.end(3) - 0.3, { from: 16, to: 5 });
+      window.__timelines['recap'] = tl;
+    })();
+  </script>
+</template>

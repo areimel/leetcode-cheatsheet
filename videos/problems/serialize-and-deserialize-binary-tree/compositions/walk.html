@@ -1,0 +1,71 @@
+<!-- II · Write, Then Read: serialize 1,2,#,#,3,4,#,#,5,#,#, then rebuild the same tree from it. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="walk" data-width="1080" data-height="1920">
+    <div id="walk-ground" class="lc-ground">
+      <div id="walk-stage" class="lc-stage"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('walk'), S = '#walk-stage', L = LC.serde;
+      LC.backdrop('#walk-ground', 'dusk');
+      LC.screen(tl, '#walk-ground', { from: 'up' });
+      const T = L.tree(S, 'walk-t'), row = L.row(S, 'walk-row');
+      const tok = LC.token(S, { id: 'walk-tok', size: 110, color: LC.C.indigo });
+      const tag = LC.tag(S, row, { id: 'walk-tag', text: 'read', color: LC.C.indigo, dir: 'down', at: 0 });
+      const nul = L.note(S, 'walk-null', 'null', row.cx(2), 960);
+      const stamp = L.verdict(S, 'walk-stamp', 'same tree');
+      const p0 = T.pos(0);
+      tl.set(tok, { x: p0.x - tok._half, y: p0.y - tok._half }, 0);
+      LC.hide([tok, tag, nul, ...row.cells]);
+
+      // WRITE. Each token pops as its node is visited; hashes are ochre.
+      const put = (k, t) => {
+        LC.pop(tl, row.cells[k], t);
+        const hash = L.HASH.includes(k);
+        LC.ink(tl, row.cells[k], t + 0.2, hash ? L.OCHRE : L.CORAL);
+        if (!hash) { LC.ink(tl, T.nodes[L.TREE_OF[k]], t, L.CORAL); LC.tokenTo(tl, tok, T.pos(L.TREE_OF[k]), t, { dur: 0.35 }); }
+      };
+      LC.pop(tl, tok, c.t(0) - 0.1);
+      put(0, c.t(0)); put(1, c.t(0) + 0.7); put(2, c.t(0) + 1.4); put(3, c.t(0) + 1.9);
+      put(4, c.t(1)); put(5, c.t(1) + 0.4); put(6, c.t(1) + 0.8); put(7, c.t(1) + 1.1);
+      put(8, c.t(1) + 1.5); put(9, c.t(1) + 1.9); put(10, c.t(1) + 2.2);
+
+      // READ. The tree clears; a read tag walks the string.
+      const clear = c.t(2) - 0.2, rebuilt = [...T.nodes.filter(Boolean), ...T.edges.filter(Boolean)];
+      LC.out(tl, tok, clear);
+      tl.to(rebuilt, { opacity: 0, duration: 0.2 }, clear);
+      L.NODE.forEach((k) => LC.ink(tl, T.nodes[L.TREE_OF[k]], clear + 0.3, { ...L.TEAL, dur: 0.01 }));
+      row.cells.forEach((el, k) => { if (!L.HASH.includes(k)) LC.ink(tl, el, clear + 0.3, { ...L.PAPER, dur: 0.01 }); });
+      tl.set(T.nodes.filter(Boolean), { opacity: 0, scale: 0.55 }, clear + 0.25);   // rebuilt one by one below
+      tl.set(T.edges.filter(Boolean), { opacity: 1, clipPath: 'inset(-40% 100% -40% 0%)' }, clear + 0.25);
+      LC.pop(tl, tag, c.t(2) + 0.4);
+      LC.hop(tl, tag, row.tx(1), c.t(2) + 1.2, { dur: 0.35, height: -30 });
+      LC.hop(tl, tag, row.tx(2), c.t(2) + 1.9, { dur: 0.35, height: -30 });
+      LC.pop(tl, nul, c.t(2) + 2.1);
+
+      // "make a node, build left, then right": one hop per token; a node token pops its node.
+      const t0 = c.t(3) + 0.3, step = (c.t(4) - 0.15 - t0) / 11;
+      LC.out(tl, nul, c.t(3));
+      LC.hop(tl, tag, row.tx(0), c.t(3), { dur: 0.25, height: -30 });
+      for (let k = 0; k < 11; k++) {
+        const t = t0 + k * step;
+        if (k > 0) LC.hop(tl, tag, row.tx(k), t + 0.2, { dur: Math.min(0.28, step), height: -30 });
+        if (!L.HASH.includes(k)) {
+          const i = L.TREE_OF[k];
+          tl.to(T.nodes[i], { opacity: 1, scale: 1, duration: 0.3, ease: 'back.out(1.7)' }, t + 0.3);
+          if (i > 0) tl.to(T.edges[i], { clipPath: 'inset(-40% 0% -40% 0%)', duration: 0.25, ease: 'power2.out' }, t + 0.3);
+          LC.ink(tl, row.cells[k], t + 0.3, L.TEAL);
+        }
+      }
+
+      // "same order in and out: same tree"
+      LC.out(tl, tag, c.t(4) + 0.1);
+      LC.stamp(tl, stamp, c.t(4) + 0.9);
+      window.__timelines['walk'] = tl;
+    })();
+  </script>
+</template>

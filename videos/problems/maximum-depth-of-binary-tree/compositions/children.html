@@ -1,0 +1,37 @@
+<!-- I · Ask the Children: depth = 1 + the deeper child; empty = 0. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="children" data-width="1080" data-height="1920">
+    <div id="children-ground" class="lc-ground">
+      <div id="children-stage" class="lc-stage"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('children'), S = '#children-stage', L = LC.maxd;
+      LC.backdrop('#children-ground', 'dawn');
+      LC.screen(tl, '#children-ground', { from: 'right' });
+      const T = L.tree(S, 'children-t');
+      const plaque = LC.el('div', 'lc-code', LC.$(S), '<em>1</em> + max(left, right)', { left: '300px', top: '1090px', fontSize: '44px', padding: '12px 24px 14px' });
+      plaque.id = 'children-code';
+
+      // "one plus the deeper child": root asks its two children; the formula is written.
+      const tok = LC.token(S, { id: 'children-tok', size: T.size });
+      gsap.set(tok, { x: T.pos(0).x - tok._half, y: T.pos(0).y - tok._half });
+      LC.pop(tl, tok, c.t(0) + 0.15);
+      LC.ink(tl, T.nodes[0], c.t(0) + 0.5, { bg: LC.C.coral, fg: LC.C.ink });
+      LC.pop(tl, plaque, c.t(0) + 1.0);
+
+      // "empty tree has depth zero": the empty slots under 9 answer 0.
+      const p = T.pos(1), off = Math.round(T.size * 0.75);
+      [-1, 1].forEach((s, k) => {
+        const z = LC.el('div', 'maxd-badge', LC.$(S), '0', { left: p.x + s * off - 34 + 'px', top: p.y + 120 - 34 + 'px' });
+        z.id = 'children-z' + k;
+        LC.pop(tl, z, c.t(1) + 0.3 + k * 0.2);
+      });
+      window.__timelines['children'] = tl;
+    })();
+  </script>
+</template>

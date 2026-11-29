@@ -1,0 +1,41 @@
+<!-- Hook: the whole tree at frame 0; its three levels tinted; recursion dives; a queue arrives. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #hook-seal { position: absolute; right: 96px; top: 118px; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-ground" class="lc-ground">
+      <div id="hook-stage" class="lc-stage">
+        <div id="hook-seal" class="lc-seal">層</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('hook'), S = '#hook-stage', L = LC.levelOrder;
+      LC.backdrop('#hook-ground', 'paper');
+      const T = L.tree(S, 'hook-t');
+      const tok = LC.token(S, { id: 'hook-tok', size: T.size });
+      const Q = L.queue(S, 'hook-q');
+      LC.hide(Q.all());
+      const p = (i) => T.pos(i);
+      gsap.set(tok, { x: p(0).x - tok._half, y: p(0).y - tok._half });
+
+      // "Group by level": each level takes its colour, top to bottom.
+      [[0], [1, 2], [5, 6]].forEach((lv, k) => lv.forEach((i) => L.ink(tl, T, i, c.t(0) + 0.4 + k * 0.55)));
+
+      // "recursion dives to the bottom first": the ring reaches leaf 9 before finishing the row, then 20 and 15.
+      LC.pop(tl, tok, c.t(1) + 0.2);
+      LC.tokenTo(tl, tok, p(1), c.t(1) + 0.8, { dur: 0.5 });
+      LC.tokenTo(tl, tok, p(2), c.t(1) + 1.6, { dur: 0.6 });
+      LC.tokenTo(tl, tok, p(5), c.t(1) + 2.4, { dur: 0.5 });
+
+      // "a queue visits nodes in the right order": the queue arrives holding the root.
+      LC.out(tl, tok, c.t(2) + 0.05);
+      LC.pop(tl, Q.all(), c.t(2) + 0.3);
+      LC.setCell(tl, Q, 0, 3, c.t(2) + 0.9);
+      window.__timelines['hook'] = tl;
+    })();
+  </script>
+</template>

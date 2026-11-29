@@ -1,0 +1,48 @@
+<!-- II · Reports Climb: p = 7, q = 1. Nulls come back empty, targets return themselves, 3 sees both. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="walk" data-width="1080" data-height="1920">
+    <div id="walk-ground" class="lc-ground">
+      <div id="walk-stage" class="lc-stage"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('walk'), S = '#walk-stage', L = LC.lca;
+      LC.backdrop('#walk-ground', 'dusk');
+      LC.screen(tl, '#walk-ground', { from: 'right' });
+      const T = L.tree(S, 'walk-t'), n = (v) => T.nodes[L.N[v]], at = (v) => T.pos(L.N[v]);
+      const tok = LC.token(S, { id: 'walk-tok', size: T.size });
+      const b6 = L.badge(S, T, 'walk-b6', '∅', 6, -1, true, { nul: true }), b4 = L.badge(S, T, 'walk-b4', '∅', 4, 1, true, { nul: true });
+      const r7 = L.badge(S, T, 'walk-r7', '7', 7, 1, true), r2 = L.badge(S, T, 'walk-r2', '7', 2, 1, true), r5 = L.badge(S, T, 'walk-r5', '7', 5, -1, false);
+      const r1 = L.badge(S, T, 'walk-r1', '1', 1, -1, true), r3a = L.badge(S, T, 'walk-r3a', '7', 3, -1, false), r3b = L.badge(S, T, 'walk-r3b', '1', 3, 1, false);
+      const stamp = L.verdict(S, 'walk-stamp', 'answer: 3');
+      const go = (v, t, d) => LC.tokenTo(tl, tok, at(v), t, { dur: d || 0.45 });
+
+      // L0 "look for 7 and 1": the two targets are marked, the ring starts at the root.
+      L.marks(tl, S, T, 'walk', 7, 1, c.t(0) + 0.2);
+      gsap.set(tok, { x: at(3).x - tok._half, y: at(3).y - tok._half });
+      LC.pop(tl, tok, c.t(0) + 1.0);
+      // L1 "six finds nothing; seven is a target": 5, 6 (empty), then 2, 7 (returns itself).
+      let t = c.t(1);
+      go(5, t); go(6, t + 0.6); LC.pop(tl, b6, t + 1.1);
+      go(2, t + 1.5, 0.5); go(7, t + 2.1); LC.pop(tl, r7, t + 2.6);
+      // L2 "two and five pass 7 up; 1 returns itself": 4 is empty, 2 and 5 pass 7 up, 1 returns itself.
+      t = c.t(2);
+      go(4, t, 0.5); LC.pop(tl, b4, t + 0.55);
+      go(2, t + 0.9); LC.draw(tl, L.redEdge(S, T, 'walk-e7', 7, LC.C.teal), t + 0.9); LC.pop(tl, r2, t + 1.3);
+      go(5, t + 1.6); LC.draw(tl, L.redEdge(S, T, 'walk-e2', 2, LC.C.teal), t + 1.6); LC.pop(tl, r5, t + 2.0);
+      go(1, t + 2.3, 0.6); LC.pop(tl, r1, t + 2.5);
+      // L3 "left has 7, right has 1, three wins": both reports reach the root.
+      t = c.t(3);
+      go(3, t, 0.5);
+      LC.draw(tl, L.redEdge(S, T, 'walk-e5', 5), t + 0.5); LC.pop(tl, r3a, t + 0.8);
+      LC.draw(tl, L.redEdge(S, T, 'walk-e1', 1), t + 1.1); LC.pop(tl, r3b, t + 1.4);
+      LC.ink(tl, n(3), t + 1.8, L.ink.ans);
+      LC.stamp(tl, stamp, t + 2.1);
+      window.__timelines['walk'] = tl;
+    })();
+  </script>
+</template>

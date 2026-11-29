@@ -1,0 +1,35 @@
+<!-- II · Walk the Range: 5 and 1 fit; 4 is not above 5, so false. -->
+<template>
+  <style>#root { position: absolute; inset: 0; }</style>
+  <div id="root" data-composition-id="walk" data-width="1080" data-height="1920">
+    <div id="walk-ground" class="lc-ground"><div id="walk-stage" class="lc-stage"></div></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('walk'), S = '#walk-stage', V = LC.vbst;
+      LC.backdrop('#walk-ground', 'dusk');
+      LC.screen(tl, '#walk-ground', { from: 'down' });
+      const T = V.tree(S, 'walk-t');
+      const at = (i, id, html) => { const s = V.spot(T, i); return V.range(S, id, html, s.x, s.y); };
+      const r0 = at(0, 'walk-r0', '(-∞, ∞)'), r1 = at(1, 'walk-r1', '(-∞, 5)'), r2 = at(2, 'walk-r2', '(5, ∞)');
+      const stamp = V.verdict(S, 'walk-stamp', 'false');
+      const tok = V.rootToken(tl, S, 'walk-tok', T);
+      const teal = { bg: LC.C.teal, fg: LC.C.ink };
+
+      // "Root five starts with no limits."
+      LC.pop(tl, tok, c.t(0) + 0.3);
+      LC.pop(tl, r0, c.t(0) + 1.0);
+      LC.ink(tl, T.nodes[0], c.t(0) + 1.7, teal);
+      // "One goes left, below five. It fits."
+      LC.tokenTo(tl, tok, T.pos(1), c.t(1) + 0.1);
+      LC.pop(tl, r1, c.t(1) + 0.7);
+      LC.ink(tl, T.nodes[1], c.t(1) + 1.9, teal);
+      // "Four goes right, so it must be above five. False."
+      LC.tokenTo(tl, tok, T.pos(2), c.t(2) + 0.1);
+      LC.pop(tl, r2, c.t(2) + 1.4);
+      LC.ink(tl, T.nodes[2], c.t(2) + 2.4, { bg: LC.C.red, fg: LC.C.paper });
+      LC.stamp(tl, stamp, c.t(2) + 2.8);
+      window.__timelines['walk'] = tl;
+    })();
+  </script>
+</template>

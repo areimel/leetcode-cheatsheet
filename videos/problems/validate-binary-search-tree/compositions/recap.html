@@ -1,0 +1,45 @@
+<!-- Recap: three ideas as rows with a range tag each, then time and space. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .recap-row { position: absolute; left: 108px; display: flex; align-items: center; height: 92px; }
+    .recap-row p { font: 500 54px/1 var(--lc-serif); letter-spacing: 0.02em; white-space: nowrap; }
+    .recap-tag { left: 740px; font-size: 34px; padding: 12px 20px 14px; }
+    #recap-title { position: absolute; left: 0; width: 1080px; top: 320px; text-align: center; }
+    .recap-cx { left: 0; width: 1080px; text-align: center; font-size: 60px; padding: 0; background: none; border: 0; box-shadow: none; }
+    #recap-seal { position: absolute; left: 456px; top: 1060px; width: 168px; height: 168px; font-size: 110px; }
+  </style>
+  <div id="root" data-composition-id="recap" data-width="1080" data-height="1920">
+    <div id="recap-ground" class="lc-ground">
+      <div id="recap-stage" class="lc-stage">
+        <h1 id="recap-title" class="lc-title">Validate BST</h1>
+        <div id="recap-r0" class="recap-row" style="top: 520px"><p>Carry the range</p></div>
+        <div id="recap-r1" class="recap-row" style="top: 720px"><p>Check each node's range</p></div>
+        <div id="recap-r2" class="recap-row" style="top: 920px"><p>Not just the parent</p></div>
+        <div id="recap-g0" class="lc-code recap-tag" style="top: 524px">(<em>low</em>, <em>high</em>)</div>
+        <div id="recap-g1" class="lc-code recap-tag" style="top: 724px">(-∞, <em>5</em>)</div>
+        <div id="recap-g2" class="lc-code recap-tag" style="top: 924px">(<em>10</em>, <em>15</em>)</div>
+        <div id="recap-time" class="lc-code" style="left: 330px; top: 560px">time  <em>O(n)</em></div>
+        <div id="recap-space" class="lc-code" style="left: 330px; top: 740px">space <em>O(h)</em></div>
+        <div id="recap-seal" class="lc-seal">界</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('recap');
+      LC.backdrop('#recap-ground', 'paper');
+      LC.screen(tl, '#recap-ground', { from: 'right' });
+      const rowIn = (i, t) => tl.fromTo(`#recap-r${i}`, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: 'expo.out' }, t);
+      [0, 1, 2].forEach((i) => { rowIn(i, c.t(i)); LC.pop(tl, `#recap-g${i}`, c.t(i) + 0.25); });
+
+      // "O of n time, O of h space": rows fold away; the two costs and the seal remain.
+      LC.out(tl, ['#recap-r0', '#recap-r1', '#recap-r2', '#recap-g0', '#recap-g1', '#recap-g2'], c.t(3) - 0.1);
+      LC.blurIn(tl, '#recap-title', c.t(3) + 0.1, { dur: 0.3 });
+      LC.pop(tl, '#recap-time', c.t(3) + 0.3);
+      LC.pop(tl, '#recap-space', c.t(3) + 1.2);
+      LC.stamp(tl, '#recap-seal', c.end(3) - 0.25, { from: 16, to: 5 });
+      window.__timelines['recap'] = tl;
+    })();
+  </script>
+</template>

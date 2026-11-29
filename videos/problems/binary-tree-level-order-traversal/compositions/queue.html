@@ -1,0 +1,41 @@
+<!-- I · One Level per Pass: front out, children in at the back; the queue is one level; size read once. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="queue" data-width="1080" data-height="1920">
+    <div id="queue-ground" class="lc-ground">
+      <div id="queue-stage" class="lc-stage"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('queue'), S = '#queue-stage', L = LC.levelOrder;
+      LC.backdrop('#queue-ground', 'dawn');
+      LC.screen(tl, '#queue-ground', { from: 'left' });
+      const T = L.tree(S, 'queue-t');
+      const Q = L.queue(S, 'queue-q');
+      const W = LC.window(S, Q, { id: 'queue-w', from: 0, to: 1, color: LC.C.teal });
+      const front = L.note(S, 'queue-front', 'front', Q.cx(0) - 40, 1130), back = L.note(S, 'queue-back', 'back', Q.cx(1) + 50, 1130);
+      const size = L.note(S, 'queue-size', 'size 2', 840, 1035);
+      LC.hide(Q.all());
+
+      // "take from the front, push children onto the back": the root leaves, 9 and 20 join the back.
+      LC.pop(tl, Q.all(), c.t(0) - 0.4);
+      LC.setCell(tl, Q, 0, 3, c.t(0) - 0.1);
+      LC.pop(tl, [front, back], c.t(0) + 0.3, { stagger: 0.15 });
+      LC.setCell(tl, Q, 0, '', c.t(0) + 1.4); L.ink(tl, T, 0, c.t(0) + 1.4);
+      LC.setCell(tl, Q, 0, 9, c.t(0) + 1.9);
+      LC.setCell(tl, Q, 1, 20, c.t(0) + 2.1);
+
+      // "the queue holds exactly one level": a frame around it, and its two nodes take level 1's colour.
+      LC.out(tl, [front, back], c.t(1) - 0.1);
+      LC.show(tl, W.el, c.t(1) + 0.2);
+      L.ink(tl, T, 1, c.t(1) + 0.5); L.ink(tl, T, 2, c.t(1) + 0.7);
+
+      // "read its size once": the count appears beside the queue.
+      LC.pop(tl, size, c.t(2) + 0.3);
+      window.__timelines['queue'] = tl;
+    })();
+  </script>
+</template>

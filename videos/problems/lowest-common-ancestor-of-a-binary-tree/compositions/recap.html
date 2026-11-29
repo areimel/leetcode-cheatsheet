@@ -1,0 +1,55 @@
+<!-- Recap: three ideas in three rows, then title, tree, complexity and the seal. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .recap-row { position: absolute; left: 108px; display: flex; align-items: center; height: 92px; }
+    .recap-row p { font: 500 60px/1 var(--lc-serif); letter-spacing: 0.02em; white-space: nowrap; }
+    #recap-cx { position: absolute; left: 170px; top: 1040px; width: 740px; display: flex; justify-content: center; font-size: 46px; }
+    #recap-title { position: absolute; left: 0; width: 1080px; top: 410px; text-align: center; font-size: 78px; }
+    #recap-seal { position: absolute; left: 456px; top: 1160px; width: 168px; height: 168px; font-size: 110px; }
+  </style>
+  <div id="root" data-composition-id="recap" data-width="1080" data-height="1920">
+    <div id="recap-ground" class="lc-ground">
+      <div id="recap-stage" class="lc-stage">
+        <h1 id="recap-title" class="lc-title">Lowest Common Ancestor</h1>
+        <div id="recap-r0" class="recap-row" style="top: 520px"><p>Report what you found</p></div>
+        <div id="recap-r1" class="recap-row" style="top: 720px"><p>Two reports: split</p></div>
+        <div id="recap-r2" class="recap-row" style="top: 920px"><p>Stop at a target</p></div>
+        <div id="recap-cx" class="lc-code"><span>time <em>O(n)</em> · space <em>O(h)</em></span></div>
+        <div id="recap-seal" class="lc-seal">祖</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('recap'), S = '#recap-stage', L = LC.lca;
+      LC.backdrop('#recap-ground', 'paper');
+      LC.screen(tl, '#recap-ground', { from: 'down' });
+      const rowIn = (i, t) => tl.fromTo(`#recap-r${i}`, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: 'expo.out' }, t);
+      const mini = (id, values, y, inks) => {
+        const m = LC.tree(S, { id, values, x: 900, y, width: 130, levelGap: 80, size: 66 });
+        m.nodes.forEach((nd, i) => gsap.set(nd, { backgroundColor: inks[i] || LC.C.paper }));
+        return m;
+      };
+      // row 1: a target's report climbs (7 under 2); row 2: two reports meet; row 3: the target alone.
+      const m0 = mini('recap-m0', [2, 7], 493, [null, LC.C.coral]);
+      const m1 = mini('recap-m1', [3, 7, 1], 693, [LC.C.red, LC.C.coral, LC.C.teal]);
+      const m2 = mini('recap-m2', [5], 893, [LC.C.coral]);
+      [m0, m1, m2].forEach((m) => gsap.set(m.all(), { opacity: 0 }));
+      rowIn(0, c.t(0)); LC.pop(tl, m0.all(), c.t(0) + 0.25, { stagger: 0.08 });
+      rowIn(1, c.t(1)); LC.pop(tl, m1.all(), c.t(1) + 0.25, { stagger: 0.08 });
+      rowIn(2, c.t(2)); LC.pop(tl, m2.all(), c.t(2) + 0.25);
+
+      // the complexity line: rows fold away, title + small tree + time and space + seal.
+      const rows = ['#recap-r0', '#recap-r1', '#recap-r2', ...m0.all(), ...m1.all(), ...m2.all()];
+      LC.out(tl, rows, c.t(3) - 0.1);
+      LC.blurIn(tl, '#recap-title', c.t(3) + 0.1, { dur: 0.3 });
+      const T = L.tree(S, 'recap-t', { y: 530, width: 520, levelGap: 130, size: 70 });
+      gsap.set(T.nodes, { backgroundColor: LC.C.paper });
+      LC.pop(tl, T.all(), c.t(3) + 0.3, { stagger: 0.05 });
+      LC.pop(tl, '#recap-cx', c.t(3) + 1.2);
+      LC.stamp(tl, '#recap-seal', c.end(3) - 0.25, { from: 16, to: 5 });
+      window.__timelines['recap'] = tl;
+    })();
+  </script>
+</template>

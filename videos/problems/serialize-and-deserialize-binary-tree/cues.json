@@ -1,0 +1,217 @@
+{
+	"total": 54.425,
+	"scenes": {
+		"hook": {
+			"start": 0,
+			"duration": 10.798,
+			"lines": [
+				{
+					"text": "Turn a tree into a string, then back.",
+					"start": 0.5,
+					"end": 2.812
+				},
+				{
+					"text": "Values alone are ambiguous: is 2 left or right?",
+					"start": 3.262,
+					"end": 6.915
+				},
+				{
+					"text": "Mark every null, and the order rebuilds it.",
+					"start": 7.365,
+					"end": 10.098
+				}
+			]
+		},
+		"nulls": {
+			"start": 10.798,
+			"duration": 6.719,
+			"lines": [
+				{
+					"text": "Walk preorder: node, left, right.",
+					"start": 0.9,
+					"end": 3.135
+				},
+				{
+					"text": "Write a hash for every missing child.",
+					"start": 3.685,
+					"end": 6.119
+				}
+			]
+		},
+		"walk": {
+			"start": 17.517,
+			"duration": 18.231,
+			"lines": [
+				{
+					"text": "Write 1 and 2, then two hashes close 2.",
+					"start": 0.9,
+					"end": 3.75
+				},
+				{
+					"text": "Leaves four and five each add two hashes.",
+					"start": 4.3,
+					"end": 7.083
+				},
+				{
+					"text": "To read, take a token. A hash means null.",
+					"start": 7.733,
+					"end": 10.717
+				},
+				{
+					"text": "Otherwise make a node, build left, then right.",
+					"start": 11.267,
+					"end": 14.312
+				},
+				{
+					"text": "Same order in and out: same tree.",
+					"start": 14.962,
+					"end": 17.631
+				}
+			]
+		},
+		"trap": {
+			"start": 35.748,
+			"duration": 8.17,
+			"lines": [
+				{
+					"text": "Without commas, 12 and 3 look like 1 and 23.",
+					"start": 0.9,
+					"end": 4.549
+				},
+				{
+					"text": "Put a comma between every token.",
+					"start": 5.199,
+					"end": 7.47
+				}
+			]
+		},
+		"recap": {
+			"start": 43.918,
+			"duration": 8.907,
+			"lines": [
+				{
+					"text": "Mark the nulls.",
+					"start": 0.9,
+					"end": 1.952
+				},
+				{
+					"text": "Write, then read.",
+					"start": 2.402,
+					"end": 3.696
+				},
+				{
+					"text": "Pick a delimiter.",
+					"start": 4.146,
+					"end": 5.352
+				},
+				{
+					"text": "O(n) time, O(n) space.",
+					"start": 5.802,
+					"end": 8.207
+				}
+			]
+		}
+	},
+	"lines": [
+		{
+			"text": "Turn a tree into a string, then back.",
+			"start": 0.5,
+			"end": 2.812,
+			"scene": "hook"
+		},
+		{
+			"text": "Values alone are ambiguous: is 2 left or right?",
+			"start": 3.262,
+			"end": 6.915,
+			"scene": "hook"
+		},
+		{
+			"text": "Mark every null, and the order rebuilds it.",
+			"start": 7.365,
+			"end": 10.098,
+			"scene": "hook"
+		},
+		{
+			"text": "Walk preorder: node, left, right.",
+			"start": 11.698,
+			"end": 13.932,
+			"scene": "nulls"
+		},
+		{
+			"text": "Write a hash for every missing child.",
+			"start": 14.482,
+			"end": 16.917,
+			"scene": "nulls"
+		},
+		{
+			"text": "Write 1 and 2, then two hashes close 2.",
+			"start": 18.417,
+			"end": 21.266,
+			"scene": "walk"
+		},
+		{
+			"text": "Leaves four and five each add two hashes.",
+			"start": 21.816,
+			"end": 24.6,
+			"scene": "walk"
+		},
+		{
+			"text": "To read, take a token. A hash means null.",
+			"start": 25.25,
+			"end": 28.234,
+			"scene": "walk"
+		},
+		{
+			"text": "Otherwise make a node, build left, then right.",
+			"start": 28.784,
+			"end": 31.829,
+			"scene": "walk"
+		},
+		{
+			"text": "Same order in and out: same tree.",
+			"start": 32.479,
+			"end": 35.148,
+			"scene": "walk"
+		},
+		{
+			"text": "Without commas, 12 and 3 look like 1 and 23.",
+			"start": 36.648,
+			"end": 40.297,
+			"scene": "trap"
+		},
+		{
+			"text": "Put a comma between every token.",
+			"start": 40.947,
+			"end": 43.218,
+			"scene": "trap"
+		},
+		{
+			"text": "Mark the nulls.",
+			"start": 44.818,
+			"end": 45.87,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Write, then read.",
+			"start": 46.32,
+			"end": 47.614,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Pick a delimiter.",
+			"start": 48.064,
+			"end": 49.27,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "O(n) time, O(n) space.",
+			"start": 49.72,
+			"end": 52.125,
+			"scene": "recap",
+			"caption": false
+		}
+	]
+}

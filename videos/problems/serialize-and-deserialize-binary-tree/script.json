@@ -1,0 +1,56 @@
+{
+	"slug": "serialize-and-deserialize-binary-tree",
+	"title": "Serialize and Deserialize Binary Tree",
+	"seal": "文",
+	"poster": 33.5,
+	"scenes": [
+		{
+			"id": "hook",
+			"lead": 0.5,
+			"lines": [
+				{ "text": "Turn a tree into a string, then back.", "after": 0.1 },
+				{ "text": "Values alone are ambiguous: is 2 left or right?", "say": "Values alone are ambiguous: is two left or right?", "after": 0.1 },
+				{ "text": "Mark every null, and the order rebuilds it." }
+			]
+		},
+		{
+			"id": "nulls",
+			"card": { "numeral": "I", "title": "Mark the Nulls", "sub": "Serialize Binary Tree, idea one", "color": "#d9776a" },
+			"lines": [
+				{ "text": "Walk preorder: node, left, right.", "after": 0.2 },
+				{ "text": "Write a hash for every missing child.", "after": 0.2 }
+			],
+			"tail": 0.4
+		},
+		{
+			"id": "walk",
+			"card": { "numeral": "II", "title": "Write, Then Read", "sub": "Serialize Binary Tree, idea two", "color": "#6fb0a2" },
+			"lines": [
+				{ "text": "Write 1 and 2, then two hashes close 2.", "say": "Write one and two, then two hashes close two.", "after": 0.2 },
+				{ "text": "Leaves four and five each add two hashes.", "after": 0.3 },
+				{ "text": "To read, take a token. A hash means null.", "after": 0.2 },
+				{ "text": "Otherwise make a node, build left, then right.", "after": 0.3 },
+				{ "text": "Same order in and out: same tree.", "after": 0.2 }
+			],
+			"tail": 0.4
+		},
+		{
+			"id": "trap",
+			"card": { "numeral": "III", "title": "Pick a Delimiter", "sub": "Serialize Binary Tree, idea three", "color": "#d7a03a" },
+			"lines": [
+				{ "text": "Without commas, 12 and 3 look like 1 and 23.", "say": "Without commas, twelve and three look like one and twenty-three.", "after": 0.3 },
+				{ "text": "Put a comma between every token.", "after": 0.3 }
+			],
+			"tail": 0.4
+		},
+		{
+			"id": "recap",
+			"lines": [
+				{ "text": "Mark the nulls.", "caption": false, "after": 0.1 },
+				{ "text": "Write, then read.", "caption": false, "after": 0.1 },
+				{ "text": "Pick a delimiter.", "caption": false, "after": 0.1 },
+				{ "text": "O(n) time, O(n) space.", "say": "O of n time, O of n space.", "caption": false }
+			]
+		}
+	]
+}

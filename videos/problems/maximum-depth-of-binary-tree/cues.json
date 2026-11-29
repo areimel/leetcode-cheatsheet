@@ -1,0 +1,217 @@
+{
+	"total": 51.814,
+	"scenes": {
+		"hook": {
+			"start": 0,
+			"duration": 11.825,
+			"lines": [
+				{
+					"text": "Find how deep this tree goes.",
+					"start": 0.5,
+					"end": 2.361
+				},
+				{
+					"text": "Depth counts nodes on the longest path down.",
+					"start": 2.811,
+					"end": 5.842
+				},
+				{
+					"text": "One node alone can't tell you its depth.",
+					"start": 6.292,
+					"end": 8.8
+				},
+				{
+					"text": "Ask its children instead.",
+					"start": 9.25,
+					"end": 11.125
+				}
+			]
+		},
+		"children": {
+			"start": 11.825,
+			"duration": 6.904,
+			"lines": [
+				{
+					"text": "Depth is one, plus the deeper child.",
+					"start": 0.9,
+					"end": 3.344
+				},
+				{
+					"text": "An empty tree has depth zero.",
+					"start": 3.894,
+					"end": 6.304
+				}
+			]
+		},
+		"walk": {
+			"start": 18.729,
+			"duration": 11.454,
+			"lines": [
+				{
+					"text": "Leaves nine, fifteen and seven each answer one.",
+					"start": 0.9,
+					"end": 3.991
+				},
+				{
+					"text": "Twenty takes one plus the deeper side: two.",
+					"start": 4.541,
+					"end": 7.476
+				},
+				{
+					"text": "Three takes one plus two. Depth: three.",
+					"start": 8.026,
+					"end": 10.854
+				}
+			]
+		},
+		"trap": {
+			"start": 30.182,
+			"duration": 10.307,
+			"lines": [
+				{
+					"text": "Count nodes, not edges.",
+					"start": 0.9,
+					"end": 2.745
+				},
+				{
+					"text": "A lone node has depth one, not zero.",
+					"start": 3.295,
+					"end": 5.992
+				},
+				{
+					"text": "Three nodes on the path: three, twenty, fifteen.",
+					"start": 6.542,
+					"end": 9.707
+				}
+			]
+		},
+		"recap": {
+			"start": 40.489,
+			"duration": 9.724,
+			"lines": [
+				{
+					"text": "Ask the children.",
+					"start": 0.9,
+					"end": 2.117
+				},
+				{
+					"text": "Answers climb up.",
+					"start": 2.567,
+					"end": 3.848
+				},
+				{
+					"text": "Count nodes, not edges.",
+					"start": 4.298,
+					"end": 6.143
+				},
+				{
+					"text": "O(n) time, O(h) space.",
+					"start": 6.593,
+					"end": 9.024
+				}
+			]
+		}
+	},
+	"lines": [
+		{
+			"text": "Find how deep this tree goes.",
+			"start": 0.5,
+			"end": 2.361,
+			"scene": "hook"
+		},
+		{
+			"text": "Depth counts nodes on the longest path down.",
+			"start": 2.811,
+			"end": 5.842,
+			"scene": "hook"
+		},
+		{
+			"text": "One node alone can't tell you its depth.",
+			"start": 6.292,
+			"end": 8.8,
+			"scene": "hook"
+		},
+		{
+			"text": "Ask its children instead.",
+			"start": 9.25,
+			"end": 11.125,
+			"scene": "hook"
+		},
+		{
+			"text": "Depth is one, plus the deeper child.",
+			"start": 12.725,
+			"end": 15.168,
+			"scene": "children"
+		},
+		{
+			"text": "An empty tree has depth zero.",
+			"start": 15.718,
+			"end": 18.129,
+			"scene": "children"
+		},
+		{
+			"text": "Leaves nine, fifteen and seven each answer one.",
+			"start": 19.629,
+			"end": 22.72,
+			"scene": "walk"
+		},
+		{
+			"text": "Twenty takes one plus the deeper side: two.",
+			"start": 23.27,
+			"end": 26.205,
+			"scene": "walk"
+		},
+		{
+			"text": "Three takes one plus two. Depth: three.",
+			"start": 26.755,
+			"end": 29.582,
+			"scene": "walk"
+		},
+		{
+			"text": "Count nodes, not edges.",
+			"start": 31.082,
+			"end": 32.928,
+			"scene": "trap"
+		},
+		{
+			"text": "A lone node has depth one, not zero.",
+			"start": 33.478,
+			"end": 36.174,
+			"scene": "trap"
+		},
+		{
+			"text": "Three nodes on the path: three, twenty, fifteen.",
+			"start": 36.724,
+			"end": 39.889,
+			"scene": "trap"
+		},
+		{
+			"text": "Ask the children.",
+			"start": 41.389,
+			"end": 42.607,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Answers climb up.",
+			"start": 43.057,
+			"end": 44.337,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Count nodes, not edges.",
+			"start": 44.787,
+			"end": 46.632,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "O(n) time, O(h) space.",
+			"start": 47.082,
+			"end": 49.514,
+			"scene": "recap",
+			"caption": false
+		}
+	]
+}

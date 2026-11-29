@@ -1,0 +1,39 @@
+<!-- Hook: the tree and its whole string at frame 0; "left or right?" is the ambiguity; nulls fix it. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #hook-seal { position: absolute; right: 96px; top: 118px; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-ground" class="lc-ground">
+      <div id="hook-stage" class="lc-stage">
+        <div id="hook-seal" class="lc-seal">文</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('hook'), S = '#hook-stage', L = LC.serde;
+      LC.backdrop('#hook-ground', 'paper');
+      const T = L.tree(S, 'hook-t'), row = L.row(S, 'hook-row');
+      const down = L.note(S, 'hook-down', '↓', 480, 975), up = L.note(S, 'hook-up', '↑', 600, 975);
+      const q1 = L.note(S, 'hook-q1', 'left?', T.pos(1).x - 130, T.pos(1).y), q2 = L.note(S, 'hook-q2', 'right?', T.pos(1).x + 140, T.pos(1).y);
+      down.style.fontSize = up.style.fontSize = '84px';
+      LC.hide([down, up, q1, q2]);
+
+      // "tree into a string, then back": an arrow down, an arrow up.
+      LC.pop(tl, down, c.t(0) + 0.7);
+      LC.pop(tl, up, c.t(0) + 1.5);
+
+      // "is 2 left or right?": node 2 is circled in ochre and both answers are plausible.
+      LC.ink(tl, T.nodes[1], c.t(1) + 0.5, { bg: LC.C.indigo, fg: LC.C.paper });
+      LC.pop(tl, q1, c.t(1) + 1.2);
+      LC.pop(tl, q2, c.t(1) + 2.0);
+
+      // "mark every null": the question goes, the six hashes are inked in the string.
+      LC.out(tl, [q1, q2], c.t(2) - 0.1);
+      L.HASH.forEach((k, j) => LC.ink(tl, row.cells[k], c.t(2) + 0.3 + j * 0.28, L.OCHRE));
+      window.__timelines['hook'] = tl;
+    })();
+  </script>
+</template>

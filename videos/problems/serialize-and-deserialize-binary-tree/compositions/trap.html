@@ -1,0 +1,38 @@
+<!-- III · Pick a Delimiter: "123" could be 12,3 or 1,23; a comma between tokens settles it. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .trap-code { left: 0; right: 0; margin: 0 auto; width: fit-content; top: 470px; font-size: 64px; }
+    .trap-comma { left: 700px; font-size: 44px; padding: 8px 20px 10px; }
+  </style>
+  <div id="root" data-composition-id="trap" data-width="1080" data-height="1920">
+    <div id="trap-ground" class="lc-ground">
+      <div id="trap-stage" class="lc-stage">
+        <div id="trap-plain" class="lc-code trap-code">123</div>
+        <div id="trap-cb" class="lc-code trap-comma" style="top: 646px">12<em>,</em>3</div>
+        <div id="trap-ca" class="lc-code trap-comma" style="top: 786px">1<em>,</em>23</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('trap'), S = '#trap-stage';
+      LC.backdrop('#trap-ground', 'night');
+      LC.screen(tl, '#trap-ground', { from: 'right' });
+      const rowB = LC.cells(S, { id: 'trap-rb', values: ['12', '3'], x: 330, y: 650, size: 90, gap: 8, index: false });
+      const rowA = LC.cells(S, { id: 'trap-ra', values: ['1', '23'], x: 330, y: 790, size: 90, gap: 8, index: false });
+      LC.hide(['#trap-plain', '#trap-cb', '#trap-ca', ...rowA.all(), ...rowB.all()]);
+
+      // "without commas": the joined string reads two ways, and is struck.
+      LC.pop(tl, '#trap-plain', c.t(0) + 0.1);
+      LC.pop(tl, rowB.all(), c.t(0) + 1.4, { stagger: 0.1 });
+      LC.pop(tl, rowA.all(), c.t(0) + 2.4, { stagger: 0.1 });
+      LC.strike(tl, '#trap-plain', c.end(0) - 0.1, { angle: -6 });
+
+      // "a comma between every token": each reading gets its own string.
+      LC.pop(tl, '#trap-cb', c.t(1) + 0.3);
+      LC.pop(tl, '#trap-ca', c.t(1) + 1.0);
+      window.__timelines['trap'] = tl;
+    })();
+  </script>
+</template>

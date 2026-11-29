@@ -1,0 +1,44 @@
+<!-- III · Freeze the Size: re-reading the size mid-loop mixes levels; frozen, each pass is one level. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #freeze-code { position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content; top: 1120px; font-size: 42px; }
+  </style>
+  <div id="root" data-composition-id="freeze" data-width="1080" data-height="1920">
+    <div id="freeze-ground" class="lc-ground">
+      <div id="freeze-stage" class="lc-stage">
+        <div id="freeze-code" class="lc-code">range(<em>len(queue)</em>)</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('freeze'), S = '#freeze-stage', L = LC.levelOrder;
+      LC.backdrop('#freeze-ground', 'night');
+      LC.screen(tl, '#freeze-ground', { from: 'up' });
+      const T = L.tree(S, 'freeze-t');
+      const Q = L.queue(S, 'freeze-q', true);
+      const W = LC.window(S, Q, { id: 'freeze-w', from: 0, to: 1, color: LC.C.teal });
+      const bad = L.results(S, 'freeze-bad', ['[3, 9, 20]'], [LC.C.coral]);
+      LC.hide(['#freeze-code', ...Q.all()]);
+
+      // "re-read the size mid-loop": 9 and 20 are pushed, the size reads 3, and they join the root's level.
+      LC.pop(tl, Q.all(), c.t(0) - 0.4);
+      LC.setCell(tl, Q, 0, 3, c.t(0) - 0.1);
+      LC.setCell(tl, Q, 0, '', c.t(0) + 0.6); L.ink(tl, T, 0, c.t(0) + 0.6);
+      LC.setCell(tl, Q, 0, 9, c.t(0) + 1.0); LC.setCell(tl, Q, 1, 20, c.t(0) + 1.2);
+      LC.setCell(tl, Q, 0, '', c.t(0) + 1.7); L.ink(tl, T, 1, c.t(0) + 1.7, LC.C.red);
+      LC.setCell(tl, Q, 1, '', c.t(0) + 1.9); L.ink(tl, T, 2, c.t(0) + 1.9, LC.C.red);
+      LC.pop(tl, bad[0], c.t(0) + 2.0);
+      LC.strike(tl, bad[0], c.t(0) + 2.4);
+
+      // "freeze the size": the level is its own pass again.
+      LC.out(tl, bad[0], c.t(1) + 0.0);
+      LC.setCell(tl, Q, 0, 9, c.t(1) + 0.1); LC.setCell(tl, Q, 1, 20, c.t(1) + 0.1);
+      L.ink(tl, T, 1, c.t(1) + 0.1); L.ink(tl, T, 2, c.t(1) + 0.1);
+      LC.show(tl, W.el, c.t(1) + 0.8);
+      LC.pop(tl, '#freeze-code', c.t(1) + 1.2);
+      window.__timelines['freeze'] = tl;
+    })();
+  </script>
+</template>

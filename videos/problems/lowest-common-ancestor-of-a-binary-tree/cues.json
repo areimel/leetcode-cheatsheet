@@ -1,0 +1,217 @@
+{
+	"total": 53.462,
+	"scenes": {
+		"hook": {
+			"start": 0,
+			"duration": 9.471,
+			"lines": [
+				{
+					"text": "Find the lowest node above 7 and 1.",
+					"start": 0.5,
+					"end": 3.179
+				},
+				{
+					"text": "No search order says which way.",
+					"start": 3.629,
+					"end": 5.661
+				},
+				{
+					"text": "Instead, each call reports what it found.",
+					"start": 6.111,
+					"end": 8.771
+				}
+			]
+		},
+		"report": {
+			"start": 9.471,
+			"duration": 9.11,
+			"lines": [
+				{
+					"text": "Hit a target? Return it. Else pass up the children's finds.",
+					"start": 0.9,
+					"end": 4.702
+				},
+				{
+					"text": "Both sides found one? This node is the answer.",
+					"start": 5.252,
+					"end": 8.51
+				}
+			]
+		},
+		"walk": {
+			"start": 18.581,
+			"duration": 14.155,
+			"lines": [
+				{
+					"text": "Look for 7 and 1.",
+					"start": 0.9,
+					"end": 2.623
+				},
+				{
+					"text": "Six: nothing. Seven is a target: return it.",
+					"start": 3.073,
+					"end": 6.211
+				},
+				{
+					"text": "Two and 5 pass 7 up. 1 returns itself.",
+					"start": 6.761,
+					"end": 10.043
+				},
+				{
+					"text": "Left has 7, right has 1. Three wins.",
+					"start": 10.593,
+					"end": 13.555
+				}
+			]
+		},
+		"stop": {
+			"start": 32.737,
+			"duration": 9.322,
+			"lines": [
+				{
+					"text": "Now look for 5 and 4.",
+					"start": 0.9,
+					"end": 2.759
+				},
+				{
+					"text": "Five is a target: return it at once.",
+					"start": 3.209,
+					"end": 5.881
+				},
+				{
+					"text": "Don't dig below. Five wins.",
+					"start": 6.431,
+					"end": 8.622
+				}
+			]
+		},
+		"recap": {
+			"start": 42.059,
+			"duration": 9.803,
+			"lines": [
+				{
+					"text": "Report what you found.",
+					"start": 0.9,
+					"end": 2.493
+				},
+				{
+					"text": "Two reports: split.",
+					"start": 2.943,
+					"end": 4.443
+				},
+				{
+					"text": "Stop at a target.",
+					"start": 4.893,
+					"end": 6.222
+				},
+				{
+					"text": "O(n) time, O(h) space.",
+					"start": 6.672,
+					"end": 9.103
+				}
+			]
+		}
+	},
+	"lines": [
+		{
+			"text": "Find the lowest node above 7 and 1.",
+			"start": 0.5,
+			"end": 3.179,
+			"scene": "hook"
+		},
+		{
+			"text": "No search order says which way.",
+			"start": 3.629,
+			"end": 5.661,
+			"scene": "hook"
+		},
+		{
+			"text": "Instead, each call reports what it found.",
+			"start": 6.111,
+			"end": 8.771,
+			"scene": "hook"
+		},
+		{
+			"text": "Hit a target? Return it. Else pass up the children's finds.",
+			"start": 10.371,
+			"end": 14.173,
+			"scene": "report"
+		},
+		{
+			"text": "Both sides found one? This node is the answer.",
+			"start": 14.723,
+			"end": 17.981,
+			"scene": "report"
+		},
+		{
+			"text": "Look for 7 and 1.",
+			"start": 19.481,
+			"end": 21.204,
+			"scene": "walk"
+		},
+		{
+			"text": "Six: nothing. Seven is a target: return it.",
+			"start": 21.654,
+			"end": 24.792,
+			"scene": "walk"
+		},
+		{
+			"text": "Two and 5 pass 7 up. 1 returns itself.",
+			"start": 25.342,
+			"end": 28.625,
+			"scene": "walk"
+		},
+		{
+			"text": "Left has 7, right has 1. Three wins.",
+			"start": 29.175,
+			"end": 32.137,
+			"scene": "walk"
+		},
+		{
+			"text": "Now look for 5 and 4.",
+			"start": 33.637,
+			"end": 35.495,
+			"scene": "stop"
+		},
+		{
+			"text": "Five is a target: return it at once.",
+			"start": 35.945,
+			"end": 38.617,
+			"scene": "stop"
+		},
+		{
+			"text": "Don't dig below. Five wins.",
+			"start": 39.167,
+			"end": 41.359,
+			"scene": "stop"
+		},
+		{
+			"text": "Report what you found.",
+			"start": 42.959,
+			"end": 44.552,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Two reports: split.",
+			"start": 45.002,
+			"end": 46.502,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Stop at a target.",
+			"start": 46.952,
+			"end": 48.281,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "O(n) time, O(h) space.",
+			"start": 48.731,
+			"end": 51.162,
+			"scene": "recap",
+			"caption": false
+		}
+	]
+}

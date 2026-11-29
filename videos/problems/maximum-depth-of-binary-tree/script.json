@@ -1,0 +1,56 @@
+{
+	"slug": "problems/maximum-depth-of-binary-tree",
+	"title": "Maximum Depth of Binary Tree",
+	"seal": "深",
+	"poster": 29.5,
+	"scenes": [
+		{
+			"id": "hook",
+			"lead": 0.5,
+			"lines": [
+				{ "text": "Find how deep this tree goes.", "after": 0.1 },
+				{ "text": "Depth counts nodes on the longest path down.", "after": 0.1 },
+				{ "text": "One node alone can't tell you its depth.", "after": 0.1 },
+				{ "text": "Ask its children instead." }
+			]
+		},
+		{
+			"id": "children",
+			"card": { "numeral": "I", "title": "Ask the Children", "sub": "Maximum Depth, idea one", "color": "#d9776a" },
+			"lines": [
+				{ "text": "Depth is one, plus the deeper child.", "after": 0.2 },
+				{ "text": "An empty tree has depth zero.", "after": 0.2 }
+			],
+			"tail": 0.4
+		},
+		{
+			"id": "walk",
+			"card": { "numeral": "II", "title": "Answers Climb Up", "sub": "Maximum Depth, idea two", "color": "#6fb0a2" },
+			"lines": [
+				{ "text": "Leaves nine, fifteen and seven each answer one.", "after": 0.2 },
+				{ "text": "Twenty takes one plus the deeper side: two.", "after": 0.2 },
+				{ "text": "Three takes one plus two. Depth: three.", "after": 0.2 }
+			],
+			"tail": 0.4
+		},
+		{
+			"id": "trap",
+			"card": { "numeral": "III", "title": "Nodes, Not Edges", "sub": "Maximum Depth, idea three", "color": "#d7a03a" },
+			"lines": [
+				{ "text": "Count nodes, not edges.", "after": 0.2 },
+				{ "text": "A lone node has depth one, not zero.", "after": 0.2 },
+				{ "text": "Three nodes on the path: three, twenty, fifteen.", "after": 0.2 }
+			],
+			"tail": 0.4
+		},
+		{
+			"id": "recap",
+			"lines": [
+				{ "text": "Ask the children.", "caption": false, "after": 0.1 },
+				{ "text": "Answers climb up.", "caption": false, "after": 0.1 },
+				{ "text": "Count nodes, not edges.", "caption": false, "after": 0.1 },
+				{ "text": "O(n) time, O(h) space.", "say": "O of n time, O of h space.", "caption": false }
+			]
+		}
+	]
+}

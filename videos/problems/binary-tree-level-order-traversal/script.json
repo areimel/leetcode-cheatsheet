@@ -1,0 +1,119 @@
+{
+	"slug": "problems/binary-tree-level-order-traversal",
+	"title": "Binary Tree Level Order Traversal",
+	"seal": "層",
+	"poster": 34,
+	"scenes": [
+		{
+			"id": "hook",
+			"lead": 0.5,
+			"lines": [
+				{
+					"text": "Group a tree's values by level.",
+					"after": 0.1
+				},
+				{
+					"text": "Recursion dives to the bottom first: wrong for rows.",
+					"after": 0.1
+				},
+				{
+					"text": "A queue visits nodes in exactly the right order."
+				}
+			]
+		},
+		{
+			"id": "queue",
+			"card": {
+				"numeral": "I",
+				"title": "One Level per Pass",
+				"sub": "Level Order Traversal, idea one",
+				"color": "#d9776a"
+			},
+			"lines": [
+				{
+					"text": "Take from the front, push children onto the back.",
+					"after": 0.2
+				},
+				{
+					"text": "Each pass, the queue holds exactly one level.",
+					"after": 0.2
+				},
+				{
+					"text": "Read its size once, and process that many.",
+					"after": 0.2
+				}
+			],
+			"tail": 0.3
+		},
+		{
+			"id": "walk",
+			"card": {
+				"numeral": "II",
+				"title": "Pass by Pass",
+				"sub": "Level Order Traversal, idea two",
+				"color": "#6fb0a2"
+			},
+			"lines": [
+				{
+					"text": "Size one: take three, push nine and twenty.",
+					"say": "Size one: take three, push nine and twenty.",
+					"after": 0.2
+				},
+				{
+					"text": "Size two: nine, then twenty; push fifteen, seven.",
+					"after": 0.2
+				},
+				{
+					"text": "Size two: fifteen, seven. Queue empty. Three levels.",
+					"after": 0.2
+				}
+			],
+			"tail": 0.3
+		},
+		{
+			"id": "freeze",
+			"card": {
+				"numeral": "III",
+				"title": "Freeze the Size",
+				"sub": "Level Order Traversal, idea three",
+				"color": "#d7a03a"
+			},
+			"lines": [
+				{
+					"text": "Re-read the size mid-loop, and levels bleed.",
+					"after": 0.2
+				},
+				{
+					"text": "Freeze the size before the inner loop.",
+					"after": 0.2
+				}
+			],
+			"tail": 0.3
+		},
+		{
+			"id": "recap",
+			"lines": [
+				{
+					"text": "One level per pass.",
+					"caption": false,
+					"after": 0.1
+				},
+				{
+					"text": "Pass by pass.",
+					"caption": false,
+					"after": 0.1
+				},
+				{
+					"text": "Freeze the size.",
+					"caption": false,
+					"after": 0.1
+				},
+				{
+					"text": "O(n) time, O(n) space.",
+					"say": "O of n time, O of n space.",
+					"caption": false
+				}
+			]
+		}
+	]
+}

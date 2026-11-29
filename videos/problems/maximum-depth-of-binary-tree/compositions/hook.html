@@ -1,0 +1,32 @@
+<!-- Hook: the whole tree at frame 0; the longest path; one node cannot answer; its children are asked. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #hook-seal { position: absolute; right: 96px; top: 118px; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-ground" class="lc-ground">
+      <div id="hook-stage" class="lc-stage">
+        <div id="hook-seal" class="lc-seal">深</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('hook'), S = '#hook-stage', L = LC.maxd;
+      LC.backdrop('#hook-ground', 'paper');
+      const T = L.tree(S, 'hook-t');
+      const q0 = L.badge(S, T, 'hook-q0', '?', 0, 1), q1 = L.badge(S, T, 'hook-q1', '?', 1, -1), q2 = L.badge(S, T, 'hook-q2', '?', 2, 1);
+
+      // "longest path down": 3 -> 20 -> 15 is drawn in red.
+      LC.draw(tl, L.redEdge(S, T, 'hook-e2', 2), c.t(1) + 1.2, { dur: 0.4 });
+      LC.draw(tl, L.redEdge(S, T, 'hook-e5', 5), c.t(1) + 1.7, { dur: 0.4 });
+      // "one node alone can't tell you": a question on the root.
+      LC.pop(tl, q0, c.t(2) + 1.0);
+      // "ask its children": a question on each child.
+      LC.pop(tl, q1, c.t(3) + 0.4);
+      LC.pop(tl, q2, c.t(3) + 0.7);
+      window.__timelines['hook'] = tl;
+    })();
+  </script>
+</template>

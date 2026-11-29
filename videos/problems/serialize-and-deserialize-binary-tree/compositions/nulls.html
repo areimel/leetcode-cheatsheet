@@ -1,0 +1,35 @@
+<!-- I · Mark the Nulls: a preorder walk, then a hash in every empty child slot. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="nulls" data-width="1080" data-height="1920">
+    <div id="nulls-ground" class="lc-ground">
+      <div id="nulls-stage" class="lc-stage"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('nulls'), S = '#nulls-stage', L = LC.serde;
+      LC.backdrop('#nulls-ground', 'dawn');
+      LC.screen(tl, '#nulls-ground', { from: 'left' });
+      const T = L.tree(S, 'nulls-t');
+      const tok = LC.token(S, { id: 'nulls-tok', size: 110, color: LC.C.indigo });
+      const p0 = T.pos(0);
+      tl.set(tok, { x: p0.x - tok._half, y: p0.y - tok._half }, 0);
+      LC.hide(tok);
+
+      // "node, left, right": the ring visits 1, 2, 3, 4, 5.
+      LC.pop(tl, tok, c.t(0) + 0.2);
+      [1, 2, 5, 6].forEach((i, k) => LC.tokenTo(tl, tok, T.pos(i), c.t(0) + 0.65 + k * 0.45, { dur: 0.35 }));
+
+      // "a hash for every missing child": six hashes, one per empty slot.
+      LC.out(tl, tok, c.t(1) - 0.1);
+      [[1, -1], [1, 1], [5, -1], [5, 1], [6, -1], [6, 1]].forEach(([i, side], k) => {
+        const s = L.slot(T, i, side), h = L.note(S, 'nulls-h' + k, '#', s.x, s.y, 'serde-hash');
+        LC.pop(tl, h, c.t(1) + 0.1 + k * 0.38);
+      });
+      window.__timelines['nulls'] = tl;
+    })();
+  </script>
+</template>

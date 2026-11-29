@@ -1,0 +1,40 @@
+<!-- Hook: the whole tree at frame 0; the two subtrees exchange; one node's job. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #hook-seal { position: absolute; right: 96px; top: 118px; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-ground" class="lc-ground">
+      <div id="hook-stage" class="lc-stage">
+        <div id="hook-seal" class="lc-seal">反</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('hook'), S = '#hook-stage', I = LC.invertBinaryTree;
+      LC.backdrop('#hook-ground', 'paper');
+      const T = I.tree(S, 'hook-t');
+      const arcs = I.arcs(S, 'hook-arc', T);
+      const note = LC.label(S, { id: 'hook-note', text: 'the whole mirror at once', x: 540, y: 1175, color: LC.C.ink });
+      note.style.fontSize = '50px';
+      const tok = LC.token(S, { id: 'hook-tok', size: T.size });
+      const code = I.code(S, 'hook-code', '<em>invert</em>(node)', 300, 1100);
+      gsap.set(tok, { x: T.pos(0).x - tok._half, y: T.pos(0).y - tok._half });
+      LC.hide(code);
+
+      // "flip left to right": the two halves point at each other.
+      arcs.forEach((a, k) => LC.arcDraw(tl, a, c.t(0) + 0.6 + k * 0.3, { dur: 0.5 }));
+      // "don't picture the whole mirror": that picture is crossed out.
+      LC.out(tl, arcs, c.t(1) - 0.1);
+      LC.blurIn(tl, note, c.t(1) + 0.2);
+      LC.strike(tl, note, c.t(1) + 1.2, { angle: -2 });
+      // "give one node a job": the ring lands on the root and its call appears.
+      LC.out(tl, note, c.t(2) - 0.1);
+      LC.pop(tl, tok, c.t(2) + 0.1);
+      LC.pop(tl, code, c.t(2) + 0.7);
+      window.__timelines['hook'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,39 @@
+<!-- III · Nodes, Not Edges: counting edges gives 2 (struck); counting nodes gives 3. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="trap" data-width="1080" data-height="1920">
+    <div id="trap-ground" class="lc-ground">
+      <div id="trap-stage" class="lc-stage"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('trap'), S = '#trap-stage', L = LC.maxd;
+      LC.backdrop('#trap-ground', 'night');
+      LC.screen(tl, '#trap-ground', { from: 'up' });
+      const T = L.tree(S, 'trap-t'), teal = { bg: LC.C.teal, fg: LC.C.ink };
+
+      // "count nodes, not edges": the path is drawn in red and counted by edges: 2 (wrong).
+      LC.draw(tl, L.redEdge(S, T, 'trap-e2', 2), c.t(0) + 0.5, { dur: 0.35 });
+      LC.draw(tl, L.redEdge(S, T, 'trap-e5', 5), c.t(0) + 0.9, { dur: 0.35 });
+      const bad = L.note(S, 'trap-bad', '2 edges', 540, 1130); bad.style.color = LC.C.paper;
+      LC.pop(tl, bad, c.t(0) + 1.3);
+      LC.strike(tl, bad, c.end(0) - 0.1, { angle: -6 });
+
+      // "a lone node has depth one": the leaf 15 alone counts 1, not 0.
+      LC.out(tl, bad, c.t(1) + 0.1);
+      LC.ink(tl, T.nodes[5], c.t(1) + 0.5, teal);
+      LC.pop(tl, L.badge(S, T, 'trap-n1', '1', 5, -1), c.t(1) + 0.6);
+
+      // "three nodes on the path": 20 and 3 join, counted 2, 3; the note says 3 nodes.
+      LC.ink(tl, T.nodes[2], c.t(2) + 0.9, teal);
+      LC.pop(tl, L.badge(S, T, 'trap-n2', '2', 2, 1), c.t(2) + 1.0);
+      LC.ink(tl, T.nodes[0], c.t(2) + 1.5, teal);
+      LC.pop(tl, L.badge(S, T, 'trap-n3', '3', 0, 1), c.t(2) + 1.6);
+      const good = L.note(S, 'trap-good', '3 nodes', 540, 1130); good.style.color = LC.C.paper; LC.pop(tl, good, c.t(2) + 2.0);
+      window.__timelines['trap'] = tl;
+    })();
+  </script>
+</template>

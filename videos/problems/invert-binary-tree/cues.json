@@ -1,0 +1,206 @@
+{
+	"total": 49.451,
+	"scenes": {
+		"hook": {
+			"start": 0,
+			"duration": 9.682,
+			"lines": [
+				{
+					"text": "Flip this tree left to right.",
+					"start": 0.5,
+					"end": 2.396
+				},
+				{
+					"text": "Don't picture the whole mirrored tree at once.",
+					"start": 2.946,
+					"end": 5.711
+				},
+				{
+					"text": "Give one node a job, and trust the recursion.",
+					"start": 6.161,
+					"end": 8.982
+				}
+			]
+		},
+		"job": {
+			"start": 9.682,
+			"duration": 7.658,
+			"lines": [
+				{
+					"text": "Invert both subtrees, then swap the two results.",
+					"start": 0.9,
+					"end": 4.135
+				},
+				{
+					"text": "The empty tree is its own mirror.",
+					"start": 4.685,
+					"end": 7.058
+				}
+			]
+		},
+		"walk": {
+			"start": 17.34,
+			"duration": 13.382,
+			"lines": [
+				{
+					"text": "The recursion reaches the leaves first.",
+					"start": 0.9,
+					"end": 3.568
+				},
+				{
+					"text": "Under 7, six and nine trade places.",
+					"start": 4.018,
+					"end": 6.765
+				},
+				{
+					"text": "Under 2, one and three trade places.",
+					"start": 7.315,
+					"end": 9.75
+				},
+				{
+					"text": "Last, 2 and 7 swap under 4.",
+					"start": 10.3,
+					"end": 12.682
+				}
+			]
+		},
+		"trap": {
+			"start": 30.722,
+			"duration": 7.421,
+			"lines": [
+				{
+					"text": "Overwrite left first, and a subtree is lost.",
+					"start": 0.9,
+					"end": 3.731
+				},
+				{
+					"text": "Compute both results, then assign.",
+					"start": 4.281,
+					"end": 6.721
+				}
+			]
+		},
+		"recap": {
+			"start": 38.143,
+			"duration": 9.708,
+			"lines": [
+				{
+					"text": "One node's job.",
+					"start": 0.9,
+					"end": 2.345
+				},
+				{
+					"text": "Leaves up.",
+					"start": 2.795,
+					"end": 3.67
+				},
+				{
+					"text": "Compute both, then assign.",
+					"start": 4.12,
+					"end": 6.127
+				},
+				{
+					"text": "O of n time, O of h space.",
+					"start": 6.577,
+					"end": 9.008
+				}
+			]
+		}
+	},
+	"lines": [
+		{
+			"text": "Flip this tree left to right.",
+			"start": 0.5,
+			"end": 2.396,
+			"scene": "hook"
+		},
+		{
+			"text": "Don't picture the whole mirrored tree at once.",
+			"start": 2.946,
+			"end": 5.711,
+			"scene": "hook"
+		},
+		{
+			"text": "Give one node a job, and trust the recursion.",
+			"start": 6.161,
+			"end": 8.982,
+			"scene": "hook"
+		},
+		{
+			"text": "Invert both subtrees, then swap the two results.",
+			"start": 10.582,
+			"end": 13.817,
+			"scene": "job"
+		},
+		{
+			"text": "The empty tree is its own mirror.",
+			"start": 14.367,
+			"end": 16.74,
+			"scene": "job"
+		},
+		{
+			"text": "The recursion reaches the leaves first.",
+			"start": 18.24,
+			"end": 20.908,
+			"scene": "walk"
+		},
+		{
+			"text": "Under 7, six and nine trade places.",
+			"start": 21.358,
+			"end": 24.105,
+			"scene": "walk"
+		},
+		{
+			"text": "Under 2, one and three trade places.",
+			"start": 24.655,
+			"end": 27.09,
+			"scene": "walk"
+		},
+		{
+			"text": "Last, 2 and 7 swap under 4.",
+			"start": 27.64,
+			"end": 30.022,
+			"scene": "walk"
+		},
+		{
+			"text": "Overwrite left first, and a subtree is lost.",
+			"start": 31.622,
+			"end": 34.453,
+			"scene": "trap"
+		},
+		{
+			"text": "Compute both results, then assign.",
+			"start": 35.003,
+			"end": 37.443,
+			"scene": "trap"
+		},
+		{
+			"text": "One node's job.",
+			"start": 39.043,
+			"end": 40.488,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Leaves up.",
+			"start": 40.938,
+			"end": 41.813,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Compute both, then assign.",
+			"start": 42.263,
+			"end": 44.27,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "O of n time, O of h space.",
+			"start": 44.72,
+			"end": 47.151,
+			"scene": "recap",
+			"caption": false
+		}
+	]
+}

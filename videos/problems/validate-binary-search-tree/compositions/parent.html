@@ -1,0 +1,41 @@
+<!-- III · Not Just the Parent: every parent check passes, yet 6 is right of 10 and smaller. -->
+<template>
+  <style>#root { position: absolute; inset: 0; }</style>
+  <div id="root" data-composition-id="parent" data-width="1080" data-height="1920">
+    <div id="parent-ground" class="lc-ground"><div id="parent-stage" class="lc-stage"></div></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('parent'), S = '#parent-stage', V = LC.vbst;
+      LC.backdrop('#parent-ground', 'night');
+      LC.screen(tl, '#parent-ground', { from: 'up' });
+      const T = V.tree(S, 'parent-t', V.DEEP);
+      const stamp = V.verdict(S, 'parent-stamp', 'false');
+      const ticks = [[1, -52], [2, 52], [5, -52], [6, 52]].map(([i, dx], k) => V.tick(S, T, 'parent-tick' + k, i, dx));
+      const cmp = V.range(S, 'parent-cmp', '6 < 10', T.pos(5).x - 190, T.pos(5).y);
+      const r15 = V.range(S, 'parent-r15', '(10, ∞)', T.pos(2).x + 190, T.pos(2).y);
+      const r6 = V.range(S, 'parent-r6', '(10, 15)', T.pos(5).x - 190, T.pos(5).y);
+      const tok = V.rootToken(tl, S, 'parent-tok', T);
+
+      // "every parent-child pair looks fine": a tick on each edge.
+      ticks.forEach((el, k) => LC.pop(tl, el, c.t(0) + 0.5 + k * 0.5));
+      // "Six sits right of ten, yet is smaller": the path 10 -> 15 -> 6 turns red, 6 struck.
+      const e15 = V.redEdge(S, T, 'parent-red15', 2), e6 = V.redEdge(S, T, 'parent-red6', 5);
+      LC.draw(tl, e15, c.t(1) + 0.3, { dur: 0.35 });
+      LC.draw(tl, e6, c.t(1) + 0.7, { dur: 0.35 });
+      LC.pop(tl, cmp, c.t(1) + 1.3);
+      LC.strike(tl, T.nodes[5], c.end(1) - 0.2, { angle: -30 });
+      // "Range ten to fifteen rejects it": the ring carries the range down to 6.
+      LC.out(tl, [cmp, ...ticks], c.t(2) - 0.1);
+      LC.pop(tl, tok, c.t(2) + 0.1);
+      LC.tokenTo(tl, tok, T.pos(2), c.t(2) + 0.4);
+      LC.pop(tl, r15, c.t(2) + 0.7);
+      LC.tokenTo(tl, tok, T.pos(5), c.t(2) + 1.0);
+      LC.pop(tl, r6, c.t(2) + 1.5);
+      LC.ink(tl, T.nodes[5], c.t(2) + 1.8, { bg: LC.C.red, fg: LC.C.paper });
+      tl.to(T.nodes[5].querySelector('.lc-strike'), { backgroundColor: LC.C.paper, duration: 0.22 }, c.t(2) + 1.8); // strike stays visible on the red ink
+      LC.stamp(tl, stamp, c.t(2) + 2.1);
+      window.__timelines['parent'] = tl;
+    })();
+  </script>
+</template>

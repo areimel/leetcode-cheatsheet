@@ -1,0 +1,35 @@
+<!-- Hook: the whole example tree at frame 0; the rule named; the parent-only shortcut questioned. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #hook-seal { position: absolute; right: 96px; top: 118px; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-ground" class="lc-ground">
+      <div id="hook-stage" class="lc-stage"><div id="hook-seal" class="lc-seal">界</div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('hook'), S = '#hook-stage', V = LC.vbst;
+      LC.backdrop('#hook-ground', 'paper');
+      const T = V.tree(S, 'hook-t');
+      const tok = V.rootToken(tl, S, 'hook-tok', T);
+
+      // "Is this a valid binary search tree?": the ring marks the root.
+      LC.pop(tl, tok, c.t(0) + 0.9);
+      // "all left smaller, all right larger": words beside each side.
+      const sm = V.range(S, 'hook-sm', 'smaller', T.pos(1).x - 150, T.pos(1).y);
+      const lg = V.range(S, 'hook-lg', 'larger', T.pos(2).x + 150, T.pos(2).y);
+      LC.pop(tl, sm, c.t(1) + 0.7);
+      LC.pop(tl, lg, c.t(1) + 1.5);
+      // "parent and child is tempting": a tick on one edge, then a question over the deep nodes.
+      const tick = V.tick(S, T, 'hook-tick', 1, -50);
+      const q = V.range(S, 'hook-q', '?', T.pos(5).x - 10, T.pos(5).y + 110);
+      LC.out(tl, [sm, lg], c.t(2) - 0.1);
+      LC.pop(tl, tick, c.t(2) + 0.5);
+      LC.pop(tl, q, c.t(2) + 1.6);
+      window.__timelines['hook'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,43 @@
+<!-- III · Stop at a Target: p = 5, q = 4. 5 returns at once; searching below it is wasted. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #stop-bad { position: absolute; left: 290px; top: 1105px; width: 500px; display: flex; justify-content: center; font-size: 44px; }
+  </style>
+  <div id="root" data-composition-id="stop" data-width="1080" data-height="1920">
+    <div id="stop-ground" class="lc-ground">
+      <div id="stop-stage" class="lc-stage">
+        <div id="stop-bad" class="lc-code"><span>search <em>below</em> 5</span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('stop'), S = '#stop-stage', L = LC.lca;
+      LC.backdrop('#stop-ground', 'night');
+      LC.screen(tl, '#stop-ground', { from: 'down' });
+      const T = L.tree(S, 'stop-t'), n = (v) => T.nodes[L.N[v]], at = (v) => T.pos(L.N[v]);
+      const tok = LC.token(S, { id: 'stop-tok', size: T.size });
+      const r5 = L.badge(S, T, 'stop-r5', '5', 5, -1, false), r3 = L.badge(S, T, 'stop-r3', '5', 3, -1, false);
+      const stamp = L.verdict(S, 'stop-stamp', 'answer: 5');
+      LC.hide('#stop-bad');
+
+      // L0 "now look for 5 and 4"
+      L.marks(tl, S, T, 'stop', 5, 4, c.t(0) + 0.2);
+      // L1 "five is a target: return it at once": the ring goes 3 -> 5 and stops.
+      gsap.set(tok, { x: at(3).x - tok._half, y: at(3).y - tok._half });
+      LC.pop(tl, tok, c.t(1) + 0.1);
+      LC.tokenTo(tl, tok, at(5), c.t(1) + 0.7);
+      LC.pop(tl, r5, c.t(1) + 1.4);
+      // L2 "don't dig below": digging is struck out, then 5 climbs to the root as the answer.
+      LC.pop(tl, '#stop-bad', c.t(2) + 0.1);
+      LC.strike(tl, '#stop-bad', c.t(2) + 0.7, { angle: -3 });
+      LC.out(tl, '#stop-bad', c.t(2) + 1.5);
+      LC.draw(tl, L.redEdge(S, T, 'stop-e5', 5), c.t(2) + 1.5);
+      LC.pop(tl, r3, c.t(2) + 1.85);
+      LC.ink(tl, n(5), c.t(2) + 1.85, L.ink.ans);
+      LC.stamp(tl, stamp, c.t(2) + 2.3);
+      window.__timelines['stop'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,31 @@
+<!-- I · Carry the Range: (low, high) goes down; left sets high, right sets low. -->
+<template>
+  <style>#root { position: absolute; inset: 0; }</style>
+  <div id="root" data-composition-id="range" data-width="1080" data-height="1920">
+    <div id="range-ground" class="lc-ground"><div id="range-stage" class="lc-stage"></div></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('range'), S = '#range-stage', V = LC.vbst;
+      LC.backdrop('#range-ground', 'dawn');
+      LC.screen(tl, '#range-ground', { from: 'left' });
+      const T = V.tree(S, 'range-t');
+      const at = (i, id, html) => { const s = V.spot(T, i); return V.range(S, id, html, s.x, s.y); };
+      const r0 = at(0, 'range-r0', '(low, high)');
+      const r1 = at(1, 'range-r1', '(low, <b style="color:var(--lc-ochre);text-decoration:underline">5</b>)');
+      const r2 = at(2, 'range-r2', '(<b style="color:var(--lc-ochre);text-decoration:underline">5</b>, high)');
+      const tok = V.rootToken(tl, S, 'range-tok', T);
+
+      // "Carry an allowed range down": the ring sits on the root with the plain range.
+      LC.pop(tl, tok, c.t(0) + 0.3);
+      LC.pop(tl, r0, c.t(0) + 1.3);
+      // "Going left, the node becomes the new high."
+      LC.tokenTo(tl, tok, T.pos(1), c.t(1) + 0.2);
+      LC.pop(tl, r1, c.t(1) + 0.9);
+      // "Going right, it becomes the new low."
+      LC.tokenTo(tl, tok, T.pos(2), c.t(2) + 0.2);
+      LC.pop(tl, r2, c.t(2) + 0.9);
+      window.__timelines['range'] = tl;
+    })();
+  </script>
+</template>

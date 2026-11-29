@@ -1,0 +1,48 @@
+<!-- II · Pass by Pass: three passes over [3, 9, 20, null, null, 15, 7], one result chip each. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="walk" data-width="1080" data-height="1920">
+    <div id="walk-ground" class="lc-ground">
+      <div id="walk-stage" class="lc-stage"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('walk'), S = '#walk-stage', L = LC.levelOrder;
+      LC.backdrop('#walk-ground', 'dusk');
+      LC.screen(tl, '#walk-ground', { from: 'right' });
+      const T = L.tree(S, 'walk-t');
+      const Q = L.queue(S, 'walk-q');
+      const R = L.results(S, 'walk-r', ['[3]', '[9, 20]', '[15, 7]'], L.LEVEL);
+      const size = L.note(S, 'walk-size', 'size 1', 840, 1035);
+      const verdict = LC.el('div', 'lc-stamp', LC.$(S), '[[3], [9, 20], [15, 7]]', { left: '540px', top: '1125px', fontSize: '52px', whiteSpace: 'nowrap' });
+      verdict.id = 'walk-ans'; gsap.set(verdict, { xPercent: -50, yPercent: -50 }); LC.hide(verdict);
+      LC.hide(Q.all());
+
+      // "size one: take three, push nine and twenty": pass 1.
+      LC.pop(tl, Q.all(), c.t(0) - 0.4);
+      LC.setCell(tl, Q, 0, 3, c.t(0) - 0.1);
+      LC.pop(tl, size, c.t(0) + 0.2);
+      LC.setCell(tl, Q, 0, '', c.t(0) + 1.3); L.ink(tl, T, 0, c.t(0) + 1.3);
+      LC.pop(tl, R[0], c.t(0) + 1.5);
+      LC.setCell(tl, Q, 0, 9, c.t(0) + 1.9); LC.setCell(tl, Q, 1, 20, c.t(0) + 2.1);
+
+      // "size two: nine, then twenty; push fifteen, seven": pass 2.
+      LC.swap(tl, size, 'size 2', c.t(1) + 0.1);
+      LC.setCell(tl, Q, 0, '', c.t(1) + 0.7); L.ink(tl, T, 1, c.t(1) + 0.7);
+      LC.setCell(tl, Q, 1, '', c.t(1) + 1.3); L.ink(tl, T, 2, c.t(1) + 1.3);
+      LC.setCell(tl, Q, 0, 15, c.t(1) + 1.8); LC.setCell(tl, Q, 1, 7, c.t(1) + 2.0);
+      LC.pop(tl, R[1], c.t(1) + 1.5);
+
+      // "fifteen, seven. queue empty. three levels": pass 3, then the answer stamp.
+      LC.setCell(tl, Q, 0, '', c.t(2) + 0.3); L.ink(tl, T, 5, c.t(2) + 0.3);
+      LC.setCell(tl, Q, 1, '', c.t(2) + 0.8); L.ink(tl, T, 6, c.t(2) + 0.8);
+      LC.pop(tl, R[2], c.t(2) + 1.1);
+      LC.out(tl, [...R, size], c.t(2) + 2.2);
+      LC.stamp(tl, verdict, c.t(2) + 2.5, { from: 6, to: -2 });
+      window.__timelines['walk'] = tl;
+    })();
+  </script>
+</template>

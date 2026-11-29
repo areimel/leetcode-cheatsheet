@@ -1,0 +1,125 @@
+{
+	"slug": "problems/validate-binary-search-tree",
+	"title": "Validate Binary Search Tree",
+	"seal": "界",
+	"poster": 31.2,
+	"scenes": [
+		{
+			"id": "hook",
+			"lead": 0.5,
+			"lines": [
+				{
+					"text": "Is this a valid binary search tree?",
+					"after": 0.1
+				},
+				{
+					"text": "Every node: all left smaller, all right larger.",
+					"after": 0.1
+				},
+				{
+					"text": "Checking just parent and child is tempting, and wrong."
+				}
+			]
+		},
+		{
+			"id": "range",
+			"card": {
+				"numeral": "I",
+				"title": "Carry the Range",
+				"sub": "Validate BST, idea one",
+				"color": "#d9776a"
+			},
+			"lines": [
+				{
+					"text": "Carry an allowed range down: low, high.",
+					"after": 0.1
+				},
+				{
+					"text": "Going left, the node becomes the new high.",
+					"after": 0.1
+				},
+				{
+					"text": "Going right, it becomes the new low.",
+					"after": 0.1
+				}
+			],
+			"tail": 0.2,
+			"lead": 0.7
+		},
+		{
+			"id": "walk",
+			"card": {
+				"numeral": "II",
+				"title": "Walk the Range",
+				"sub": "Validate BST, idea two",
+				"color": "#6fb0a2"
+			},
+			"lines": [
+				{
+					"text": "Root five starts with no limits.",
+					"after": 0.1
+				},
+				{
+					"text": "One goes left, below five. It fits.",
+					"after": 0.1
+				},
+				{
+					"text": "Four goes right, so it must be above five. False.",
+					"after": 0.2
+				}
+			],
+			"tail": 0.2,
+			"lead": 0.7
+		},
+		{
+			"id": "parent",
+			"card": {
+				"numeral": "III",
+				"title": "Not Just the Parent",
+				"sub": "Validate BST, idea three",
+				"color": "#d7a03a"
+			},
+			"lines": [
+				{
+					"text": "Here every parent-child pair looks fine.",
+					"after": 0.2
+				},
+				{
+					"text": "Six sits right of ten, yet is smaller.",
+					"after": 0.2
+				},
+				{
+					"text": "Range ten to fifteen rejects it.",
+					"after": 0.2
+				}
+			],
+			"tail": 0.2,
+			"lead": 0.7
+		},
+		{
+			"id": "recap",
+			"lines": [
+				{
+					"text": "Carry the range.",
+					"caption": false,
+					"after": 0.1
+				},
+				{
+					"text": "Check each node's range.",
+					"caption": false,
+					"after": 0.1
+				},
+				{
+					"text": "Not just the parent.",
+					"caption": false,
+					"after": 0.1
+				},
+				{
+					"text": "O(n) time, O(h) space.",
+					"say": "O of n time, O of h space.",
+					"caption": false
+				}
+			]
+		}
+	]
+}

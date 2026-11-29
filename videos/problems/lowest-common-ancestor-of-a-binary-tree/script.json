@@ -1,0 +1,127 @@
+{
+	"slug": "lowest-common-ancestor-of-a-binary-tree",
+	"title": "Lowest Common Ancestor of a Binary Tree",
+	"seal": "祖",
+	"poster": 32,
+	"scenes": [
+		{
+			"id": "hook",
+			"lead": 0.5,
+			"lines": [
+				{
+					"text": "Find the lowest node above 7 and 1.",
+					"say": "Find the lowest node above seven and one.",
+					"after": 0.1
+				},
+				{
+					"text": "No search order says which way.",
+					"after": 0.1
+				},
+				{
+					"text": "Instead, each call reports what it found."
+				}
+			]
+		},
+		{
+			"id": "report",
+			"card": {
+				"numeral": "I",
+				"title": "Report What You Found",
+				"sub": "Lowest Common Ancestor, idea one",
+				"color": "#d9776a"
+			},
+			"lines": [
+				{
+					"text": "Hit a target? Return it. Else pass up the children's finds.",
+					"after": 0.2
+				},
+				{
+					"text": "Both sides found one? This node is the answer.",
+					"after": 0.2
+				}
+			],
+			"tail": 0.4
+		},
+		{
+			"id": "walk",
+			"card": {
+				"numeral": "II",
+				"title": "Reports Climb",
+				"sub": "Lowest Common Ancestor, idea two",
+				"color": "#6fb0a2"
+			},
+			"lines": [
+				{
+					"text": "Look for 7 and 1.",
+					"say": "Look for seven and one.",
+					"after": 0.1
+				},
+				{
+					"text": "Six: nothing. Seven is a target: return it.",
+					"after": 0.2
+				},
+				{
+					"text": "Two and 5 pass 7 up. 1 returns itself.",
+					"say": "Two and five pass seven up. One returns itself.",
+					"after": 0.2
+				},
+				{
+					"text": "Left has 7, right has 1. Three wins.",
+					"say": "Left has seven, right has one. Three wins.",
+					"after": 0.2
+				}
+			],
+			"tail": 0.4
+		},
+		{
+			"id": "stop",
+			"card": {
+				"numeral": "III",
+				"title": "Stop at a Target",
+				"sub": "Lowest Common Ancestor, idea three",
+				"color": "#d7a03a"
+			},
+			"lines": [
+				{
+					"text": "Now look for 5 and 4.",
+					"say": "Now look for five and four.",
+					"after": 0.1
+				},
+				{
+					"text": "Five is a target: return it at once.",
+					"after": 0.2
+				},
+				{
+					"text": "Don't dig below. Five wins.",
+					"after": 0.3
+				}
+			],
+			"tail": 0.4
+		},
+		{
+			"id": "recap",
+			"lines": [
+				{
+					"text": "Report what you found.",
+					"caption": false,
+					"after": 0.1
+				},
+				{
+					"text": "Two reports: split.",
+					"caption": false,
+					"after": 0.1
+				},
+				{
+					"text": "Stop at a target.",
+					"caption": false,
+					"after": 0.1
+				},
+				{
+					"text": "O(n) time, O(h) space.",
+					"say": "O of n time, O of h space.",
+					"caption": false
+				}
+			]
+		}
+	]
+}

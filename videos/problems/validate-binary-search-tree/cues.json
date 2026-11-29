@@ -1,0 +1,217 @@
+{
+	"total": 52.694,
+	"scenes": {
+		"hook": {
+			"start": 0,
+			"duration": 11.288,
+			"lines": [
+				{
+					"text": "Is this a valid binary search tree?",
+					"start": 0.5,
+					"end": 3.082
+				},
+				{
+					"text": "Every node: all left smaller, all right larger.",
+					"start": 3.532,
+					"end": 6.615
+				},
+				{
+					"text": "Checking just parent and child is tempting, and wrong.",
+					"start": 7.065,
+					"end": 10.588
+				}
+			]
+		},
+		"range": {
+			"start": 11.288,
+			"duration": 9.926,
+			"lines": [
+				{
+					"text": "Carry an allowed range down: low, high.",
+					"start": 0.7,
+					"end": 3.536
+				},
+				{
+					"text": "Going left, the node becomes the new high.",
+					"start": 3.986,
+					"end": 6.784
+				},
+				{
+					"text": "Going right, it becomes the new low.",
+					"start": 7.234,
+					"end": 9.626
+				}
+			]
+		},
+		"walk": {
+			"start": 21.214,
+			"duration": 10.518,
+			"lines": [
+				{
+					"text": "Root five starts with no limits.",
+					"start": 0.7,
+					"end": 3.007
+				},
+				{
+					"text": "One goes left, below five. It fits.",
+					"start": 3.457,
+					"end": 6.323
+				},
+				{
+					"text": "Four goes right, so it must be above five. False.",
+					"start": 6.773,
+					"end": 10.118
+				}
+			]
+		},
+		"parent": {
+			"start": 31.732,
+			"duration": 9.778,
+			"lines": [
+				{
+					"text": "Here every parent-child pair looks fine.",
+					"start": 0.7,
+					"end": 3.307
+				},
+				{
+					"text": "Six sits right of ten, yet is smaller.",
+					"start": 3.857,
+					"end": 6.357
+				},
+				{
+					"text": "Range ten to fifteen rejects it.",
+					"start": 6.907,
+					"end": 9.378
+				}
+			]
+		},
+		"recap": {
+			"start": 41.511,
+			"duration": 9.584,
+			"lines": [
+				{
+					"text": "Carry the range.",
+					"start": 0.9,
+					"end": 2.035
+				},
+				{
+					"text": "Check each node's range.",
+					"start": 2.485,
+					"end": 4.199
+				},
+				{
+					"text": "Not just the parent.",
+					"start": 4.648,
+					"end": 6.003
+				},
+				{
+					"text": "O(n) time, O(h) space.",
+					"start": 6.453,
+					"end": 8.884
+				}
+			]
+		}
+	},
+	"lines": [
+		{
+			"text": "Is this a valid binary search tree?",
+			"start": 0.5,
+			"end": 3.082,
+			"scene": "hook"
+		},
+		{
+			"text": "Every node: all left smaller, all right larger.",
+			"start": 3.532,
+			"end": 6.615,
+			"scene": "hook"
+		},
+		{
+			"text": "Checking just parent and child is tempting, and wrong.",
+			"start": 7.065,
+			"end": 10.588,
+			"scene": "hook"
+		},
+		{
+			"text": "Carry an allowed range down: low, high.",
+			"start": 11.988,
+			"end": 14.824,
+			"scene": "range"
+		},
+		{
+			"text": "Going left, the node becomes the new high.",
+			"start": 15.274,
+			"end": 18.072,
+			"scene": "range"
+		},
+		{
+			"text": "Going right, it becomes the new low.",
+			"start": 18.522,
+			"end": 20.914,
+			"scene": "range"
+		},
+		{
+			"text": "Root five starts with no limits.",
+			"start": 21.914,
+			"end": 24.221,
+			"scene": "walk"
+		},
+		{
+			"text": "One goes left, below five. It fits.",
+			"start": 24.671,
+			"end": 27.537,
+			"scene": "walk"
+		},
+		{
+			"text": "Four goes right, so it must be above five. False.",
+			"start": 27.987,
+			"end": 31.332,
+			"scene": "walk"
+		},
+		{
+			"text": "Here every parent-child pair looks fine.",
+			"start": 32.432,
+			"end": 35.04,
+			"scene": "parent"
+		},
+		{
+			"text": "Six sits right of ten, yet is smaller.",
+			"start": 35.59,
+			"end": 38.089,
+			"scene": "parent"
+		},
+		{
+			"text": "Range ten to fifteen rejects it.",
+			"start": 38.639,
+			"end": 41.111,
+			"scene": "parent"
+		},
+		{
+			"text": "Carry the range.",
+			"start": 42.411,
+			"end": 43.545,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Check each node's range.",
+			"start": 43.995,
+			"end": 45.709,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Not just the parent.",
+			"start": 46.159,
+			"end": 47.513,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "O(n) time, O(h) space.",
+			"start": 47.963,
+			"end": 50.394,
+			"scene": "recap",
+			"caption": false
+		}
+	]
+}

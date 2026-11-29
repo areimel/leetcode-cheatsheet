@@ -1,0 +1,120 @@
+{
+	"slug": "invert-binary-tree",
+	"title": "Invert Binary Tree",
+	"seal": "反",
+	"poster": 30.2,
+	"scenes": [
+		{
+			"id": "hook",
+			"lead": 0.5,
+			"lines": [
+				{
+					"text": "Flip this tree left to right.",
+					"after": 0.2
+				},
+				{
+					"text": "Don't picture the whole mirrored tree at once.",
+					"after": 0.1
+				},
+				{
+					"text": "Give one node a job, and trust the recursion."
+				}
+			]
+		},
+		{
+			"id": "job",
+			"card": {
+				"numeral": "I",
+				"title": "One Node's Job",
+				"sub": "Invert Binary Tree, idea one",
+				"color": "#d9776a"
+			},
+			"lines": [
+				{
+					"text": "Invert both subtrees, then swap the two results.",
+					"after": 0.2
+				},
+				{
+					"text": "The empty tree is its own mirror.",
+					"after": 0.2
+				}
+			],
+			"tail": 0.4
+		},
+		{
+			"id": "walk",
+			"card": {
+				"numeral": "II",
+				"title": "Leaves Up",
+				"sub": "Invert Binary Tree, idea two",
+				"color": "#6fb0a2"
+			},
+			"lines": [
+				{
+					"text": "The recursion reaches the leaves first.",
+					"after": 0.1
+				},
+				{
+					"text": "Under 7, six and nine trade places.",
+					"say": "Under seven, six and nine trade places.",
+					"after": 0.2
+				},
+				{
+					"text": "Under 2, one and three trade places.",
+					"say": "Under two, one and three trade places.",
+					"after": 0.2
+				},
+				{
+					"text": "Last, 2 and 7 swap under 4.",
+					"say": "Last, two and seven swap under four.",
+					"after": 0.3
+				}
+			],
+			"tail": 0.4
+		},
+		{
+			"id": "trap",
+			"card": {
+				"numeral": "III",
+				"title": "Save Both Children",
+				"sub": "Invert Binary Tree, idea three",
+				"color": "#d7a03a"
+			},
+			"lines": [
+				{
+					"text": "Overwrite left first, and a subtree is lost.",
+					"after": 0.2
+				},
+				{
+					"text": "Compute both results, then assign.",
+					"after": 0.3
+				}
+			],
+			"tail": 0.4
+		},
+		{
+			"id": "recap",
+			"lines": [
+				{
+					"text": "One node's job.",
+					"caption": false,
+					"after": 0.1
+				},
+				{
+					"text": "Leaves up.",
+					"caption": false,
+					"after": 0.1
+				},
+				{
+					"text": "Compute both, then assign.",
+					"caption": false,
+					"after": 0.1
+				},
+				{
+					"text": "O of n time, O of h space.",
+					"caption": false
+				}
+			]
+		}
+	]
+}
