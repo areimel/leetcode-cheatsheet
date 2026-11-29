@@ -22,3 +22,16 @@ pnpm-debug.log*
 
 # browser test logs
 .playwright-mcp/
+
+# videos: generated kit copies, build output and scratch (sources live in videos/_kit and videos/<slug>)
+videos/.venv/
+videos/*/index.html
+videos/*/kit/
+videos/*/assets/kit/
+videos/*/compositions/kit/
+videos/*/.voice/
+videos/*/.render/
+videos/*/.hyperframes/
+videos/*/hyperframes.json
+videos/*/meta.json
+!videos/_kit/hyperframes.json
