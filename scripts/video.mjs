@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // Video pipeline for the explainer videos in videos/. See videos/_kit/KIT.md.
+// <slug> is a video id: a pattern slug (linked-list) or problems/<problem slug> (problems/two-sum).
 //   npm run video -- new <slug>            scaffold videos/<slug>/ from videos/_template
 //   npm run video -- voice <slug>          narrate script.json → assets/narration.mp3 + cues.json
 //   npm run video -- build <slug>          sync the kit, generate index.html, cards and captions
@@ -16,7 +17,7 @@ import { check, render, snap } from './video/render.mjs';
 
 const [command, slug, ...rest] = process.argv.slice(2);
 if (!command || !slug) fail('Usage: npm run video -- <new|voice|build|check|snap|preview|render> <slug> [args]');
-if (!/^[a-z0-9-]+$/.test(slug)) fail(`Bad slug "${slug}": use the pattern or problem slug (lowercase, digits, dashes).`);
+if (!/^(problems\/)?[a-z0-9-]+$/.test(slug)) fail(`Bad video id "${slug}": use a pattern slug (linked-list) or problems/<problem slug> (problems/two-sum).`);
 
 const commands = {
 	new() {

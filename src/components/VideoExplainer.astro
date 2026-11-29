@@ -1,27 +1,27 @@
 ---
 /**
  * Short explainer video for a page, if one has been rendered.
- * Looks for public/videos/<slug>.mp4 (+ .jpg poster), written by `npm run video -- render <slug>`.
+ * Looks for public/videos/<video>.mp4 (+ .jpg poster), written by `npm run video -- render <video>`.
  * Renders nothing when the page has no video, so it is safe on every page.
  */
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 interface Props {
-	/** Pattern slug for an overview page, problem slug for a problem page. */
-	slug: string;
+	/** Video id: the pattern slug for an overview page, `problems/<slug>` for a problem page. */
+	video: string;
 	title: string;
 }
-const { slug, title } = Astro.props;
+const { video, title } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const hasVideo = existsSync(join(process.cwd(), 'public', 'videos', `${slug}.mp4`));
+const hasVideo = existsSync(join(process.cwd(), 'public', 'videos', `${video}.mp4`));
 ---
 
 {
 	hasVideo && (
 		<figure class="video-explainer not-content">
-			<video controls playsinline preload="none" poster={`${base}/videos/${slug}.jpg`} aria-label={`${title}: video explainer`}>
-				<source src={`${base}/videos/${slug}.mp4`} type="video/mp4" />
+			<video controls playsinline preload="none" poster={`${base}/videos/${video}.jpg`} aria-label={`${title}: video explainer`}>
+				<source src={`${base}/videos/${video}.mp4`} type="video/mp4" />
 			</video>
 			<figcaption>{title} in under a minute</figcaption>
 		</figure>

@@ -1,6 +1,6 @@
 // `video check|snap|render <slug>`: gate, look, and deliver a video.
 import { existsSync, mkdirSync, readdirSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { OUT, fail, ff, hf, loadScript, projectDir, readJson, seconds } from './lib.mjs';
 import { build } from './build.mjs';
 
@@ -41,8 +41,9 @@ export function render(slug) {
 	const master = join(scratch, 'master.mp4');
 	if (hf(slug, ['render', '--quality', 'delivery', '-o', master]).status !== 0 || !existsSync(master)) fail('render failed');
 	const mp4 = join(OUT, `${slug}.mp4`);
+	mkdirSync(dirname(mp4), { recursive: true });
 	ff(['-i', master, '-c:v', 'libx264', '-preset', 'slow', '-crf', '24', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', mp4]);
 	ff(['-ss', String(script.poster ?? 2), '-i', master, '-frames:v', '1', '-vf', 'scale=540:-2', '-q:v', '4', join(OUT, `${slug}.jpg`)]);
 	const mb = (statSync(mp4).size / 1e6).toFixed(1);
-	console.log(`render: public/videos/${slug}.mp4 (${seconds(mp4).toFixed(1)}s, ${mb} MB) + ${slug}.jpg`);
+	console.log(`render: public/videos/${slug}.mp4 (${seconds(mp4).toFixed(1)}s, ${mb} MB) + public/videos/${slug}.jpg`);
 }

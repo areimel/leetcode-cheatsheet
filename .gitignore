@@ -36,4 +36,15 @@ videos/*/hyperframes.json
 videos/*/meta.json
 videos/*/.thumbnails/
 videos/*/.waveform-cache/
+videos/problems/*/index.html
+videos/problems/*/kit/
+videos/problems/*/assets/kit/
+videos/problems/*/compositions/kit/
+videos/problems/*/.voice/
+videos/problems/*/.render/
+videos/problems/*/.hyperframes/
+videos/problems/*/hyperframes.json
+videos/problems/*/meta.json
+videos/problems/*/.thumbnails/
+videos/problems/*/.waveform-cache/
 !videos/_kit/hyperframes.json

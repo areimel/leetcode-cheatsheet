@@ -5,10 +5,11 @@ import VideoExplainer from './VideoExplainer.astro';
 
 const { entry } = Astro.locals.starlightRoute;
 const isProblem = entry.data.difficulty !== undefined;
-// patterns/linked-list (overview) -> linked-list; patterns/linked-list/lru-cache -> lru-cache
+// patterns/linked-list (overview) -> linked-list; patterns/linked-list/lru-cache -> lru-cache.
+// Problem videos live under problems/ because a problem slug can equal a pattern slug (binary-search).
 const slug = entry.id.replace(/\/index$/, '').split('/').pop() ?? '';
 ---
 
 <Default><slot /></Default>
 {isProblem && <ProblemMeta />}
-<VideoExplainer slug={slug} title={entry.data.title} />
+<VideoExplainer video={isProblem ? `problems/${slug}` : slug} title={entry.data.title} />

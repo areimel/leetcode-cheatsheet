@@ -1,7 +1,12 @@
 # Addendum: problem videos
 
 The story, build, QA and polish briefs were written for pattern overviews. For a **problem**
-video (`<slug>` = the LeetCode slug, e.g. `group-anagrams`) read them with these changes.
+video read them with these changes.
+
+**Paths.** A problem video's id is `problems/<slug>` (`<slug>` = the LeetCode slug, e.g.
+`problems/group-anagrams`). Wherever a brief says `videos/<slug>/`, read
+`videos/problems/<slug>/`, and pass `problems/<slug>` to every `npm run video --` command.
+The article and solution paths below use the bare LeetCode slug.
 
 ## Source
 - The article is `src/content/docs/patterns/<pattern>/<slug>.mdx`, and the code is
@@ -34,5 +39,5 @@ video (`<slug>` = the LeetCode slug, e.g. `group-anagrams`) read them with these
   of other problems except a variation named in the article.
 
 ## Pipeline
-Same commands, with the problem slug: `npm run video -- voice|check|snap <slug>`. The render
-lands at `public/videos/<slug>.mp4` and appears on the problem page automatically.
+Same commands, with the problem id: `npm run video -- new|voice|check|snap problems/<slug>`. The
+render lands at `public/videos/problems/<slug>.mp4` and appears on the problem page automatically.

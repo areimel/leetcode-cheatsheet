@@ -1,7 +1,7 @@
 # Video kit
 
 Shared theme and code for every explainer video. One Hyperframes project per video in
-`videos/<slug>/`; everything reusable lives here. Reference video: `videos/linked-list/`.
+`videos/<slug>/`, where `<slug>` is a pattern slug or `problems/<problem slug>`; everything reusable lives here. Reference video: `videos/linked-list/`.
 
 ## Workflow
 
