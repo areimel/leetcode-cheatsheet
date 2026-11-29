@@ -72,6 +72,11 @@ if (expectAt !== -1 && problems.length !== Number(process.argv[expectAt + 1])) {
 	fail('total', `found ${problems.length} problems, expected ${process.argv[expectAt + 1]}`);
 }
 
+// Videos are optional per page, so a missing one is a warning, not a failure.
+const noVideo = PATTERNS.filter(({ slug }) => !existsSync(join(ROOT, 'public', 'videos', `${slug}.mp4`)));
+noVideo.forEach(({ slug }) => console.log(`WARN patterns/${slug}: no overview video (npm run video -- render ${slug})`));
+console.log(`${PATTERNS.length - noVideo.length}/${PATTERNS.length} pattern overview videos present`);
+
 errors.forEach((error) => console.log(`FAIL ${error}`));
 console.log(`\n${problems.length} problem(s) checked, ${errors.length} issue(s)`);
 process.exit(errors.length ? 1 : 0);
