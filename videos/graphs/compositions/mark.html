@@ -13,14 +13,11 @@
       const tl = gsap.timeline({ paused: true }), c = LC.scene('mark'), S = '#mark-stage';
       LC.backdrop('#mark-ground', 'dusk');
       LC.screen(tl, '#mark-ground', { from: 'right' });
-      const g = LC.grid(S, { id: 'mk-g', rows: 3, cols: 3, size: 200, y: 440, values: [[2, 1, 1], [1, 1, 0], [0, 1, 1]] });
-      ['RFF', 'FF.', '.FF'].forEach((row, r) => [...row].forEach((s, k) => {
-        if (s !== '.') gsap.set(g.cell(r, k), s === 'R' ? { backgroundColor: LC.C.indigo, color: LC.C.paper } : { backgroundColor: LC.C.ochre, color: LC.C.ink });
-      }));
-      const q = LC.cells(S, { id: 'mk-q', values: ['0,0', ''], y: 1075, size: 120, index: false, label: 'queue' });
+      const g = LC.graphs.grid(S, 'mark-grid');
+      const q = LC.cells(S, { id: 'mark-queue', values: ['0,0', ''], y: 1112, size: 110, index: false, label: 'queue' });
       const link = (id, from, to) => LC.link(S, g, { id, from, to, color: '#f4ecd6' });
-      const l10 = link('mk-a', [1, 0], [1, 1]), l01 = link('mk-b', [0, 1], [1, 1]), l02 = link('mk-c', [0, 1], [0, 2]);
-      const rot = (r, k, t) => { LC.ink(tl, g.cell(r, k), t, { dur: 0.3 }); LC.setGrid(tl, g, r, k, 2, t); };
+      const l10 = link('mark-link-a', [1, 0], [1, 1]), l01 = link('mark-link-b', [0, 1], [1, 1]), l02 = link('mark-link-c', [0, 1], [0, 2]);
+      const rot = (r, k, t) => LC.graphs.rot(tl, g, r, k, t);
 
       // "mark a cell the moment it joins": the queue starts with the rotten corner; it leaves, its two neighbours rot as they join.
       const L = c.end(0) - c.t(0);

@@ -11,19 +11,11 @@
       const tl = gsap.timeline({ paused: true }), c = LC.scene('choose'), S = '#choose-stage';
       LC.backdrop('#choose-ground', 'night');
       LC.screen(tl, '#choose-ground', { from: 'right' });
-      // The decision tree (same layout in every chapter): [key, label, x, y]
-      const N = [['e', '[ ]', 540, 480], [1, '1', 260, 650], [2, '2', 620, 650], [3, '3', 900, 650], [12, '1,2', 160, 820], [13, '1,3', 360, 820], [23, '2,3', 720, 820], [123, '1,2,3', 160, 990]];
-      const G = LC.graph(S, { id: 'choose-g', directed: true, size: 120, nodes: N.map(([key, label, x, y]) => ({ key, label, x, y })),
-        edges: [['e', 1], ['e', 2], ['e', 3], [1, 12], [1, 13], [2, 23], [12, 123]] });
-      N.forEach(([k, l]) => { G.node(k).style.fontSize = l.length > 3 ? '32px' : l.length > 1 ? '38px' : ''; });
-      // Only [ ] is built at the start: the nodes and edges that are not on the left spine stay hidden.
-      LC.hide([2, 3, 23].map((k) => G.node(k)));
-      gsap.set([G.edge('e', 2), G.edge('e', 3), G.edge(2, 23)], { opacity: 0 });
+      const B = LC.bt, G = B.tree(S, 'choose-g');
+      B.hideUnbuilt(G, ['e']);  // only [ ] exists at the start
       const nums = LC.cells(S, { id: 'choose-nums', values: [1, 2, 3], y: 1070, size: 100, index: false, label: 'nums' });
-      const tok = LC.token(S, { id: 'choose-tok', size: 120 });
-      const p = G.pos('e');
-      gsap.set(tok, { x: p.x - tok._half, y: p.y - tok._half });
-      const coral = { bg: LC.C.coral, fg: LC.C.ink }, done = { bg: '#d6cba9', fg: '#5a5247' };
+      const tok = B.token(S, 'choose-tok', G, 'e');
+      const coral = B.CORAL, done = B.MUTED;
       const off = (cell, t) => tl.to(cell, { backgroundColor: LC.C.paper, duration: 0.22 }, t);
 
       // "choose a number and go deeper": [ ] -> 1 -> 1,2 -> 1,2,3, one step every 0.7 s.

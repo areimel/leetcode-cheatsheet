@@ -2,13 +2,10 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; }
-    #grow-label { position: absolute; left: 118px; top: 560px; }
   </style>
   <div id="root" data-composition-id="grow" data-width="1080" data-height="1920">
     <div id="grow-ground" class="lc-ground">
-      <div id="grow-stage" class="lc-stage">
-        <div id="grow-label" class="lc-cells-label">s = "abcabcbb"</div>
-      </div>
+      <div id="grow-stage" class="lc-stage"></div>
     </div>
   </div>
   <script>
@@ -16,26 +13,26 @@
       const tl = gsap.timeline({ paused: true }), c = LC.scene('grow');
       LC.backdrop('#grow-ground', 'night');
       LC.screen(tl, '#grow-ground', { from: 'down' });
-      const row = LC.cells('#grow-stage', { id: 'grow-row', values: [...'abcabcbb'], y: 700 });
-      const win = LC.window('#grow-stage', row, { id: 'grow-win', from: 0, to: 0, color: LC.C.coral });
-      const right = LC.tag('#grow-stage', row, { id: 'grow-right', text: 'right', color: LC.C.indigo, dir: 'down', at: 0 });
+      const W = LC.slidingWindow;
+      const row = W.row('#grow-stage', 'grow-row', { index: true, label: true });
+      const win = W.win('#grow-stage', row, 'grow-win', 0, 0);
+      const right = W.tags('#grow-stage', 'grow', row, null, 0).right;
       LC.hide(right);
-      const TEAL = { bg: LC.C.teal, fg: LC.C.ink };
 
       // "Move the right edge one letter": right lands on the first letter, then steps to the next.
       LC.pop(tl, right, c.t(0) + 0.35);
       LC.show(tl, win.el, c.t(0) + 0.35);
-      LC.ink(tl, row.cells[0], c.t(0) + 0.6, TEAL);
+      W.ink(tl, row, [0], 'teal', c.t(0) + 0.6);
       const h = c.t(0) + 1.5;
       LC.hop(tl, right, row.tx(1), h, { height: -40 });
       LC.windowTo(tl, win, 0, 1, h, { dur: 0.42 });
-      LC.ink(tl, row.cells[1], h + 0.35, TEAL);
+      W.ink(tl, row, [1], 'teal', h + 0.35);
 
       // "A, B, C": one more step, three different letters.
       const g = c.t(1) + 0.85;
       LC.hop(tl, right, row.tx(2), g, { height: -40 });
       LC.windowTo(tl, win, 0, 2, g, { dur: 0.42 });
-      LC.ink(tl, row.cells[2], g + 0.35, TEAL);
+      W.ink(tl, row, [2], 'teal', g + 0.35);
       window.__timelines['grow'] = tl;
     })();
   </script>

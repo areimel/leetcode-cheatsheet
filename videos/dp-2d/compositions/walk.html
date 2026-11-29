@@ -17,11 +17,8 @@
       const tl = gsap.timeline({ paused: true }), c = LC.scene('walk'), S = '#walk-stage';
       LC.backdrop('#walk-ground', 'dawn');
       LC.screen(tl, '#walk-ground', { from: 'up' });
-      const vals = [[0, 0, 0, 0], [0, 1, 1, 1], [0, 1, 1, 1], [0, 1, 2, 2], [0, 1, 2, 2], [0, 1, 2, 3]];
-      const g = LC.grid(S, { id: 'walk-g', rows: 6, cols: 4, y: 490, x: 200, size: 120, values: vals,
-        rowLabels: ['""', 'a', 'b', 'c', 'd', 'e'], colLabels: ['""', 'a', 'c', 'e'] });
-      [[0, 0], [0, 1], [0, 2], [0, 3], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0]].forEach(([r, k]) => gsap.set(g.cell(r, k), { backgroundColor: LC.C.sky }));
-      [[1, 1], [3, 2], [5, 3]].forEach(([r, k]) => gsap.set(g.cell(r, k), { backgroundColor: LC.C.teal }));
+      const g = LC.dp2d.grid(S, 'walk-g', { values: LC.dp2d.table });
+      LC.dp2d.tintEdge(g); LC.dp2d.tintMatches(g);
 
       // "answer in the bottom-right corner": a ring on (e, e), a red 3 pressed beside it.
       const ring = LC.cursor(S, g, { id: 'walk-ring', color: LC.C.red });
@@ -40,7 +37,7 @@
         const [ch, col, slot] = lift[k];
         const tile = LC.el('div', 'lc-chip walk-tile', LC.$(S), ch);
         tile.style.setProperty('--c', LC.C.teal);
-        gsap.set(tile, { x: g.pos(0, col).x - 48, y: 454 - 48 });
+        gsap.set(tile, { x: g.pos(0, col).x - 48, y: LC.dp2d.HEAD_Y - 48 });
         LC.pop(tl, tile, t + 0.1);
         tl.to(tile, { x: 700 + slot * 116, y: 640 - 48, duration: 0.55, ease: 'power2.inOut' }, t + 0.45);
       });

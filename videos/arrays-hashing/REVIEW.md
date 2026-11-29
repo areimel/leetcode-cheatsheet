@@ -6,3 +6,8 @@
 - **Looked at:** beat sheet from `snap --review`, then frames at the SPEC QA times (6.5, 12.9, 21.2, 29.4, 41.0, 44.2, 55.3 s). Did not open the seam or phone sheets individually beyond what the beat sheet showed.
 - **Not done:** not watched at full speed; not rendered; no sound effects.
 - **Weakest shot:** the diagram sits in the upper half and leaves air above the captions; the map and plaques are small next to the tall frame. The "not yet" stamp and the final strike are static presses, with no motion after landing.
+
+## Polish pass
+- Setup shared in `lib.js` (`LC.ah.setup`, colour constants, injected `.ah-q` plaque CSS); scenes call it. Rows now size 190 at x 460 (nums y 470, wants y 735), map 290+290 px at x 440, y 945, so the diagram spans about y 400-1190 and x 260-1020. Plaques sit in the left column (x 54).
+- Seen: beats and phone sheets (both read), `check` 0 errors, 41 safe-zone warnings. The "not yet" stamp and the strike stay still after landing, on their cues (unchanged timing).
+- Looked at, not measured: left column is empty until the plaques arrive; the key scene's plaque is centred below the wants row.

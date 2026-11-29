@@ -27,7 +27,7 @@
       LC.backdrop('#recap-ground', 'paper');
       LC.screen(tl, '#recap-ground', { from: 'up' });
       const mini = LC.map(S, { id: 'recap-map', x: 760, y: 950, rows: 1, keyWidth: 90, valWidth: 90 });
-      const row = LC.cells(S, { id: 'recap-nums', values: [3, 2, 4], y: 1130, size: 150 });
+      const row = LC.cells(S, { id: 'recap-nums', values: LC.ah.NUMS, y: 1100, size: 180 });
       LC.hide([mini.el, '#recap-seal', '#recap-title', ...row.all()]);
 
       // One row per step: chip and name slide in, then its small picture pops beside it.

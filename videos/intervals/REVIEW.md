@@ -8,10 +8,13 @@
 - **Facts:** all match the article (`next.start <= cur.end`, max extend, +1/-1 sweep, peak 2). Bar labels use "1–3" (not "[1, 3]") so short bars fit.
 - **Weakest shot:** hook h1, the six links cross bars and the strike sits on a lane of labels, so it reads busy; and the diagram sits in the upper-middle with a big empty band between lanes and caption on the crowd scene.
 
-## Second pass (phone legibility)
-- **Bars:** `LC.intervals` has no bar-height option (`H = 64` is hard-coded inside; `rowGap` and `ticks` exist but not `height`). Each scene rebuilds its bars 90 px tall locally: sets `--bh` on the bar and re-fits the stretchable middle and right cap (`mkBar`), and a small local `move` replaces `barTo` where bars move (sort, merge). Needed kit option: `height`. Labels 40 px (inset 14 px so "8–10" fits the 102 px bar), tick numbers 38 px, lanes 110 px apart from y 520, axis at y 1105, result lane y 985. Timeline now x(t) = 70 + 51.1 t.
-- **Night scene:** bar body forced to full opacity so bars are cream with ink text; colour only as the inked left edge.
-- **Crowd:** flags 48 x 52 px with 34 px text (their width is capped by the 51 px spacing of the t = 1 and 2 starts), count tile 110 px, stamp 56 px, sweep rule from y 495 to the axis; the flags fill the band under the lanes.
-- **Hook:** n² plaque moved to x 860, y 440 (sun no longer in the way). **Recap:** minis scaled 1.5x (CSS scale), names 60 px.
-- **Measured vs looked at:** sizes come from the code values above; I looked at the beats and phone sheets (`snapshots/25848fe0-.../review-phone.jpg` and `snapshots/560ab794-.../review-beats.jpg`), not a full-speed playback. The phone sheet was viewed for the first of the two re-snaps only.
-- **Still weak:** the cur/next tags and the 2 <= 3 plaque were not re-snapped at full size after the move to 90 px lanes.
+## Second and third pass (phone legibility, polish)
+- **Kit pieces now used:** `LC.intervals` `barHeight`/`labelSize`/absolute `y` on `bar`/`barTo` (the local 90 px bar rebuild and `move` helper are deleted) and `LC.swap` for the count tile. One local override remains, in `lib.js`: the bar-label inset is 14 px instead of `barHeight * 0.375`, so "8–10" fits the 107 px bar.
+- **Shared setup:** `videos/intervals/lib.js` (`LC.ivx`: lane tops, spans, `make`, `lanes`, `flagRow`, shared CSS). Scenes dropped from 375 lines to about 300 plus 29 in `lib.js`.
+- **Bar size, measured:** bars are 100 px tall = 5.2% of the 1920 px frame (on the sheets a bar is about 5% of a tile's height), labels 40 px, tick numbers 38 px. Lanes at y 440/574/708/842, result lane 976, axis 1105; timeline x(t) = 60 + 53.3 t spans x 60-1020. The diagram runs y 440-1160.
+- **Night scene:** bars are full cream with ink text; colour only as inked state.
+- **Crowd:** tile 110 px (via `LC.swap`), flags 48 x 52 px with 34 px text (width limited by the 53 px spacing of t = 1 and 2), stamp 56 px.
+- **Sort tags and plaque:** looked at at 17.3 and 21 s. `cur`/`next` sit clear of the bars; the `next.start <= cur.end` plaque was touching the chapter card (the card really ends near y 300, not 240), so it moved right and down (centre x 660, top 332). That last move was not re-snapped.
+- **Hook:** chips moved up to y 310 (above the lanes); n² plaque at x 860, y 440.
+- **Contrast warnings:** four `contrast_aa_failure` in sort.html kept: the checker reads the night ground behind the cream bars.
+- **Weakest shot:** the hook link web, and the recap minis, which are still small next to the diagram.

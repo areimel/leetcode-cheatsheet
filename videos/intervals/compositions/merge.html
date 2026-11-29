@@ -1,9 +1,8 @@
 <!-- II · Stretch the end: one running interval grows its end, or a new one starts. -->
 <template>
   <style>
-    .lc-bar-label, .lc-bar .lc-bar-label .lc-gv { font-size: 40px; } .lc-bar .lc-bar-label .lc-gv { inset: 0 auto 0 14px; } .lc-ticknum { font-size: 38px; }
     #root { position: absolute; inset: 0; }
-    #merge-max { position: absolute; left: 410px; top: 992px; }
+    #merge-max { position: absolute; left: 410px; top: 986px; }
   </style>
   <div id="root" data-composition-id="merge" data-width="1080" data-height="1920">
     <div id="merge-ground" class="lc-ground">
@@ -14,43 +13,23 @@
   </div>
   <script>
     (function () {
-      const tl = gsap.timeline({ paused: true }), c = LC.scene('merge');
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('merge'), X = LC.ivx;
       LC.backdrop('#merge-ground', 'dusk');
       LC.screen(tl, '#merge-ground', { from: 'left' });
-            const RES = 985, H = 90, R = (top) => (1027 - top) / 100, laneTop = (l) => 520 + 110 * l;
-      const iv = LC.intervals('#merge-stage', { id: 'merge-iv', y: 1105, x: 70, width: 920, min: 0, max: 18, step: 5, rowGap: 100 });
-      // LC.intervals has no bar-height option (H = 64 is fixed), so each bar is rebuilt 90 px tall via --bh and its parts re-fitted.
-      const mkBar = (s, e, top, o = {}) => {
-        const b = iv.bar({ start: s, end: e, row: R(top), label: `${s}–${e}`, ...o }), len = Math.max(H, iv.x(e) - iv.x(s));
-        b.style.setProperty('--bh', H + 'px');
-        gsap.set(b._iv.mid, { scaleX: len - H }); gsap.set(b._iv.capR, { x: len - H / 2 });
-        return b;
-      };
-      const move = (tl, b, s, e, top, t, d, label) => {
-        const len = Math.max(H, iv.x(e) - iv.x(s)), v = b._iv, o = { duration: d, ease: 'power2.inOut' };
-        tl.to(b, { x: iv.x(s), y: top, ...o }, t); tl.to(v.mid, { scaleX: len - H, ...o }, t); tl.to(v.capR, { x: len - H / 2, ...o }, t);
-        if (label) { // cross-fade the label (stacked spans, seek-safe)
-          const nu = LC.el('span', 'lc-gv', v.label, label), prev = v.label._last; gsap.set(nu, { opacity: 0 }); v.label._last = nu;
-          tl.fromTo(nu, { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.2, immediateRender: false }, t + d / 2);
-          tl.fromTo(prev, { opacity: 1 }, { opacity: 0, duration: 0.16, immediateRender: false }, t + d / 2);
-        }
-      };
-      const spans = [[1, 3], [2, 6], [8, 10], [15, 18]];   // already sorted
-      const bars = spans.map(([s, e], l) => mkBar(s, e, laneTop(l)));
-      gsap.set(bars, { opacity: 1 });
-      const mk = (l) => mkBar(spans[l][0], spans[l][1], laneTop(l), { color: LC.C.teal });
-      const copy = [0, 2, 3].map(mk);
-      const tag = LC.label('#merge-stage', { id: 'merge-tag', text: 'merged', x: 170, y: 958 });
+      const iv = X.make('merge'), sp = X.SORTED;
+      const bars = X.lanes(iv, sp);
+      const copy = [0, 2, 3].map((l) => iv.bar({ start: sp[l][0], end: sp[l][1], y: X.top(l), label: `${sp[l][0]}–${sp[l][1]}`, color: LC.C.teal }));
+      const tag = LC.label('#merge-stage', { id: 'merge-tag', text: 'merged', x: 170, y: 950 });
 
       // "keep one running interval": a teal copy of [1,3] drops into the result lane.
       LC.blurIn(tl, tag, c.t(0) + 0.2);
       LC.show(tl, copy[0], c.t(0) + 0.9, { dur: 0.12 });
-      move(tl, copy[0], 1, 3, RES, c.t(0) + 1.1, 0.6);
+      iv.barTo(tl, copy[0], { start: 1, end: 3, y: X.RES }, c.t(0) + 1.1, { dur: 0.6 });
 
       // "Stretch its end to the later one": [2,6] overlaps, so the running end becomes max(3, 6).
       bars[1].ink(tl, c.t(1) + 0.1, { bg: LC.C.coral, fg: LC.C.ink });
       LC.pop(tl, '#merge-max', c.t(1) + 0.9);
-      move(tl, copy[0], 1, 6, RES, c.t(1) + 0.9, 0.5, '1–6');
+      iv.barTo(tl, copy[0], { start: 1, end: 6, y: X.RES, label: '1–6' }, c.t(1) + 0.9, { dur: 0.5 });
 
       // "No overlap? Start a new one.": 8 > 6 and 15 > 10, so each drops into its own spot.
       LC.out(tl, '#merge-max', c.t(2) - 0.05);
@@ -59,7 +38,7 @@
         const t = c.t(2) + d;
         bars[l].ink(tl, t, { bg: LC.C.ochre, fg: LC.C.ink });
         LC.show(tl, copy[k + 1], t + 0.3, { dur: 0.12 });
-        move(tl, copy[k + 1], spans[l][0], spans[l][1], RES, t + 0.45, 0.55);
+        iv.barTo(tl, copy[k + 1], { start: sp[l][0], end: sp[l][1], y: X.RES }, t + 0.45, { dur: 0.55 });
         tl.to(bars[l], { opacity: 0.4, duration: 0.3 }, t + 0.45);
       });
       window.__timelines['merge'] = tl;

@@ -6,3 +6,9 @@
 - **Measured:** `check` 0 errors; 43 warnings, all `outside_safe_zone` (kept on purpose, plays on the docs site).
 - **Looked at:** beat sheet, QA frames (0.3, 6.6, 14.5, 18.7, 23, 26.3, 31.2, 38.9, 41.5, 45.5, 49.5, 54.5 s) and the final two re-snaps. Not looked at: the seam sheets and phone sheet individually, the last hook strike angle change (-2 degrees), and nothing was watched at speed or listened to.
 - **Weakest shot:** the cap fast-forward (four rounds in about 4.5 s): the flyer, the out cell and the cross-fades overlap, so it reads as quick churn, which is the intent but is hard to follow frame by frame. Out-pile numbers are partly covered by their strike.
+
+## Polish pass
+- Shared setup moved to `lib.js` (`LC.heap.setup`, `LC.heap.outPile`, shared plaque CSS). Slot number changes now use the kit's `LC.swap`. Scene code before: about 413 lines in five scenes; after: five scenes plus a 62-line `lib.js`.
+- Cap fast-forward slowed to one beat per round (1.35 s: number flies in, smallest hops to the pile, heap settles); line 3 `after` raised to 2.3 s, other pauses trimmed; film is 57.1 s.
+- Hook strike re-snapped: it now runs level across the five struck cells.
+- Phone sheet read: tree numbers, plaques and captions stay legible at 360 px; the out-pile cells are small and their strikes cover the numbers there.

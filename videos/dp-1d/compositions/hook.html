@@ -3,8 +3,8 @@
   <style>
     #root { position: absolute; inset: 0; }
     #hook-seal { position: absolute; right: 96px; top: 118px; }
-    #hook-moves { position: absolute; left: 0; top: 1110px; width: 1080px; display: flex; justify-content: center; gap: 44px; }
-    #hook-pair { position: absolute; width: 215px; height: 110px; }
+    #hook-moves { position: absolute; left: 0; top: 1100px; width: 1080px; display: flex; justify-content: center; gap: 44px; }
+    #hook-pair { position: absolute; width: 270px; height: 140px; }
   </style>
   <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
     <div id="hook-ground" class="lc-ground">
@@ -23,19 +23,18 @@
     (function () {
       const tl = gsap.timeline({ paused: true }), c = LC.scene('hook'), S = '#hook-stage';
       LC.backdrop('#hook-ground', 'paper');
-      const houses = LC.cells(S, { id: 'hook-h', values: [2, 7, 9, 3, 1], y: 470, label: 'houses' });
-      const best = LC.cells(S, { id: 'hook-b', values: ['', '', '', '', '', ''], y: 880, x: houses.lx(0) - houses.pitch });
+      const { houses, best } = LC.dp.rows(S, 'hook', ['', '', '', '', '', '']);
       LC.hide(best.all());
       // The tree is built after the best row so its nodes fly over the cells.
-      const T = LC.tree(S, { id: 'hook-t', values: [5, 4, 3, 3, 2, 2, 1], y: 690, levelGap: 150, size: 90 });
+      const T = LC.tree(S, { id: 'hook-t', values: [5, 4, 3, 3, 2, 2, 1], y: 650, levelGap: 150, size: 90 });
       LC.hide(T.all());
 
       // "never two side by side": houses 7 and 9 are neighbours, inked coral and struck out.
       gsap.set('#hook-pair', { left: houses.lx(1), top: houses.y });
       const pair = [houses.cells[1], houses.cells[2]];
-      LC.ink(tl, pair, c.t(0) + 1.7, { bg: LC.C.coral, fg: LC.C.ink });
+      LC.dp.inkCoral(tl, pair, c.t(0) + 1.7);
       LC.strike(tl, '#hook-pair', c.t(0) + 2.1);
-      tl.to(pair, { backgroundColor: LC.C.paper, color: LC.C.ink, duration: 0.25 }, c.end(0) + 0.4);
+      LC.dp.unink(tl, pair, c.end(0) + 0.4);
       LC.out(tl, '#hook-pair', c.end(0) + 0.4);
 
       // "same question again and again": the tree grows by level, then the repeats are inked.

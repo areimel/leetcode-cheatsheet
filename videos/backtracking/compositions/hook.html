@@ -3,7 +3,7 @@
   <style>
     #root { position: absolute; inset: 0; }
     #hook-seal { position: absolute; right: 96px; top: 118px; }
-    #hook-moves { position: absolute; left: 0; top: 1080px; width: 1080px; display: flex; justify-content: center; gap: 44px; }
+    #hook-moves { position: absolute; left: 0; top: 1050px; width: 1080px; display: flex; justify-content: center; gap: 44px; }
   </style>
   <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
     <div id="hook-ground" class="lc-ground">
@@ -22,12 +22,13 @@
       const tl = gsap.timeline({ paused: true }), c = LC.scene('hook'), S = '#hook-stage';
       LC.backdrop('#hook-ground', 'paper');
       // Frame 0 already shows the subject: nums 1 2 3.
-      LC.cells(S, { id: 'hook-nums', values: [1, 2, 3], y: 560, size: 140, index: false, label: 'nums' });
-      const slots = LC.cells(S, { id: 'hook-slots', values: Array(8).fill(''), y: 820, size: 108, index: false });
-      const eight = LC.label(S, { id: 'hook-eight', text: '8', x: slots.cx(7), y: 820 + 108 + 50 });
-      const repeat = LC.label(S, { id: 'hook-repeat', text: 'repeat', x: slots.cx(1), y: 820 + 108 + 50, color: LC.C.red });
+      LC.cells(S, { id: 'hook-nums', values: [1, 2, 3], y: 470, size: 170, index: false, label: 'nums' });
+      const slots = LC.cells(S, { id: 'hook-slots', values: Array(8).fill(''), y: 780, size: 120, index: false });
+      const eight = LC.label(S, { id: 'hook-eight', text: '8', x: slots.cx(7), y: 780 + 120 + 55 });
+      const repeat = LC.label(S, { id: 'hook-repeat', text: 'repeat', x: slots.cx(1), y: 780 + 120 + 55, color: LC.C.red });
 
       // "eight answers": the slots pop left to right, the count lands under the right end.
+      eight.style.fontSize = repeat.style.fontSize = '42px';
       LC.pop(tl, slots.all(), c.t(0) + 0.3, { stagger: 0.08 });
       LC.blurIn(tl, eight, c.t(0) + 1.3);
 

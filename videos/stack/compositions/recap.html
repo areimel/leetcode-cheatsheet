@@ -4,22 +4,22 @@
     #root { position: absolute; inset: 0; }
     .recap-row { position: absolute; left: 120px; display: flex; align-items: center; gap: 28px; }
     .recap-row p { font: 500 64px/1 var(--lc-serif); letter-spacing: 0.02em; white-space: nowrap; }
-    #recap-line { position: absolute; left: 120px; top: 1090px; width: 720px; font: 500 56px/1.15 var(--lc-serif); color: var(--lc-ink); }
-    #recap-seal { position: absolute; left: 870px; top: 1100px; width: 100px; height: 100px; font-size: 66px; }
+    #recap-line { position: absolute; left: 100px; top: 1190px; width: 740px; font: 500 56px/1.15 var(--lc-serif); color: var(--lc-ink); }
+    #recap-seal { position: absolute; left: 880px; top: 1200px; width: 110px; height: 110px; font-size: 72px; }
     #recap-arrows { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; pointer-events: none; }
     #recap-arrows path { stroke: var(--lc-ink); stroke-width: 6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-    #recap-one { position: absolute; left: 880px; top: 850px; }
-    #recap-two { position: absolute; left: 920px; top: 720px; background: var(--lc-teal); }
+    #recap-one { position: absolute; left: 890px; top: 940px; }
+    #recap-two { position: absolute; left: 940px; top: 830px; background: var(--lc-teal); }
   </style>
   <div id="root" data-composition-id="recap" data-width="1080" data-height="1920">
     <div id="recap-ground" class="lc-ground">
       <div id="recap-stage" class="lc-stage">
-        <div id="recap-r0" class="recap-row" style="top: 530px"><div class="lc-chip" style="--c: #d9776a">I</div><p>The waiting stack</p></div>
-        <div id="recap-r1" class="recap-row" style="top: 710px"><div class="lc-chip" style="--c: #6fb0a2">II</div><p>Pop when beaten</p></div>
-        <div id="recap-r2" class="recap-row" style="top: 860px"><div class="lc-chip" style="--c: #d7a03a">III</div><p>Once in, once out</p></div>
-        <svg id="recap-arrows" viewBox="0 0 1080 1920"><path pathLength="1" id="recap-down" d="M 836 850 L 836 908 M 820 892 L 836 910 L 852 892" /><path pathLength="1" id="recap-up" d="M 980 910 L 980 852 M 964 868 L 980 850 L 996 868" /></svg>
-        <div id="recap-one" class="lc-cell lc-cell--solo" style="--s: 60px; font-size: 34px">2</div>
-        <div id="recap-two" class="lc-cell lc-cell--solo" style="--s: 56px; font-size: 32px">1</div>
+        <div id="recap-r0" class="recap-row" style="top: 545px"><div class="lc-chip" style="--c: #d9776a">I</div><p>The waiting stack</p></div>
+        <div id="recap-r1" class="recap-row" style="top: 800px"><div class="lc-chip" style="--c: #6fb0a2">II</div><p>Pop when beaten</p></div>
+        <div id="recap-r2" class="recap-row" style="top: 950px"><div class="lc-chip" style="--c: #d7a03a">III</div><p>Once in, once out</p></div>
+        <svg id="recap-arrows" viewBox="0 0 1080 1920"><path pathLength="1" id="recap-down" d="M 840 940 L 840 1018 M 822 998 L 840 1020 L 858 998" /><path pathLength="1" id="recap-up" d="M 996 1018 L 996 940 M 978 960 L 996 938 L 1014 960" /></svg>
+        <div id="recap-one" class="lc-cell lc-cell--solo" style="--s: 80px; font-size: 44px">2</div>
+        <div id="recap-two" class="lc-cell lc-cell--solo" style="--s: 70px; font-size: 40px">1</div>
         <div id="recap-line">The newest unfinished thing is always on top.</div>
         <div id="recap-seal" class="lc-seal">積</div>
       </div>
@@ -30,9 +30,9 @@
       const tl = gsap.timeline({ paused: true }), c = LC.scene('recap'), S = '#recap-stage';
       LC.backdrop('#recap-ground', 'paper');
       LC.screen(tl, '#recap-ground', { from: 'down' });
-      const t0 = LC.stack(S, { id: 'recap-t0', x: 820, y: 480, size: 60, capacity: 3 });
-      const t1 = LC.stack(S, { id: 'recap-t1', x: 820, y: 690, size: 60, capacity: 2 });
-      const wait = LC.cells(S, { id: 'recap-wait', values: [4, 2, 1, 1, 0], y: 960, size: 70, index: false });
+      const t0 = LC.stack(S, { id: 'recap-t0', x: 820, y: 450, size: 80, capacity: 3 });
+      const t1 = LC.stack(S, { id: 'recap-t1', x: 820, y: 740, size: 80, capacity: 2 });
+      const wait = LC.cells(S, { id: 'recap-wait', values: [4, 2, 1, 1, 0], y: 1070, size: 90, index: false });
       gsap.set(wait.cells.slice(0, 4), { backgroundColor: LC.C.teal });
       ['#recap-r0', '#recap-r1', '#recap-r2'].forEach((r, i) =>
         tl.fromTo(r, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: 'expo.out' }, c.t(i)));

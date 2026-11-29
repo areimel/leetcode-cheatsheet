@@ -2,12 +2,12 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; }
-    #min-4 { left: 805px; top: 1015px; font-size: 76px; padding: 4px 22px 12px; }
+    #minutes-answer { left: 835px; top: 1060px; font-size: 76px; padding: 4px 22px 12px; }
   </style>
   <div id="root" data-composition-id="minutes" data-width="1080" data-height="1920">
     <div id="minutes-ground" class="lc-ground">
       <div id="minutes-stage" class="lc-stage">
-        <div id="min-4" class="lc-stamp">4</div>
+        <div id="minutes-answer" class="lc-stamp">4</div>
       </div>
     </div>
   </div>
@@ -16,16 +16,12 @@
       const tl = gsap.timeline({ paused: true }), c = LC.scene('minutes'), S = '#minutes-stage';
       LC.backdrop('#minutes-ground', 'dawn');
       LC.screen(tl, '#minutes-ground', { from: 'up' });
-      const g = LC.grid(S, { id: 'mn-g', rows: 3, cols: 3, size: 200, y: 440 });
-      ['RRR', 'RR.', '.FF'].forEach((row, r) => [...row].forEach((s, k) => {
-        if (s !== '.') gsap.set(g.cell(r, k), s === 'R' ? { backgroundColor: LC.C.indigo, color: LC.C.paper } : { backgroundColor: LC.C.ochre, color: LC.C.ink });
-      }));
-      const lab = LC.label(S, { id: 'mn-lab', text: 'minute', x: 540, y: 400 });
-      const cur = LC.cursor(S, g, { id: 'mn-cur' });
-      const link = (i, from, to) => LC.link(S, g, { id: 'mn-l' + i, from, to, color: LC.C.red });
+      const g = LC.graphs.grid(S, 'minutes-grid', { digits: false, paint: ['RRR', 'RR.', '.FF'] });
+      const lab = LC.label(S, { id: 'minutes-label', text: 'minute', x: 540, y: 395 });
+      const cur = LC.cursor(S, g, { id: 'minutes-cursor' });
+      const link = (i, from, to) => LC.link(S, g, { id: 'minutes-link' + i, from, to, color: LC.C.red });
       const path = [[0, 0], [1, 0], [1, 1], [2, 1], [2, 2]], ls = path.slice(1).map((p, i) => link(i, path[i], p));
-      gsap.set('#min-4', { opacity: 0 });
-      const rot = (r, k, v, t) => { LC.ink(tl, g.cell(r, k), t, { dur: 0.3 }); LC.setGrid(tl, g, r, k, v, t); };
+      gsap.set('#minutes-answer', { opacity: 0 });
       const put = (cells, v, t) => cells.forEach(([r, k]) => LC.setGrid(tl, g, r, k, v, t));
 
       // "each pass over the queue is one minute": the minute number lands in each rotten cell, pass by pass.
@@ -38,13 +34,13 @@
       // "first arrival is the shortest way": the next two cells rot as the arrival path is traced.
       const a = c.t(1) + 0.1, step = Math.min(0.5, (c.end(1) - a) / 4);
       ls.forEach((l, i) => LC.draw(tl, l, a + i * step, { dur: 0.3 }));
-      rot(2, 1, 3, a + 2 * step + 0.2);
-      rot(2, 2, 4, a + 3 * step + 0.2);
+      LC.graphs.rot(tl, g, 2, 1, a + 2 * step + 0.2, 3);
+      LC.graphs.rot(tl, g, 2, 2, a + 3 * step + 0.2, 4);
 
       // "last orange rots at minute four": cursor on the last cell, the answer stamped.
-      gsap.set(cur, { x: g.pos(2, 2).x - 100, y: g.pos(2, 2).y - 100 });
+      LC.graphs.park(cur, g, 2, 2);
       LC.pop(tl, cur, c.t(2));
-      LC.stamp(tl, '#min-4', c.t(2) + 0.7, { from: -14, to: -6 });
+      LC.stamp(tl, '#minutes-answer', c.t(2) + 0.7, { from: -14, to: -6 });
       window.__timelines['minutes'] = tl;
     })();
   </script>

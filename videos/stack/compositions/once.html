@@ -2,74 +2,53 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; }
-    #once-arc { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; pointer-events: none; }
-    #once-arc path { stroke: var(--lc-ink); stroke-width: 6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-    #once-arc-note { position: absolute; width: 300px; text-align: center; font: 500 32px/1 var(--lc-mono); color: var(--lc-ink); }
-    .once-sub { position: absolute; width: 130px; text-align: center; font: 500 28px/1 var(--lc-mono); color: var(--lc-ink); }
-    #once-tally { position: absolute; left: 700px; top: 880px; padding: 8px 20px 12px; font: 500 36px/1.1 var(--lc-mono); white-space: nowrap; }
-    #once-stamp { left: 760px; top: 990px; font-size: 52px; }
+    #once-note { position: absolute; width: 300px; text-align: center; font: 500 34px/1 var(--lc-mono); color: var(--lc-ink); }
+    #once-tally { left: 680px; top: 910px; }
+    #once-stamp { left: 740px; top: 1020px; font-size: 52px; }
   </style>
   <div id="root" data-composition-id="once" data-width="1080" data-height="1920">
     <div id="once-ground" class="lc-ground">
       <div id="once-stage" class="lc-stage">
-        <svg id="once-arc" viewBox="0 0 1080 1920"><path id="once-arc-p" pathLength="1" /><path id="once-arc-h" /></svg>
-        <div id="once-tally" class="lc-plaque">5 in &middot; 4 out</div>
+        <div id="once-tally" class="lc-plaque sv-plaque">5 in &middot; 4 out</div>
         <div id="once-stamp" class="lc-stamp">O(n)</div>
       </div>
     </div>
   </div>
   <script>
     (function () {
-      const tl = gsap.timeline({ paused: true }), c = LC.scene('once'), S = '#once-stage';
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('once'), S = '#once-stage', V = LC.stackVid;
       LC.backdrop('#once-ground', 'dusk');
       LC.screen(tl, '#once-ground', { from: 'left' });
-      const temps = LC.cells(S, { id: 'once-temps', values: [75, 71, 69, 72, 76], y: 470, label: 'temp' });
-      const wait = LC.cells(S, { id: 'once-wait', values: ['?', 2, 1, '?', '?'], y: 670, index: false, label: 'wait' });
-      const tray = LC.stack(S, { id: 'once-tray', y: 830, size: 100, capacity: 3, label: 'waiting' });
-      const today = LC.tag(S, temps, { id: 'once-today', text: 'today', color: LC.C.red, at: 3 });
-      const ochre = { backgroundColor: LC.C.ochre, color: LC.C.ink }, teal = { bg: LC.C.teal, fg: LC.C.ink }, paperBack = { bg: LC.C.paper, fg: LC.C.ink };
-      gsap.set([temps.cells[0], temps.cells[3]], ochre);
+      const { temps, wait, tray, today } = V.setup(S, 'once', { today: 3, initial: [0, 3], waits: ['?', 2, 1, '?', '?'] });
+      gsap.set([temps.cells[0], temps.cells[3]], V.ochre);       // carried over from "beaten"
       gsap.set([wait.cells[1], wait.cells[2]], { backgroundColor: LC.C.teal, color: LC.C.ink });
-      tray.push(tl, 0, 0); tray.push(tl, 3, 0);                  // carried over, resting under the screen
-      const mono = (l) => Object.assign(l.style, { fontFamily: 'var(--lc-mono)', fontStyle: 'normal', fontSize: '34px', fontWeight: '500' });
-      const lab = (id, text, y) => { const l = LC.label(S, { id, text, x: 668, y, color: LC.C.ink }); mono(l); return l; };
-      const l75 = lab('once-l75', '75', 1070), l72 = lab('once-l72', '72', 975), l76 = lab('once-l76', '76', 1070);
+      const l75 = V.tlabel(S, 'once-l75', '75', 0), l72 = V.tlabel(S, 'once-l72', '72', 1), l76 = V.tlabel(S, 'once-l76', '76', 0);
       LC.hide(l76);
-      const sub = (i, text,) => {
-        const s = LC.el('div', 'once-sub', LC.$(S), text, { left: wait.cx(i) - 65 + 'px', top: wait.y + wait.size + 16 + 'px' });
-        s.id = 'once-sub' + i; return s;
-      };
-      sub(2, '3&minus;2'); sub(1, '3&minus;1');
-      const s3 = sub(3, '4&minus;3'), s0 = sub(0, '4&minus;0');
+      V.sub(S, 'once-sub2', wait, 2, '3&minus;2'); V.sub(S, 'once-sub1', wait, 1, '3&minus;1');
+      const s3 = V.sub(S, 'once-sub3', wait, 3, '4&minus;3'), s0 = V.sub(S, 'once-sub0', wait, 0, '4&minus;0');
 
-      // The arc over temps, day 0 to day 4 (local: not in the kit). Starts above cell 0, lands on cell 4.
-      const x0 = temps.cx(0), x4 = temps.cx(4), yTop = temps.y - 8;
-      LC.$('#once-arc-p').setAttribute('d', `M ${x0} ${yTop} C ${x0} 290 ${x4} 290 ${x4} ${yTop - 4}`);
-      LC.$('#once-arc-h').setAttribute('d', `M ${x4 - 20} ${yTop - 34} L ${x4} ${yTop} L ${x4 + 20} ${yTop - 34}`);
-      const note = LC.el('div', '', LC.$(S), '4 days', { left: (x0 + x4) / 2 - 150 + 'px', top: '296px' });
-      note.id = 'once-arc-note';
-      gsap.set(['#once-arc-p', '#once-arc-h', note], { opacity: 0 });
+      // The arc over temps, day 0 to day 4.
+      const top = temps.y - 8, arc = LC.arc(S, { id: 'once-arc', from: { x: temps.cx(0), y: top }, to: { x: temps.cx(4), y: top - 4 }, height: 110, color: 'var(--lc-ink)', width: 6 });
+      const note = LC.el('div', '', LC.$(S), '4 days', { left: temps.cx(2) - 150 + 'px', top: top - 175 + 'px' });
+      note.id = 'once-note';
 
-      // Line 0: today moves to 76; it pops 72's index 3, then index 0 and the arc shows the 4-day wait; push 4.
+      // Line 0: today moves to 76; it pops index 3, then index 0 (the arc shows the 4-day wait); push 4.
       const a = c.t(0);
       LC.hop(tl, today, temps.tx(4), a + 0.05);
       tray.pop(tl, a + 0.5); LC.out(tl, l72, a + 0.5);
-      LC.ink(tl, temps.cells[3], a + 0.6, paperBack);
-      LC.setCell(tl, wait, 3, 1, a + 0.65); LC.ink(tl, wait.cells[3], a + 0.65, teal); LC.blurIn(tl, s3, a + 0.8);
+      LC.ink(tl, temps.cells[3], a + 0.6, V.ink.paper);
+      LC.setCell(tl, wait, 3, 1, a + 0.65); LC.ink(tl, wait.cells[3], a + 0.65, V.ink.teal); LC.blurIn(tl, s3, a + 0.8);
       tray.pop(tl, a + 1.1); LC.out(tl, l75, a + 1.1);
-      LC.ink(tl, temps.cells[0], a + 1.2, paperBack);
-      LC.setCell(tl, wait, 0, 4, a + 1.25); LC.ink(tl, wait.cells[0], a + 1.25, teal); LC.blurIn(tl, s0, a + 1.4);
+      LC.ink(tl, temps.cells[0], a + 1.2, V.ink.paper);
+      LC.setCell(tl, wait, 0, 4, a + 1.25); LC.ink(tl, wait.cells[0], a + 1.25, V.ink.teal); LC.blurIn(tl, s0, a + 1.4);
       LC.out(tl, today, a + 1.4);
-      tl.set('#once-arc-p', { opacity: 1 }, a + 1.45);
-      tl.fromTo('#once-arc-p', { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.5, ease: 'power2.out' }, a + 1.45);
-      tl.fromTo('#once-arc-h', { opacity: 0 }, { opacity: 1, duration: 0.15 }, a + 1.9);
-      LC.blurIn(tl, note, a + 1.7);
+      LC.arcDraw(tl, arc, a + 1.45, { dur: 0.5 }); LC.blurIn(tl, note, a + 1.7);
       tray.push(tl, 4, a + 1.95);
-      LC.ink(tl, temps.cells[4], a + 2.05, { bg: LC.C.ochre, fg: LC.C.ink });
+      LC.ink(tl, temps.cells[4], a + 2.05, V.ink.ochre);
       LC.blurIn(tl, l76, a + 2.25);
 
       // Line 1: day 4 has nobody to wait for: zero, stays paper. The arc fades.
-      LC.out(tl, ['#once-arc-p', '#once-arc-h', note], c.t(1) + 0.05, { dur: 0.3 });
+      LC.out(tl, [arc, note], c.t(1) + 0.05, { dur: 0.3 });
       LC.setCell(tl, wait, 4, 0, c.t(1) + 0.4);
 
       // Line 2: the tally, then the stamp.

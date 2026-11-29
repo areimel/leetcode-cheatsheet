@@ -44,7 +44,7 @@
       const d = mini('recap-m2', 910, ['F', 'F', 'T', 'T']);
       d.cells.slice(0, 2).forEach((e) => gsap.set(e, { backgroundColor: LC.C.coral }));
       d.cells.slice(2).forEach((e) => gsap.set(e, { backgroundColor: LC.C.green }));
-      const ring = LC.token(S, { id: 'recap-ring', color: LC.C.red, size: 28 });
+      const ring = LC.token(S, { id: 'recap-ring', color: LC.C.red, size: 44 });
       tl.set(ring, { x: d.cx(2) - ring._half, y: d.y + 31 - ring._half }, 0);
       text(2);
       LC.pop(tl, d.all(), c.t(2) + 0.15, { stagger: 0.05 });

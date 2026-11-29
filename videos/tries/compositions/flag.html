@@ -2,55 +2,44 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; }
-    /* The kit draws the word-end ring at build time; here it is a variable so it appears on its cue. */
-    .lc-node.lc-node--end::after { opacity: var(--ring, 0); transform: scale(var(--rs, 0.6)); }
-    .flag-stamp { left: 840px; top: 1110px; font-size: 56px; }
   </style>
   <div id="root" data-composition-id="flag" data-width="1080" data-height="1920">
-    <div id="flag-ground" class="lc-ground">
-      <div id="flag-stage" class="lc-stage">
-        <div id="flag-true" class="lc-stamp flag-stamp" style="color: var(--lc-teal); border-color: var(--lc-teal)">true</div>
-        <div id="flag-false" class="lc-stamp flag-stamp">false</div>
-      </div>
-    </div>
+    <div id="flag-ground" class="lc-ground"><div id="flag-stage" class="lc-stage"></div></div>
   </div>
   <script>
     (function () {
       const tl = gsap.timeline({ paused: true }), c = LC.scene('flag'), S = '#flag-stage';
       LC.backdrop('#flag-ground', 'dawn');
       LC.screen(tl, '#flag-ground', { from: 'left' });
-      const T = LC.trie(S, { id: 'flag-t', words: ['car', 'card', 'care', 'cat', 'dog'], y: 440, levelGap: 130, size: 84 });
+      const T = LC.tries.trie(S, 'flag-t');
+      const [L1, L2] = LC.tries.labels(S, 'flag', ['search  car', 'search  ca']);
+      const stamp = LC.tries.stamps(S, 'flag'), tok = LC.tries.token(S, 'flag-tok', T);
       const ochre = { bg: LC.C.ochre, fg: LC.C.ink }, cream = { bg: LC.C.paper, fg: LC.C.ink };
-      const L1 = LC.label(S, { id: 'flag-l1', text: 'search  car', x: 230, y: 480 });
-      const L2 = LC.label(S, { id: 'flag-l2', text: 'search  ca', x: 230, y: 480 });
-      LC.hide([L1, L2, '#flag-true', '#flag-false']);
-      const tok = LC.token(S, { id: 'flag-tok', size: 84 });
-      tl.set(tok, { x: T.pos('').x - tok._half, y: T.pos('').y - tok._half }, 0);
 
       // "a flag marks where a word ends": the ring lands on each word's last letter, in turn.
       const step = Math.min(0.3, (c.end(0) - c.t(0) - 0.6) / 5);
-      ['car', 'card', 'care', 'cat', 'dog'].forEach((p, k) => {
+      LC.tries.WORDS.forEach((w, k) => {
         const t = c.t(0) + 0.5 + k * step;
-        tl.to(T.node(p), { '--ring': 1, '--rs': 1, duration: 0.3, ease: 'back.out(1.7)' }, t);
-        LC.ink(tl, T.node(p), t, ochre); LC.ink(tl, T.node(p), t + 0.4, cream);
+        LC.trieEnd(tl, T, w, t);
+        LC.ink(tl, T.node(w), t, ochre); LC.ink(tl, T.node(w), t + 0.4, cream);
       });
 
       // "walks the word, then checks the flag": root -> c -> a -> r, r is flagged.
-      const t1 = c.t(1), hop = 0.42;
+      const t1 = c.t(1);
       LC.blurIn(tl, L1, t1 + 0.1);
       LC.pop(tl, tok, t1 + 0.4);
-      ['c', 'ca', 'car'].forEach((p, k) => LC.tokenTo(tl, tok, T.pos(p), t1 + 0.9 + k * 0.5, { dur: hop }));
+      ['c', 'ca', 'car'].forEach((p, k) => LC.tokenTo(tl, tok, T.pos(p), t1 + 0.9 + k * 0.5, { dur: 0.42 }));
       LC.ink(tl, T.node('car'), t1 + 2.45, ochre);
-      LC.stamp(tl, '#flag-true', t1 + 2.5);
+      LC.stamp(tl, stamp.yes, t1 + 2.5);
 
       // "ca is a path, but not a word": walk back up to a; no ring there.
       const t2 = c.t(2);
-      LC.out(tl, '#flag-true', t2 - 0.05);
+      LC.out(tl, stamp.yes, t2 - 0.05);
       LC.out(tl, L1, t2); LC.blurIn(tl, L2, t2 + 0.15);
       LC.ink(tl, T.node('car'), t2, cream);
       LC.tokenTo(tl, tok, T.pos('ca'), t2 + 0.3);
       LC.strike(tl, T.node('ca'), t2 + 0.95);
-      LC.stamp(tl, '#flag-false', t2 + 1.2);
+      LC.stamp(tl, stamp.no, t2 + 1.2);
       window.__timelines['flag'] = tl;
     })();
   </script>

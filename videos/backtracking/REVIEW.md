@@ -7,3 +7,9 @@
 - **Facts:** the visit order and node set match the article's Subsets example; `[2,1]` is never built because the loop at `[2]` starts after 2.
 - **Not done:** no sound check, not watched at full speed.
 - **Weakest shot:** the hook is top-heavy (rows in y 560-930, empty paper below to the chips at 1080). The mini picture in recap row I (a V of two arrows) is small.
+
+## Polish pass
+- `lib.js` (`LC.bt`) holds the decision tree, muted/coral/teal inks, unbuilt-hiding and the token; choose, right, record and recap call it (about 260 lines before, 262 after incl. lib.js).
+- Early-visibility claims were checked on real frames at scene start (+0.7 s) and in the recap rows: nothing shows before its line. Hiding is now explicit anyway (`hideUnbuilt`, `LC.hide`).
+- Recap row II now matches the `right` scene: 1 greyed, 2 teal, `start` under 3.
+- Hook enlarged and lowered (nums 170 px at y 470, slots 120 px at y 780, chips at y 1050). Recap row I is a larger down-and-up picture with "choose" / "undo" labels; its last placement was checked by `check` only, not re-snapped.

@@ -6,7 +6,7 @@
     #recap-seal { position: absolute; left: 784px; top: 324px; width: 132px; height: 132px; font-size: 88px; }
     .recap-row { position: absolute; left: 108px; }
     .recap-row p { font: 500 66px/1 var(--lc-serif); letter-spacing: 0.02em; white-space: nowrap; }
-    #recap-q { position: absolute; left: 620px; top: 590px; font-size: 40px; }
+    #recap-q { position: absolute; left: 600px; top: 585px; font-size: 44px; }
   </style>
   <div id="root" data-composition-id="recap" data-width="1080" data-height="1920">
     <div id="recap-ground" class="lc-ground">
@@ -22,32 +22,28 @@
   </div>
   <script>
     (function () {
-      const tl = gsap.timeline({ paused: true }), c = LC.scene('recap'), S = '#recap-stage', st = LC.$(S);
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('recap'), S = '#recap-stage';
       LC.backdrop('#recap-ground', 'paper');
       LC.screen(tl, '#recap-ground', { from: 'down' });
       LC.hide(['#recap-title', '#recap-seal', '#recap-q']);
 
       // Mini pictures, right of each name. Row 2: two arrows into one cell. Row 3: the two kept numbers.
-      const m1 = LC.cells(S, { id: 'recap-m1', values: [2, 7, ''], y: 790, x: 600, size: 84 });
-      const m2 = LC.cells(S, { id: 'recap-m2', values: [11, 12], y: 1000, x: 540, size: 84, gap: 190, index: false });
-      const arc = (x1, x2, h, color) => {   // local "comes from" arrow (kit need)
-        const y = m1.y - 12, mx = (x1 + x2) / 2, cy = y - 2 * h, a = Math.atan2(y - cy, x2 - mx);
-        const hd = [-0.5, 0.5].map((d) => `${x2 - 22 * Math.cos(a + d)},${y - 22 * Math.sin(a + d)}`);
-        return LC.el('div', '', st, `<svg viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute;left:0;top:0;fill:none;stroke:${color};stroke-width:7;stroke-linecap:round;stroke-linejoin:round">` +
-          `<path d="M${x1},${y} Q${mx},${cy} ${x2},${y}"/><path d="M${hd[0]} L${x2},${y} L${hd[1]}"/></svg>`, { position: 'absolute', left: '0px', top: '0px' });
-      };
-      const skip = arc(m1.cx(1), m1.cx(2) - 12, 36, LC.C.teal), rob = arc(m1.cx(0), m1.cx(2) + 12, 66, LC.C.coral);
-      const t2 = LC.tag(S, m2, { id: 'recap-t2', text: 'two_back', color: LC.C.teal, light: true, dir: 'down', at: 0 });
-      const t1 = LC.tag(S, m2, { id: 'recap-t1', text: 'one_back', color: LC.C.coral, light: true, dir: 'down', at: 1 });
-      const rows = [['#recap-r0', ['#recap-q']], ['#recap-r1', [m1.all(), skip, rob]], ['#recap-r2', [m2.all(), t2, t1]]];
+      const m1 = LC.cells(S, { id: 'recap-mini-choice', values: [2, 7, ''], y: 780, x: 570, size: 100 });
+      const m2 = LC.cells(S, { id: 'recap-mini-two', values: [11, 12], y: 985, x: 520, size: 90, gap: 200, index: false });
+      const arcs = [[1, 2, 36, LC.C.teal, -12], [0, 2, 66, LC.C.coral, 12]].map(([a, b, h, col, dx], i) =>
+        LC.arc(S, { id: `recap-arc${i}`, from: { x: m1.cx(a), y: m1.y - 12 }, to: { x: m1.cx(b) + dx, y: m1.y - 12 }, height: h, color: col, width: 7 }));
+      const t2 = LC.tag(S, m2, { id: 'recap-two-back', text: 'two_back', color: LC.C.teal, light: true, dir: 'down', at: 0 });
+      const t1 = LC.tag(S, m2, { id: 'recap-one-back', text: 'one_back', color: LC.C.coral, light: true, dir: 'down', at: 1 });
+      const rows = [['#recap-r0', ['#recap-q']], ['#recap-r1', [m1.all()]], ['#recap-r2', [m2.all(), t2, t1]]];
       rows.forEach(([row, pics], i) => {
         tl.fromTo(row, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: 'expo.out' }, c.t(i));
         LC.pop(tl, pics.flat(), c.t(i) + 0.15, { stagger: 0.05 });
+        if (i === 1) arcs.forEach((a, k) => LC.arcDraw(tl, a, c.t(i) + 0.5 + k * 0.25, { dur: 0.3 }));
       });
 
       // "Name the cell, then fill it once": title lands, the finished best row is laid in, seal pressed.
       LC.blurIn(tl, '#recap-title', c.t(3), { dur: 0.3 });
-      const best = LC.cells(S, { id: 'recap-b', values: [0, 2, 7, 11, 11, 12], y: 1250, index: false });
+      const best = LC.cells(S, { id: 'recap-best', values: [0, 2, 7, 11, 11, 12], y: 1250, size: 130, index: false });
       LC.pop(tl, best.all(), c.t(3) + 0.5, { stagger: 0.07 });
       LC.stamp(tl, '#recap-seal', c.end(3) - 0.25, { from: 16, to: 5 });
       window.__timelines['recap'] = tl;

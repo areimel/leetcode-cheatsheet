@@ -1,5 +1,5 @@
 {
-	"total": 54.215,
+	"total": 55.215,
 	"scenes": {
 		"hook": {
 			"start": 0,
@@ -61,7 +61,7 @@
 		},
 		"record": {
 			"start": 30.853,
-			"duration": 12.321,
+			"duration": 13.321,
 			"lines": [
 				{
 					"text": "Three: record the length once the rule holds.",
@@ -81,7 +81,7 @@
 			]
 		},
 		"recap": {
-			"start": 43.174,
+			"start": 44.174,
 			"duration": 9.44,
 			"lines": [
 				{
@@ -176,29 +176,29 @@
 		},
 		{
 			"text": "Grow the right.",
-			"start": 44.074,
-			"end": 45.074,
+			"start": 45.074,
+			"end": 46.074,
 			"scene": "recap",
 			"caption": false
 		},
 		{
 			"text": "Shrink the left.",
-			"start": 45.424,
-			"end": 46.51,
+			"start": 46.424,
+			"end": 47.51,
 			"scene": "recap",
 			"caption": false
 		},
 		{
 			"text": "Record the best.",
-			"start": 46.86,
-			"end": 48.172,
+			"start": 47.86,
+			"end": 49.172,
 			"scene": "recap",
 			"caption": false
 		},
 		{
 			"text": "Each letter enters once and leaves at most once.",
-			"start": 48.722,
-			"end": 51.915,
+			"start": 49.722,
+			"end": 52.915,
 			"scene": "recap",
 			"caption": false
 		}

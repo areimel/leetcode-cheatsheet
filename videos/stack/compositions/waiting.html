@@ -8,7 +8,7 @@
   <div id="root" data-composition-id="waiting" data-width="1080" data-height="1920">
     <div id="waiting-ground" class="lc-ground">
       <div id="waiting-stage" class="lc-stage">
-        <svg id="waiting-arrow" viewBox="0 0 1080 1920"><path id="waiting-arrow-p" d="M 770 1096 L 770 856 M 748 884 L 770 852 L 792 884" pathLength="1" /></svg>
+        <svg id="waiting-arrow" viewBox="0 0 1080 1920"><path id="waiting-arrow-p" d="M 770 1106 L 770 866 M 748 894 L 770 862 L 792 894" pathLength="1" /></svg>
       </div>
     </div>
   </div>
@@ -17,12 +17,8 @@
       const tl = gsap.timeline({ paused: true }), c = LC.scene('waiting'), S = '#waiting-stage';
       LC.backdrop('#waiting-ground', 'dawn');
       LC.screen(tl, '#waiting-ground', { from: 'right' });
-      const temps = LC.cells(S, { id: 'waiting-temps', values: [75, 71, 69, 72, 76], y: 470, label: 'temp' });
-      LC.cells(S, { id: 'waiting-wait', values: ['?', '?', '?', '?', '?'], y: 670, index: false, label: 'wait' });
-      const tray = LC.stack(S, { id: 'waiting-tray', y: 830, size: 100, capacity: 3, label: 'waiting' });
-      const trayLabel = LC.$('#waiting-tray').nextElementSibling;
-      const today = LC.tag(S, temps, { id: 'waiting-today', text: 'today', color: LC.C.red, at: 0 });
-
+      const V = LC.stackVid, { temps, tray, today } = V.setup(S, 'waiting', { today: 0 });
+      const trayLabel = tray.label;
       // Line 0: the label, then one day at a time: tag lands, index pushed, cell inked ochre.
       LC.hide(trayLabel); LC.pop(tl, trayLabel, c.t(0) + 0.05);
       const p = Math.min(0.9, (c.t(1) - c.t(0) - 1.1) / 2), t0 = c.t(0) + 0.5;
@@ -30,16 +26,12 @@
       for (let i = 0; i < 3; i++) {
         const t = t0 + (i === 0 ? 0.35 : i * p + 0.35);
         if (i > 0) LC.hop(tl, today, temps.tx(i), t - 0.35 + 0.05, { dur: 0.35 });
-        LC.ink(tl, temps.cells[i], t, { bg: LC.C.ochre, fg: LC.C.ink });
+        LC.ink(tl, temps.cells[i], t, V.ink.ochre);
         tray.push(tl, i, t + 0.1);
       }
 
       // Line 1: the temperatures beside their cells, then an arrow up the stack: never higher.
-      const labs = [['75', 1070], ['71', 975], ['69', 880]].map(([v, y], i) => {
-        const l = LC.label(S, { id: 'waiting-tl' + i, text: v, x: 668, y, color: LC.C.ink });
-        Object.assign(l.style, { fontFamily: 'var(--lc-mono)', fontStyle: 'normal', fontSize: '34px', fontWeight: '500' });
-        return l;
-      });
+      const labs = ['75', '71', '69'].map((v, i) => V.tlabel(S, 'waiting-tl' + i, v, i));
       labs.forEach((l, i) => LC.blurIn(tl, l, c.t(1) + 0.1 + i * 0.25, { dur: 0.25 }));
       tl.fromTo('#waiting-arrow-p', { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, ease: 'power2.out' }, c.t(1) + 1.0);
       window.__timelines['waiting'] = tl;

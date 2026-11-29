@@ -2,7 +2,6 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; }
-    #hook-target { position: absolute; left: 90px; top: 440px; padding: 8px 26px 12px; font-size: 46px; font-weight: 600; }
     .hook-tick { position: absolute; width: 14px; height: 30px; border-right: 7px solid var(--lc-ink); border-bottom: 7px solid var(--lc-ink); transform: rotate(40deg); }
     #hook-ticks { position: absolute; top: 836px; height: 44px; }
     #hook-stairs { position: absolute; top: 905px; }
@@ -12,7 +11,6 @@
   <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
     <div id="hook-ground" class="lc-ground">
       <div id="hook-stage" class="lc-stage">
-        <div id="hook-target" class="lc-plaque">target 9</div>
         <div id="hook-ticks"></div>
         <svg id="hook-stairs" width="845" height="110" viewBox="0 0 845 110"><path d="M12 98 H132 V82 H272 V66 H412 V50 H552 V34 H692 V18 H832" /></svg>
         <div class="hook-chip lc-chip" id="hook-c0" style="--c: #d9776a">I</div>
@@ -25,7 +23,8 @@
     (function () {
       const tl = gsap.timeline({ paused: true }), c = LC.scene('hook'), S = '#hook-stage';
       LC.backdrop('#hook-ground', 'paper');
-      const row = LC.cells(S, { id: 'hook-nums', values: [-1, 0, 3, 5, 9, 12], y: 620, size: 145 });
+      const row = LC.bs.nums(S, 'hook');
+      LC.bs.target(S, 'hook');
       gsap.set('#hook-stairs', { left: row.lx(0) });
       gsap.set('#hook-ticks', { left: row.lx(0), width: row.lx(3) + row.size - row.lx(0) });
       const label = LC.label(S, { id: 'hook-sorted', text: 'sorted', x: row.cx(5), y: 874 });

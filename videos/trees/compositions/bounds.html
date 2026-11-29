@@ -2,17 +2,12 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; }
-    #bounds-verdict { position: absolute; left: 0; top: 1080px; width: 1080px; display: flex; justify-content: center; }
-    #bounds-verdict .lc-stamp { position: static; font-size: 54px; padding: 8px 26px 12px; }
     .bounds-tick { position: absolute; width: 52px; height: 52px; border-radius: 50%; background: var(--lc-green); border: 4px solid var(--lc-ink); }
     .bounds-tick svg { width: 100%; height: 100%; }
-    .lc-gnote.bounds-note { font-size: 40px; font-weight: 700; }
   </style>
   <div id="root" data-composition-id="bounds" data-width="1080" data-height="1920">
     <div id="bounds-ground" class="lc-ground">
-      <div id="bounds-stage" class="lc-stage">
-        <div id="bounds-verdict"><div id="bounds-stamp" class="lc-stamp">false</div></div>
-      </div>
+      <div id="bounds-stage" class="lc-stage"></div>
     </div>
   </div>
   <script>
@@ -20,9 +15,8 @@
       const tl = gsap.timeline({ paused: true }), c = LC.scene('bounds'), S = '#bounds-stage', stage = LC.$(S);
       LC.backdrop('#bounds-ground', 'dawn');
       LC.screen(tl, '#bounds-ground', { from: 'right' });
-      const T = LC.tree(S, { id: 'bounds-t', values: [10, 5, 15, null, null, 6, 20], y: 440, width: 600, levelGap: 230, size: 120 });
-      const note = (id, text, x, y) => { const l = LC.label(S, { id, text, x, y, color: LC.C.ink }); l.classList.add('bounds-note'); return '#' + id; };
-      const redEdge = (id, i) => { const e = T.edges[i].cloneNode(true); e.id = id; e.style.color = LC.C.red; stage.appendChild(e); return e; };
+      const T = LC.trees.tree(S, 'bounds-t'), L = LC.trees;
+      const stamp = L.verdict(S, 'bounds-stamp', 'false');
 
       // ticks beside the midpoint of each parent-child edge
       const mid = (i) => { const a = T.pos(T.parent(i)), b = T.pos(i); return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
@@ -37,21 +31,21 @@
       ticks.forEach((el, k) => LC.pop(tl, el, c.t(0) + 1.1 + k * gap));
 
       // "left of fifteen, but right of ten": the path from 10 to 6 turns red and 6 is struck.
-      const e15 = redEdge('bounds-red15', 2), e6 = redEdge('bounds-red6', 5);
+      const e15 = L.redEdge(S, T, 'bounds-red15', 2), e6 = L.redEdge(S, T, 'bounds-red6', 5);
       LC.draw(tl, e15, c.t(1) + 0.4, { dur: 0.35 });
       LC.draw(tl, e6, c.t(1) + 0.8, { dur: 0.35 });
-      const cmp = note('bounds-cmp', '6 < 10', T.pos(5).x - 150, T.pos(5).y);
+      const cmp = L.note(S, 'bounds-cmp', '6 < 10', T.pos(5).x - 165, T.pos(5).y);
       LC.pop(tl, cmp, c.t(1) + 1.5);
       LC.strike(tl, T.nodes[5], c.end(1) - 0.2, { angle: -30 });
 
       // "pass the range down": 15 allows (10, ∞); 6 needs (10, 15), which it is not in.
-      const r15 = note('bounds-r15', '(10, ∞)', T.pos(2).x + 120, T.pos(2).y - 40);
-      const r6 = note('bounds-r6', '(10, 15)', T.pos(5).x - 150, T.pos(5).y);
+      const r15 = L.note(S, 'bounds-r15', '(10, ∞)', T.pos(2).x + 105, T.pos(2).y - 100);
+      const r6 = L.note(S, 'bounds-r6', '(10, 15)', T.pos(5).x - 165, T.pos(5).y);
       LC.out(tl, cmp, c.t(2) + 0.1);
       LC.pop(tl, r15, c.t(2) + 0.5);
       LC.pop(tl, r6, c.t(2) + 1.5);
       LC.ink(tl, T.nodes[5], c.t(2) + 2.2, { bg: LC.C.red, fg: LC.C.paper });
-      LC.stamp(tl, '#bounds-stamp', c.t(2) + 2.5);
+      LC.stamp(tl, stamp, c.t(2) + 2.5);
       window.__timelines['bounds'] = tl;
     })();
   </script>

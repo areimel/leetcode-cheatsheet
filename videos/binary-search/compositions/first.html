@@ -2,7 +2,6 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; }
-    #first-target { position: absolute; left: 90px; top: 440px; padding: 8px 26px 12px; font-size: 46px; font-weight: 600; }
     #first-rule { position: absolute; width: 8px; background: var(--lc-ink); border-radius: 4px; }
     .first-name { position: absolute; top: 1150px; padding: 6px 22px 10px; font-size: 40px; font-weight: 600; white-space: nowrap; }
     #first-four { left: 720px; top: 1060px; font-size: 52px; }
@@ -10,7 +9,6 @@
   <div id="root" data-composition-id="first" data-width="1080" data-height="1920">
     <div id="first-ground" class="lc-ground">
       <div id="first-stage" class="lc-stage">
-        <div id="first-target" class="lc-plaque">target 9</div>
         <div id="first-rule"></div>
         <div id="first-n0" class="first-name lc-plaque" style="left: 70px">minimum speed</div>
         <div id="first-n1" class="first-name lc-plaque" style="left: 460px">first bad version</div>
@@ -23,7 +21,8 @@
       const tl = gsap.timeline({ paused: true }), c = LC.scene('first'), S = '#first-stage';
       LC.backdrop('#first-ground', 'dusk');
       LC.screen(tl, '#first-ground', { from: 'up' });
-      const row = LC.cells(S, { id: 'first-nums', values: [-1, 0, 3, 5, 9, 12], y: 620, size: 145 });
+      const row = LC.bs.nums(S, 'first');
+      LC.bs.target(S, 'first');
       const test = LC.cells(S, { id: 'first-test', values: ['F', 'F', 'F', 'F', 'T', 'T'], y: 900, size: 145, index: false });
       const label = LC.label(S, { id: 'first-label', text: 'nums[i] ≥ 9 ?', x: test.lx(0) + 150, y: 862 });
       const rx = test.lx(4) + 2;

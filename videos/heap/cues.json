@@ -1,9 +1,9 @@
 {
-	"total": 56.887,
+	"total": 57.087,
 	"scenes": {
 		"hook": {
 			"start": 0,
-			"duration": 10.689,
+			"duration": 10.589,
 			"lines": [
 				{
 					"text": "Find the 4th largest of nine numbers.",
@@ -12,19 +12,19 @@
 				},
 				{
 					"text": "Sorting orders all nine to read one.",
-					"start": 3.9,
-					"end": 6.535
+					"start": 3.8,
+					"end": 6.435
 				},
 				{
 					"text": "Three heap ideas keep just four.",
-					"start": 7.385,
-					"end": 9.689
+					"start": 7.285,
+					"end": 9.589
 				}
 			]
 		},
 		"top": {
-			"start": 10.689,
-			"duration": 8.805,
+			"start": 10.589,
+			"duration": 8.705,
 			"lines": [
 				{
 					"text": "One: a min-heap keeps the smallest on top.",
@@ -33,14 +33,14 @@
 				},
 				{
 					"text": "Push the first four; the 1 rises.",
-					"start": 4.438,
-					"end": 6.905
+					"start": 4.338,
+					"end": 6.805
 				}
 			]
 		},
 		"cap": {
-			"start": 19.494,
-			"duration": 12.61,
+			"start": 19.294,
+			"duration": 13.41,
 			"lines": [
 				{
 					"text": "Two: when a fifth arrives, pop the smallest.",
@@ -54,14 +54,14 @@
 				},
 				{
 					"text": "4, 5, 5, 6: each evicts the smallest.",
-					"start": 7.134,
-					"end": 10.51
+					"start": 7.034,
+					"end": 10.41
 				}
 			]
 		},
 		"root": {
-			"start": 32.105,
-			"duration": 14.084,
+			"start": 32.705,
+			"duration": 13.684,
 			"lines": [
 				{
 					"text": "Three: the root is the weakest of the four.",
@@ -70,23 +70,23 @@
 				},
 				{
 					"text": "So it's the 4th largest: 4.",
-					"start": 4.234,
-					"end": 6.666
+					"start": 4.034,
+					"end": 6.466
 				},
 				{
 					"text": "Cost: O(n log k), not O(n log n).",
-					"start": 7.516,
-					"end": 10.101
+					"start": 7.316,
+					"end": 9.901
 				},
 				{
 					"text": "For k smallest, use a max-heap.",
-					"start": 10.751,
-					"end": 13.184
+					"start": 10.351,
+					"end": 12.784
 				}
 			]
 		},
 		"recap": {
-			"start": 46.188,
+			"start": 46.388,
 			"duration": 9.099,
 			"lines": [
 				{
@@ -121,95 +121,95 @@
 		},
 		{
 			"text": "Sorting orders all nine to read one.",
-			"start": 3.9,
-			"end": 6.535,
+			"start": 3.8,
+			"end": 6.435,
 			"scene": "hook"
 		},
 		{
 			"text": "Three heap ideas keep just four.",
-			"start": 7.385,
-			"end": 9.689,
+			"start": 7.285,
+			"end": 9.589,
 			"scene": "hook"
 		},
 		{
 			"text": "One: a min-heap keeps the smallest on top.",
-			"start": 11.589,
-			"end": 14.477,
+			"start": 11.489,
+			"end": 14.377,
 			"scene": "top"
 		},
 		{
 			"text": "Push the first four; the 1 rises.",
-			"start": 15.127,
-			"end": 17.594,
+			"start": 14.927,
+			"end": 17.394,
 			"scene": "top"
 		},
 		{
 			"text": "Two: when a fifth arrives, pop the smallest.",
-			"start": 20.394,
-			"end": 23.138,
+			"start": 20.194,
+			"end": 22.938,
 			"scene": "cap"
 		},
 		{
 			"text": "The 1 can't be top four anymore.",
-			"start": 23.888,
-			"end": 25.978,
+			"start": 23.688,
+			"end": 25.778,
 			"scene": "cap"
 		},
 		{
 			"text": "4, 5, 5, 6: each evicts the smallest.",
-			"start": 26.628,
-			"end": 30.005,
+			"start": 26.328,
+			"end": 29.705,
 			"scene": "cap"
 		},
 		{
 			"text": "Three: the root is the weakest of the four.",
-			"start": 33.005,
-			"end": 35.688,
+			"start": 33.605,
+			"end": 36.288,
 			"scene": "root"
 		},
 		{
 			"text": "So it's the 4th largest: 4.",
-			"start": 36.338,
-			"end": 38.771,
+			"start": 36.738,
+			"end": 39.171,
 			"scene": "root"
 		},
 		{
 			"text": "Cost: O(n log k), not O(n log n).",
-			"start": 39.621,
-			"end": 42.206,
+			"start": 40.021,
+			"end": 42.606,
 			"scene": "root"
 		},
 		{
 			"text": "For k smallest, use a max-heap.",
-			"start": 42.856,
-			"end": 45.288,
+			"start": 43.056,
+			"end": 45.488,
 			"scene": "root"
 		},
 		{
 			"text": "Smallest on top.",
-			"start": 47.088,
-			"end": 48.57,
+			"start": 47.288,
+			"end": 48.77,
 			"scene": "recap",
 			"caption": false
 		},
 		{
 			"text": "Cap it at k.",
-			"start": 48.92,
-			"end": 50.102,
+			"start": 49.12,
+			"end": 50.302,
 			"scene": "recap",
 			"caption": false
 		},
 		{
 			"text": "Read the root.",
-			"start": 50.452,
-			"end": 51.443,
+			"start": 50.652,
+			"end": 51.643,
 			"scene": "recap",
 			"caption": false
 		},
 		{
 			"text": "The weakest of the best sits on top.",
-			"start": 51.993,
-			"end": 54.587,
+			"start": 52.193,
+			"end": 54.787,
 			"scene": "recap",
 			"caption": false
 		}

@@ -12,9 +12,9 @@
       <div id="recap-stage" class="lc-stage">
         <h1 id="recap-title" class="lc-title">2-D Dynamic<br />Programming</h1>
         <div id="recap-seal" class="lc-seal">表</div>
-        <div id="recap-r0" class="recap-row" style="top: 470px; height: 187px"><p>Empty edge</p></div>
-        <div id="recap-r1" class="recap-row" style="top: 680px; height: 195px"><p>Match or drop</p></div>
-        <div id="recap-r2" class="recap-row" style="top: 895px; height: 218px"><p>Walk back</p></div>
+        <div id="recap-r0" class="recap-row" style="top: 450px; height: 187px"><p>Empty edge</p></div>
+        <div id="recap-r1" class="recap-row" style="top: 650px; height: 195px"><p>Match or drop</p></div>
+        <div id="recap-r2" class="recap-row" style="top: 860px; height: 218px"><p>Walk back</p></div>
       </div>
     </div>
   </div>
@@ -23,17 +23,16 @@
       const tl = gsap.timeline({ paused: true }), c = LC.scene('recap'), S = '#recap-stage';
       LC.backdrop('#recap-ground', 'paper');
       LC.screen(tl, '#recap-ground', { from: 'left' });
-      const tint = (g, cells, col) => cells.forEach(([r, k]) => gsap.set(g.cell(r, k), { backgroundColor: col }));
       const link = (g, id, from, to, color) => LC.link(S, g, { id, from, to, color });
 
       // Mini pictures right of each name.
-      const m0 = LC.grid(S, { id: 'recap-m0', rows: 2, cols: 3, x: 700, y: 470, size: 96, values: [[0, 0, 0], [0, null, null]] });
-      tint(m0, [[0, 0], [0, 1], [0, 2], [1, 0]], LC.C.sky);
-      const m1 = LC.grid(S, { id: 'recap-m1', rows: 2, cols: 2, x: 700, y: 680, size: 100 });
-      tint(m1, [[1, 1]], LC.C.teal);
+      const m0 = LC.grid(S, { id: 'recap-m0', rows: 2, cols: 3, x: 700, y: 450, size: 96, values: [[0, 0, 0], [0, null, null]] });
+      LC.dp2d.tint(m0, [[0, 0], [0, 1], [0, 2], [1, 0]], LC.C.sky);
+      const m1 = LC.grid(S, { id: 'recap-m1', rows: 2, cols: 2, x: 700, y: 650, size: 100 });
+      LC.dp2d.tint(m1, [[1, 1]], LC.C.teal);
       const m1l = [link(m1, 'recap-a0', [0, 0], [1, 1], LC.C.coral), link(m1, 'recap-a1', [1, 0], [1, 1], LC.C.coral)];
-      const m2 = LC.grid(S, { id: 'recap-m2', rows: 3, cols: 3, x: 700, y: 895, size: 76 });
-      tint(m2, [[2, 2], [1, 1]], LC.C.teal);
+      const m2 = LC.grid(S, { id: 'recap-m2', rows: 3, cols: 3, x: 700, y: 860, size: 76 });
+      LC.dp2d.tint(m2, [[2, 2], [1, 1]], LC.C.teal);
       const m2l = [[2, 2, 1, 1], [1, 1, 0, 0]].map(([a, b, d, e], i) => link(m2, 'recap-w' + i, [a, b], [d, e], LC.C.ochre));
 
       [[m0, []], [m1, m1l], [m2, m2l]].forEach(([m, ls], i) => {
@@ -43,10 +42,8 @@
       });
 
       // "Each cell reads above, left and diagonal": title lands, the whole table lays in, the seal is pressed.
-      const vals = [[0, 0, 0, 0], [0, 1, 1, 1], [0, 1, 1, 1], [0, 1, 2, 2], [0, 1, 2, 2], [0, 1, 2, 3]];
-      const big = LC.grid(S, { id: 'recap-big', rows: 6, cols: 4, y: 1135, size: 52, values: vals });
-      tint(big, [[0, 0], [0, 1], [0, 2], [0, 3], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0]], LC.C.sky);
-      tint(big, [[1, 1], [3, 2], [5, 3]], LC.C.teal);
+      const big = LC.dp2d.grid(S, 'recap-big', { x: undefined, y: 1085, size: 60, values: LC.dp2d.table, rowLabels: null, colLabels: null });
+      LC.dp2d.tintEdge(big); LC.dp2d.tintMatches(big);
       LC.blurIn(tl, '#recap-title', c.t(3), { dur: 0.3 });
       LC.pop(tl, big.el, c.t(3) + 0.5);
       LC.stamp(tl, '#recap-seal', c.end(3) - 0.25, { from: 16, to: 5 });

@@ -2,9 +2,9 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; }
-    .state-code { position: absolute; left: 0; top: 1130px; width: 1080px; display: flex; justify-content: center; }
+    .state-code { position: absolute; left: 0; top: 1110px; width: 1080px; display: flex; justify-content: center; }
     .state-code .lc-code { position: static; }
-    #state-base { left: 0; top: 1062px; color: #8a5f12; border-color: var(--lc-ochre); font-size: 38px; }
+    #state-base { left: 0; top: 1034px; color: #8a5f12; border-color: var(--lc-ochre); font-size: 38px; }
   </style>
   <div id="root" data-composition-id="state" data-width="1080" data-height="1920">
     <div id="state-ground" class="lc-ground">
@@ -20,8 +20,7 @@
       const tl = gsap.timeline({ paused: true }), c = LC.scene('state'), S = '#state-stage';
       LC.backdrop('#state-ground', 'dawn');
       LC.screen(tl, '#state-ground', { from: 'left' });
-      const houses = LC.cells(S, { id: 'state-h', values: [2, 7, 9, 3, 1], y: 470, label: 'houses' });
-      const best = LC.cells(S, { id: 'state-b', values: ['', '', '', '', '', ''], y: 880, x: houses.lx(0) - houses.pitch, label: 'best' });
+      const { houses, best } = LC.dp.rows(S, 'state', ['', '', '', '', '', ''], { label: true });
       const win = LC.window(S, houses, { id: 'state-w', from: 0, to: 0, color: LC.C.sky });
       LC.hide([best.label, '#state-q .lc-code', '#state-def .lc-code', '#state-base']);
       gsap.set('#state-base', { x: best.cx(0) - 50 });

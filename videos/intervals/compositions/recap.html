@@ -52,7 +52,7 @@
       LC.draw(tl, '#recap-arrow', c.t(1) + 0.4);
 
       // "Sort once, then never look back": the title, the merged timeline [1,6] [8,10] [15,18], the seal last.
-      const iv = LC.intervals('#recap-stage', { id: 'recap-iv', y: 1150, x: 90, width: 900, min: 0, max: 18, ticks: false, rowGap: 100 });
+      const iv = LC.ivx.make('recap', { y: 1150, ticks: false, barHeight: 80, labelSize: 38 });
       const bars = [[1, 6], [8, 10], [15, 18]].map(([s, e]) => iv.bar({ start: s, end: e, label: `${s}–${e}`, color: LC.C.teal }));
       LC.blurIn(tl, '#recap-title', c.t(3), { dur: 0.3 });
       LC.draw(tl, iv.axisEls, c.t(3) + 0.4);

@@ -2,7 +2,6 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; }
-    .lc-node.lc-node--end::after { opacity: 0; } /* word flags are idea III */
   </style>
   <div id="root" data-composition-id="paths" data-width="1080" data-height="1920">
     <div id="paths-ground" class="lc-ground"><div id="paths-stage" class="lc-stage"></div></div>
@@ -12,8 +11,8 @@
       const tl = gsap.timeline({ paused: true }), c = LC.scene('paths'), S = '#paths-stage';
       LC.backdrop('#paths-ground', 'dusk');
       LC.screen(tl, '#paths-ground', { from: 'right' });
-      const T = LC.trie(S, { id: 'paths-t', words: ['car', 'card', 'care', 'cat', 'dog'], y: 440, levelGap: 130, size: 84 });
-      const W = LC.cells(S, { id: 'paths-w', values: ['car', 'card', 'care', 'cat', 'dog'], y: 1066, size: 104, gap: 12, index: false });
+      const T = LC.tries.trie(S, 'paths-t');
+      const W = LC.cells(S, { id: 'paths-w', values: LC.tries.WORDS, y: 1066, size: 104, gap: 12, index: false });
       const word = { car: 0, card: 1, care: 2, cat: 3, dog: 4 };
       const coral = { bg: LC.C.coral, fg: LC.C.ink }, teal = { bg: LC.C.teal, fg: LC.C.ink }, cream = { bg: LC.C.paper, fg: LC.C.ink };
       // Only the root dot shows at first.

@@ -8,3 +8,9 @@
 - **Looked at:** review beats sheet plus QA frames at 0.1, 7.1, 18.6, 31, 43.2, 55.8 s (hook start, hook end, labels 1/1/1/2/3 and "depth 3", three level inks with empty queue, ranges and "false", title + tree + seal). The `(10, 15)` offset was nudged 22 px after the last snap and not re-snapped. Seam and phone sheets were generated but not individually read.
 - **Not done:** not watched at full speed; no render.
 - **Weakest shot:** the number labels are small italic against a 120 px node; the 3-level tree leaves the lower diagram zone (y 1020-1180) mostly empty outside the queue and stamps.
+
+## Polish pass
+- `lib.js` (`LC.trees`) now holds the worked tree (size 130, levelGap 240, width 700), number badges, 46 px upright notes, red edge copies and the y 1100 verdict stamp; scenes call it. `LC.swap` replaces the "?" -> number swap (one badge per node).
+- Number labels are 68 px round paper badges, 44 px upright bold, touching the node's upper corner. "(10, 15)" was moved 165 px left of node 6 and looked at in the 43.2 s frame: clear of the node.
+- Looked at: beats sheet, phone sheet, QA frames 18.6 / 31 / 43.2 / 55.8 s. Check: 0 errors, 23 safe-zone warnings.
+- Still weak: the space between the tree and the captions is used only by the queue / stamps; the tree is bounded by 3 levels.

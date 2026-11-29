@@ -2,7 +2,7 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; }
-    #key-code { left: 0; right: 0; margin: 0 auto; width: fit-content; top: 990px; }
+    #key-code { left: 0; right: 0; margin: 0 auto; width: fit-content; top: 1040px; font-size: 52px; }
   </style>
   <div id="root" data-composition-id="key" data-width="1080" data-height="1920">
     <div id="key-ground" class="lc-ground">
@@ -16,9 +16,7 @@
       const tl = gsap.timeline({ paused: true }), c = LC.scene('key'), S = '#key-stage';
       LC.backdrop('#key-ground', 'dawn');
       LC.screen(tl, '#key-ground', { from: 'left' });
-      const nums = LC.cells(S, { id: 'key-nums', values: [3, 2, 4], y: 520, size: 140, label: 'nums<br/>target 6' });
-      nums.label.style.top = nums.y + nums.size / 2 - 40 + 'px';
-      const wants = LC.cells(S, { id: 'key-wants', values: [3, 4, 2], y: 750, size: 140, index: false, label: '6 − num' });
+      const { nums, wants } = LC.ah.setup(S, 'key', { wants: true });
       LC.hide(wants.all());
 
       // "choose the key": the rule that defines a match.
@@ -28,7 +26,7 @@
       wants.cells.forEach((cell, k) => {
         const t = c.t(1) + 0.5 + k * 0.3;
         LC.pop(tl, cell, t);
-        LC.ink(tl, cell, t + 0.2, { bg: LC.C.teal, fg: LC.C.ink });
+        LC.ink(tl, cell, t + 0.2, LC.ah.TEAL);
       });
       LC.show(tl, wants.label, c.t(1) + 0.4);
       LC.show(tl, wants.all().filter((e) => e.classList.contains('lc-cells-shadow')), c.t(1) + 0.5 + 0.6);

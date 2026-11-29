@@ -19,12 +19,8 @@
       const tl = gsap.timeline({ paused: true }), c = LC.scene('match'), S = '#match-stage';
       LC.backdrop('#match-ground', 'night');
       LC.screen(tl, '#match-ground', { from: 'left' });
-      const vals = [[0, 0, 0, 0], [0, null, null, null], [0, null, null, null], [0, null, null, null], [0, null, null, null], [0, null, null, null]];
-      const g = LC.grid(S, { id: 'match-g', rows: 6, cols: 4, y: 490, x: 200, size: 120, values: vals,
-        rowLabels: ['""', 'a', 'b', 'c', 'd', 'e'], colLabels: ['""', 'a', 'c', 'e'] });
-      const zeros = [[0, 0], [0, 1], [0, 2], [0, 3], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0]];
-      zeros.forEach(([r, k]) => gsap.set(g.cell(r, k), { backgroundColor: LC.C.sky }));
-      gsap.set([...g.rowLabelEls, ...g.colLabelEls], { color: LC.C.paper }); // night ground: light labels
+      const g = LC.dp2d.grid(S, 'match-g', { values: LC.dp2d.edgeValues() });
+      LC.dp2d.tintEdge(g);
       const clear = 'rgba(244,236,214,0)';
       const mark = (t, on, off) => { // on: labels to flood coral, off: labels back to plain
         if (off.length) tl.to(off, { backgroundColor: clear, color: LC.C.paper, duration: 0.2 }, t);
@@ -61,7 +57,7 @@
       // "row by row": the cursor runs the rest in row order; matches (c, c) and (e, e) flash a diagonal and go teal.
       LC.out(tl, [up, left, '#match-p3'], c.t(3));
       mark(c.t(3), [], [g.rowLabelEls[1], g.colLabelEls[2]]);
-      const table = [[0, 0, 0, 0], [0, 1, 1, 1], [0, 1, 1, 1], [0, 1, 2, 2], [0, 1, 2, 2], [0, 1, 2, 3]];
+      const table = LC.dp2d.table;
       const order = [[1, 3], [2, 1], [2, 2], [2, 3], [3, 1], [3, 2], [3, 3], [4, 1], [4, 2], [4, 3], [5, 1], [5, 2], [5, 3]];
       const t0 = c.t(3) + 0.2, step = (c.end(3) + 1.4 - t0) / order.length, dur = Math.min(0.4, step * 0.8);
       order.forEach(([r, k], i) => {

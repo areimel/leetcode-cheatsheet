@@ -5,17 +5,17 @@
     #recap-title { position: absolute; left: 108px; top: 300px; width: 640px; }
     #recap-seal { position: absolute; left: 784px; top: 334px; width: 132px; height: 132px; font-size: 88px; }
     .recap-row { position: absolute; left: 108px; width: 640px; }
-    .recap-row p { font: 500 60px/1 var(--lc-serif); letter-spacing: 0.02em; white-space: nowrap; }
-    #recap-tick { position: absolute; left: 876px; top: 706px; font: 700 64px/1 var(--lc-serif); color: var(--lc-green); }
+    .recap-row p { font: 500 58px/1 var(--lc-serif); letter-spacing: 0.02em; white-space: nowrap; }
+    #recap-tick { position: absolute; left: 900px; top: 770px; font: 700 64px/1 var(--lc-serif); color: var(--lc-green); }
   </style>
   <div id="root" data-composition-id="recap" data-width="1080" data-height="1920">
     <div id="recap-ground" class="lc-ground">
       <div id="recap-stage" class="lc-stage">
         <h1 id="recap-title" class="lc-title">Graphs</h1>
         <div id="recap-seal" class="lc-seal">網</div>
-        <div id="recap-r0" class="recap-row" style="top: 560px"><p>Spot the graph</p></div>
-        <div id="recap-r1" class="recap-row" style="top: 760px"><p>Mark when you add</p></div>
-        <div id="recap-r2" class="recap-row" style="top: 960px"><p>Levels are minutes</p></div>
+        <div id="recap-r0" class="recap-row" style="top: 600px"><p>Spot the graph</p></div>
+        <div id="recap-r1" class="recap-row" style="top: 830px"><p>Mark when you add</p></div>
+        <div id="recap-r2" class="recap-row" style="top: 1040px"><p>Levels are minutes</p></div>
         <div id="recap-tick">✓</div>
       </div>
     </div>
@@ -26,21 +26,17 @@
       LC.backdrop('#recap-ground', 'paper');
       LC.screen(tl, '#recap-ground', { from: 'left' });
       gsap.set(['#recap-title', '#recap-seal', '#recap-tick'], { opacity: 0 });
-      const paint = (g, rows) => rows.forEach((row, r) => [...row].forEach((s, k) => {
-        if (s === 'R') gsap.set(g.cell(r, k), { backgroundColor: LC.C.indigo, color: LC.C.paper });
-        if (s === 'F') gsap.set(g.cell(r, k), { backgroundColor: LC.C.ochre, color: LC.C.ink });
-      }));
 
       // 1: a 2x2 grid with dots and links on it.
-      const m0 = LC.grid(S, { id: 'rc-m0', rows: 2, cols: 2, size: 90, x: 780, y: 540 });
-      paint(m0, ['RF', 'FF']);
+      const m0 = LC.grid(S, { id: 'recap-mini-grid', rows: 2, cols: 2, size: 110, x: 770, y: 520 });
+      LC.graphs.paint(m0, ['RF', 'FF']);
       const nd = [[0, 0], [0, 1], [1, 0], [1, 1]].map(([r, k]) => ({ key: r + ',' + k, label: '', ...m0.pos(r, k) }));
-      const mg = LC.graph(S, { id: 'rc-mg', size: 24, nodes: nd, edges: [['0,0', '0,1'], ['0,0', '1,0'], ['0,1', '1,1'], ['1,0', '1,1']] });
+      const mg = LC.graph(S, { id: 'recap-mini-graph', size: 30, nodes: nd, edges: [['0,0', '0,1'], ['0,0', '1,0'], ['0,1', '1,1'], ['1,0', '1,1']] });
       gsap.set(Object.values(mg.nodes), { backgroundColor: LC.C.ink });
       // 2: one queue cell with a tick.
-      const m1 = LC.cells(S, { id: 'rc-m1', values: ['1,1'], y: 745, x: 780, size: 100, index: false });
+      const m1 = LC.cells(S, { id: 'recap-mini-queue', values: ['1,1'], y: 800, x: 770, size: 120, index: false });
       // 3: minutes 0..4 inked lighter to darker.
-      const m2 = LC.cells(S, { id: 'rc-m2', values: [0, 1, 2, 3, 4], y: 950, x: 690, size: 66, index: false });
+      const m2 = LC.cells(S, { id: 'recap-mini-minutes', values: [0, 1, 2, 3, 4], y: 1030, x: 640, size: 76, index: false });
       ['#c4d0e4', '#9fb2d0', '#7f9bbd', '#4c6396', LC.C.indigo].forEach((bg, i) => gsap.set(m2.cells[i], { backgroundColor: bg, color: i > 2 ? LC.C.paper : LC.C.ink }));
 
       const rows = [[m0.all(), mg.all()], [m1.all()], [m2.all()]];
@@ -54,8 +50,8 @@
       // "Mark once, then spread one ring at a time": rows fold away, the finished grid with its minutes, the seal.
       const all = ['.recap-row', '#recap-tick', ...rows.flat(2)];
       LC.out(tl, all, c.t(3) - 0.05);
-      const f = LC.grid(S, { id: 'rc-f', rows: 3, cols: 3, size: 110, y: 600, values: [[0, 1, 2], [1, 2, null], [null, 3, 4]] });
-      paint(f, ['RRR', 'RR.', '.RR']);
+      const f = LC.grid(S, { id: 'recap-final-grid', rows: 3, cols: 3, size: 110, y: 600, values: [[0, 1, 2], [1, 2, null], [null, 3, 4]] });
+      LC.graphs.paint(f, ['RRR', 'RR.', '.RR']);
       LC.blurIn(tl, '#recap-title', c.t(3) + 0.1, { dur: 0.3 });
       LC.pop(tl, f.all(), c.t(3) + 0.45);
       LC.stamp(tl, '#recap-seal', c.end(3) - 0.25, { from: 16, to: 5 });

@@ -2,13 +2,10 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; }
-    #shrink-label { position: absolute; left: 118px; top: 560px; }
   </style>
   <div id="root" data-composition-id="shrink" data-width="1080" data-height="1920">
     <div id="shrink-ground" class="lc-ground">
-      <div id="shrink-stage" class="lc-stage">
-        <div id="shrink-label" class="lc-cells-label">s = "abcabcbb"</div>
-      </div>
+      <div id="shrink-stage" class="lc-stage"></div>
     </div>
   </div>
   <script>
@@ -16,30 +13,26 @@
       const tl = gsap.timeline({ paused: true }), c = LC.scene('shrink');
       LC.backdrop('#shrink-ground', 'dawn');
       LC.screen(tl, '#shrink-ground', { from: 'left' });
-      const row = LC.cells('#shrink-stage', { id: 'shrink-row', values: [...'abcabcbb'], y: 700 });
-      const win = LC.window('#shrink-stage', row, { id: 'shrink-win', from: 0, to: 2, color: LC.C.coral });
-      const right = LC.tag('#shrink-stage', row, { id: 'shrink-right', text: 'right', color: LC.C.indigo, dir: 'down', at: 2 });
-      const left = LC.tag('#shrink-stage', row, { id: 'shrink-left', text: 'left', color: LC.C.red, at: 0 });
+      const W = LC.slidingWindow;
+      const row = W.row('#shrink-stage', 'shrink-row', { index: true, label: true });
+      const win = W.win('#shrink-stage', row, 'shrink-win', 0, 2, { shown: true });
+      const { left, right } = W.tags('#shrink-stage', 'shrink', row, 0, 2);
       LC.hide(left);
-      gsap.set(win.el, { opacity: 1 });
-      const TEAL = { bg: LC.C.teal, fg: LC.C.ink }, RED = { bg: LC.C.red, fg: '#f4ecd6' }, PAPER = { bg: '#f4ecd6', fg: LC.C.ink };
-      [0, 1, 2].forEach((i) => gsap.set(row.cells[i], { backgroundColor: LC.C.teal }));
+      W.paint(row, [0, 1, 2], 'teal');
 
       // "the next A breaks the rule": right steps onto the second a, both a's turn red.
       const a = c.t(0) + 0.8;
       LC.hop(tl, right, row.tx(3), a, { height: -40 });
       LC.windowTo(tl, win, 0, 3, a, { dur: 0.42 });
-      LC.ink(tl, row.cells[3], a + 0.4, RED);
-      LC.ink(tl, row.cells[0], a + 0.4, RED);
+      W.ink(tl, row, [0, 3], 'red', a + 0.4);
 
       // "Shrink from the left": left appears on the first a, steps in; the old a is behind us.
       LC.pop(tl, left, c.t(1) + 0.15);
       const b = c.t(1) + 1.2;
       LC.hop(tl, left, row.tx(1), b);
       LC.windowTo(tl, win, 1, 3, b, { dur: 0.42 });
-      LC.ink(tl, row.cells[0], b + 0.2, PAPER);
-      tl.to(row.cells[0], { opacity: 0.35, duration: 0.3 }, b + 0.3);
-      LC.ink(tl, row.cells[3], b + 0.4, TEAL);
+      W.leave(tl, row, [0], b + 0.2);
+      W.ink(tl, row, [3], 'teal', b + 0.4);
       window.__timelines['shrink'] = tl;
     })();
   </script>

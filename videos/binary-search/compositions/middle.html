@@ -2,7 +2,6 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; }
-    #middle-target { position: absolute; left: 90px; top: 440px; padding: 8px 26px 12px; font-size: 46px; font-weight: 600; }
     #middle-codewrap { position: absolute; left: 0; top: 1010px; width: 1080px; display: flex; justify-content: center; }
     #middle-code { position: relative; }
     #middle-sum { display: inline-block; }
@@ -10,7 +9,6 @@
   <div id="root" data-composition-id="middle" data-width="1080" data-height="1920">
     <div id="middle-ground" class="lc-ground">
       <div id="middle-stage" class="lc-stage">
-        <div id="middle-target" class="lc-plaque">target 9</div>
         <div id="middle-codewrap"><div id="middle-code" class="lc-code">mid = lo + (hi - lo) // 2
 <span id="middle-sum">0 + 5 // 2 = <em>2</em></span></div></div>
       </div>
@@ -21,10 +19,9 @@
       const tl = gsap.timeline({ paused: true }), c = LC.scene('middle'), S = '#middle-stage';
       LC.backdrop('#middle-ground', 'night');
       LC.screen(tl, '#middle-ground', { from: 'left' });
-      const row = LC.cells(S, { id: 'middle-nums', values: [-1, 0, 3, 5, 9, 12], y: 620, size: 145 });
-      const lo = LC.tag(S, row, { id: 'middle-lo', text: 'lo', color: LC.C.teal, dir: 'down', at: 0, light: true });
-      const hi = LC.tag(S, row, { id: 'middle-hi', text: 'hi', color: LC.C.ochre, dir: 'down', at: 5, light: true });
-      const mid = LC.tag(S, row, { id: 'middle-mid', text: 'mid', color: LC.C.red, at: 2 });
+      const row = LC.bs.nums(S, 'middle');
+      LC.bs.target(S, 'middle');
+      const { lo, hi, mid } = LC.bs.tags(S, 'middle', row, { lo: 0, hi: 5, mid: 2 });
       const W = LC.window(S, row, { id: 'middle-win', from: 0, to: 0, color: LC.C.sky });
       const drop = (el, t, dy) => tl.fromTo(el, { opacity: 0, y: dy }, { opacity: 1, y: 0, duration: 0.42, ease: 'back.out(1.7)' }, t);
 

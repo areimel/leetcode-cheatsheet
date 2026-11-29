@@ -3,16 +3,14 @@
   <style>
     #root { position: absolute; inset: 0; }
     #hook-seal { position: absolute; right: 96px; top: 118px; }
-    #hook-label { position: absolute; left: 118px; top: 560px; }
-    #hook-again-w { position: absolute; left: 230px; top: 880px; width: 200px; display: flex; justify-content: center; }
+    #hook-again-w { position: absolute; left: 215px; top: 940px; width: 200px; display: flex; justify-content: center; }
     #hook-again { position: static; }
-    #hook-moves { position: absolute; left: 0; top: 1010px; width: 1080px; display: flex; justify-content: center; gap: 44px; }
+    #hook-moves { position: absolute; left: 0; top: 1100px; width: 1080px; display: flex; justify-content: center; gap: 44px; }
   </style>
   <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
     <div id="hook-ground" class="lc-ground">
       <div id="hook-stage" class="lc-stage">
         <div id="hook-seal" class="lc-seal">窓</div>
-        <div id="hook-label" class="lc-cells-label">s = "abcabcbb"</div>
         <div id="hook-again-w"><div id="hook-again" class="lc-stamp">again</div></div>
         <div id="hook-moves">
           <div class="lc-chip" style="--c: #d9776a">I</div>
@@ -26,33 +24,33 @@
     (function () {
       const tl = gsap.timeline({ paused: true }), c = LC.scene('hook');
       LC.backdrop('#hook-ground', 'paper');
-      const row = LC.cells('#hook-stage', { id: 'hook-row', values: [...'abcabcbb'], y: 700 });
-      const brute = LC.window('#hook-stage', row, { id: 'hook-brute', from: 0, to: 0, color: LC.C.lavender });
-      const PAPER = { bg: '#f4ecd6', fg: LC.C.ink }, RED = { bg: LC.C.red, fg: '#f4ecd6' }, OCHRE = { bg: LC.C.ochre, fg: LC.C.ink };
-      const inkAll = (cells, t, o) => cells.forEach((i) => LC.ink(tl, row.cells[i], t, o));
+      const W = LC.slidingWindow;
+      const row = W.row('#hook-stage', 'hook-row', { index: true, label: true });
+      const brute = W.win('#hook-stage', row, 'hook-brute', 0, 0, { color: LC.C.lavender });
+      const inkAll = (cells, t, kind, dur) => W.ink(tl, row, cells, kind, t, dur);
       LC.hide(['#hook-again', '#hook-moves .lc-chip']);
 
       // "no repeated letter": the two a's flash red, then settle.
       const a0 = Math.max(c.t(0) + 0.3, c.end(0) - 1.5);
-      inkAll([0, 3], a0, RED);
-      inkAll([0, 3], a0 + 0.9, PAPER);
+      inkAll([0, 3], a0, 'red');
+      inkAll([0, 3], a0 + 0.9, 'paper');
 
       // "restarts at every letter": scan from 0 until the a repeats, then start over from 1.
       const s = c.t(1) + 0.05;
       LC.show(tl, brute.el, s);
       [1, 2, 3].forEach((to, k) => LC.windowTo(tl, brute, 0, to, s + 0.5 + k * 0.3, { dur: 0.3, ease: 'power1.inOut' }));
-      inkAll([3], s + 1.4, RED);
+      inkAll([3], s + 1.4, 'red');
       LC.windowTo(tl, brute, 1, 1, s + 1.9, { dur: 0.2 });
-      inkAll([3], s + 1.9, PAPER);
+      inkAll([3], s + 1.9, 'paper');
       LC.windowTo(tl, brute, 1, 2, s + 2.3, { dur: 0.3, ease: 'power1.inOut' });
 
       // "already done": the b and c are scanned a second time.
-      inkAll([1, 2], c.t(2) + 0.3, OCHRE);
+      inkAll([1, 2], c.t(2) + 0.3, 'ochre');
       LC.stamp(tl, '#hook-again', c.t(2) + 0.7, { from: -12, to: -4 });
 
       // "three steps": clear the scan, stamp the three chapter colours.
       LC.out(tl, [brute.el, '#hook-again'], c.t(3) + 0.05, { dur: 0.16 });
-      inkAll([1, 2], c.t(3) + 0.05, { ...PAPER, dur: 0.16 });
+      inkAll([1, 2], c.t(3) + 0.05, 'paper', 0.16);
       ['#hook-moves .lc-chip:nth-child(1)', '#hook-moves .lc-chip:nth-child(2)', '#hook-moves .lc-chip:nth-child(3)'].forEach((q, k) =>
         tl.fromTo(q, { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.28, ease: 'power4.out' }, c.t(3) + 0.5 + k * 0.28));
       window.__timelines['hook'] = tl;

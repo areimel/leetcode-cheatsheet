@@ -3,8 +3,8 @@
   <style>
     #root { position: absolute; inset: 0; }
     #hook-seal { position: absolute; right: 96px; top: 118px; }
-    #hook-inf { left: 780px; top: 1010px; font-size: 76px; padding: 4px 20px 12px; }
-    #hook-moves { position: absolute; left: 0; top: 1080px; width: 1080px; display: flex; justify-content: center; gap: 44px; }
+    #hook-inf { left: 810px; top: 1070px; font-size: 76px; padding: 4px 20px 12px; }
+    #hook-moves { position: absolute; left: 0; top: 1100px; width: 1080px; display: flex; justify-content: center; gap: 44px; }
   </style>
   <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
     <div id="hook-ground" class="lc-ground">
@@ -23,17 +23,13 @@
     (function () {
       const tl = gsap.timeline({ paused: true }), c = LC.scene('hook'), S = '#hook-stage';
       LC.backdrop('#hook-ground', 'paper');
-      const g = LC.grid(S, { id: 'hook-g', rows: 3, cols: 3, size: 200, y: 440, values: [[2, 1, 1], [1, 1, 0], [0, 1, 1]] });
-      ['RFF', 'FF.', '.FF'].forEach((row, r) => [...row].forEach((s, k) => {
-        if (s !== '.') gsap.set(g.cell(r, k), s === 'R' ? { backgroundColor: LC.C.indigo, color: LC.C.paper } : { backgroundColor: LC.C.ochre, color: LC.C.ink });
-      }));
+      const g = LC.graphs.grid(S, 'hook-grid');
       const keys = [[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [2, 1], [2, 2]];
-      const G = LC.graph(S, { id: 'hook-n', size: 40, nodes: keys.map(([r, k]) => ({ key: r + ',' + k, label: '', ...g.pos(r, k) })),
+      const G = LC.graph(S, { id: 'hook-n', size: 40, nodes: keys.map(([r, k]) => ({ key: r + ',' + k, label: '', x: g.pos(r, k).x - 76, y: g.pos(r, k).y - 76 })),
         edges: [['0,0', '0,1'], ['0,1', '0,2'], ['0,0', '1,0'], ['0,1', '1,1'], ['1,0', '1,1'], ['1,1', '2,1'], ['2,1', '2,2']] });
       const dots = Object.values(G.nodes);
-      gsap.set(dots, { backgroundColor: LC.C.ink });
       const tok = LC.token(S, { id: 'hook-tok', size: 40 });
-      const p0 = g.pos(0, 0);
+      const at = (r, k) => ({ x: g.pos(r, k).x - 76, y: g.pos(r, k).y - 76 }), p0 = at(0, 0); // dots sit in each cell's corner so the digits stay clear
       tl.set(tok, { x: p0.x - tok._half, y: p0.y - tok._half }, 0);
       gsap.set('#hook-inf', { opacity: 0 });
       gsap.set('#hook-moves .lc-chip', { opacity: 0 });
@@ -48,7 +44,7 @@
       const lap = [[0, 1], [1, 1], [1, 0], [0, 0]], avail = c.end(1) + 0.4 - (c.t(1) + 0.5), u = avail / 10;
       let t = c.t(1) + 0.5;
       [1.5, 1].forEach((w) => lap.forEach(([r, k]) => {
-        LC.tokenTo(tl, tok, g.pos(r, k), t, { dur: Math.min(0.45, w * u * 0.85) });
+        LC.tokenTo(tl, tok, at(r, k), t, { dur: Math.min(0.45, w * u * 0.85) });
         t += w * u;
       }));
       LC.stamp(tl, '#hook-inf', c.t(1) + 1.6, { from: -14, to: -6 });

@@ -16,3 +16,10 @@
 - **Length:** `after` pauses trimmed on 8 lines; narration is 56.8 s.
 - **Run count:** I went over the 3 check/snap budget (check x3, snap x4) because the layout shifted twice; all changes were looked at.
 - **Match end:** the last cell (e, e) = 3 is written at about 36.2 s; scene runs to about 38.4 s, so the full table holds ~2 s.
+
+## Polish pass
+- **Hook finding fixed:** no candidate is struck out any more (including "ace"). Ten candidates pop, the last is "...", and a stamp reads "2^n subsequences" (the article says brute force over subsequences is exponential).
+- **Shared setup:** the table, labels, edge/match cells, shared position and tint helpers are in `lib.js` as `LC.dp2d`; scenes call `LC.dp2d.grid(...)`.
+- **Night labels:** the manual light-label workaround is gone; `LC.grid` labels now follow the ground's line colour (checked on the match sheet).
+- **Recap table:** 52 -> 60 px cells (y 1085-1420), minis moved up 20-35 px to make room. The final table frame was not captured in this pass's sheets (the mid frame is before it lands), so its clearance from the mountain peak is computed, not looked at.
+- **Ids:** already prefixed with their full scene id.

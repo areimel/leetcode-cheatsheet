@@ -6,3 +6,9 @@
 - **Looked at:** beat sheet, seams, phone sheet, and frames at 2.4, 5.5, 9.8, 35.5, 42.4 and the QA times (13.5, 22.5, 29.9, 52.5).
 - **Not done:** the final "3" stamp position was nudged after the last snap and not re-checked; nothing heard.
 - **Weakest shot:** record L3 is fast (four slides in 2.8 s) and the `right` tag overlaps index numbers under cells; the recap mini rows are small (62 px cells).
+
+## Polish pass
+- Shared setup moved to `lib.js` (`LC.slidingWindow`: row with indexes and label, window, tags, cell inks, leave). Row is now 118 px cells at y 760, indexes sit inside each cell's bottom-right corner (clear of tags and window bars).
+- "best 3" plaque moved to (660, 468), clear of the sun; the red "3" stamp re-snapped at 43.7 s and sits on the 3.
+- Record line 3 got `after` 2.4 (was 1.4) and steps are 0.95 s apart; film is 55.2 s. Recap seal is pressed onto the moved sun.
+- Not looked at: the phone sheet was read once, before the last seal move; nothing heard.

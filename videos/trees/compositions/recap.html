@@ -45,7 +45,7 @@
       const rows = ['#recap-r0', '#recap-r1', '#recap-r2', '#recap-b0', '#recap-b1', '#recap-b2', '#recap-tag', ...mini.all()];
       LC.out(tl, rows, c.t(3) - 0.1);
       LC.blurIn(tl, '#recap-title', c.t(3) + 0.1, { dur: 0.3 });
-      const T = LC.tree(S, { id: 'recap-t', values: [10, 5, 15, null, null, 6, 20], y: 500, width: 420, levelGap: 150, size: 80 });
+      const T = LC.trees.tree(S, 'recap-t', { y: 500, width: 420, levelGap: 150, size: 80 });
       gsap.set(T.nodes, { backgroundColor: LC.C.paper });
       LC.pop(tl, T.all(), c.t(3) + 0.4, { stagger: 0.07 });
       LC.stamp(tl, '#recap-seal', c.end(3) - 0.25, { from: 16, to: 5 });
