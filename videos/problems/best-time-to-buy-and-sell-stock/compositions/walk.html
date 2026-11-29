@@ -1,0 +1,78 @@
+<!-- II · One pass: update the lowest, then price minus lowest, keep the best. [7, 1, 5, 3, 6, 4] -> 5. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #walk-lo { position: absolute; left: 108px; top: 468px; display: grid; }
+    #walk-best { position: absolute; left: 660px; top: 468px; display: grid; }
+    #walk-pr { position: absolute; left: 0; top: 1030px; width: 1080px; display: grid; justify-items: center; }
+    #walk-lo .lc-code, #walk-best .lc-code, #walk-pr .lc-code { position: static; grid-area: 1 / 1; }
+    #walk-lo .lc-code { background: #6fb0a2; color: #26221f; }
+    #walk-best .lc-code { background: #d7a03a; color: #26221f; }
+    #walk-lo em, #walk-best em { color: #26221f; font-weight: 700; }
+    #walk-ans { position: absolute; left: 745px; top: 1050px; font-size: 84px; padding: 4px 26px 10px; }
+  </style>
+  <div id="root" data-composition-id="walk" data-width="1080" data-height="1920">
+    <div id="walk-ground" class="lc-ground">
+      <div id="walk-stage" class="lc-stage">
+        <div id="walk-lo"><div class="lc-code">lowest <em>7</em></div><div class="lc-code">lowest <em>1</em></div></div>
+        <div id="walk-best">
+          <div class="lc-code">best <em>0</em></div><div class="lc-code">best <em>4</em></div><div class="lc-code">best <em>5</em></div>
+        </div>
+        <div id="walk-pr">
+          <div class="lc-code">7 − 7 = <em>0</em></div><div class="lc-code">1 − 1 = <em>0</em></div>
+          <div class="lc-code">5 − 1 = <em>4</em></div><div class="lc-code">3 − 1 = <em>2</em></div>
+          <div class="lc-code">6 − 1 = <em>5</em></div><div class="lc-code">4 − 1 = <em>3</em></div>
+        </div>
+        <div id="walk-ans" class="lc-stamp">5</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('walk');
+      LC.backdrop('#walk-ground', 'dusk');
+      LC.screen(tl, '#walk-ground', { from: 'left' });
+      const K = LC.stock;
+      const row = K.row('#walk-stage', 'walk-row');
+      const today = K.tag('#walk-stage', 'walk-today', row, 'today', 0);
+      const low = K.tag('#walk-stage', 'walk-low', row, 'lowest', 0);
+      const lo = K.variants('#walk-lo'), best = K.variants('#walk-best'), pr = K.variants('#walk-pr');
+      LC.hide([...lo, ...best, ...pr, '#walk-ans']);
+      const step = (j, t) => LC.hop(tl, today, row.tx(j), t, { dur: 0.35, height: -34 });
+
+      // "update lowest, then price minus lowest": day 0 (7) sets everything up.
+      LC.pop(tl, today, c.t(0) + 0.2);
+      LC.pop(tl, low, c.t(0) + 0.8);
+      K.ink(tl, row, [0], 'teal', c.t(0) + 0.9);
+      LC.pop(tl, lo[0], c.t(0) + 0.9);
+      LC.pop(tl, pr[0], c.t(0) + 2.0);
+      LC.pop(tl, best[0], c.t(0) + 2.9);
+
+      // "7, then 1. The lowest drops to 1."
+      step(1, c.t(1) + 0.1);
+      LC.hop(tl, low, row.tx(1), c.t(1) + 1.3, { dur: 0.4 });
+      K.ink(tl, row, [0], 'paper', c.t(1) + 1.4);
+      K.ink(tl, row, [1], 'teal', c.t(1) + 1.6);
+      K.cross(tl, lo[0], lo[1], c.t(1) + 1.5);
+      K.cross(tl, pr[0], pr[1], c.t(1) + 1.8);
+
+      // "5 earns 4. 3 earns 2." best becomes 4.
+      step(2, c.t(2) + 0.05);
+      K.cross(tl, pr[1], pr[2], c.t(2) + 0.4);
+      K.cross(tl, best[0], best[1], c.t(2) + 0.9);
+      step(3, c.t(2) + 1.3);
+      K.cross(tl, pr[2], pr[3], c.t(2) + 1.3);
+
+      // "6 earns 5, a new best. 4 earns 3. Answer: 5."
+      step(4, c.t(3) + 0.05);
+      K.cross(tl, pr[3], pr[4], c.t(3) + 0.5);
+      K.cross(tl, best[1], best[2], c.t(3) + 1.5);
+      K.ink(tl, row, [4], 'indigo', c.t(3) + 1.5);
+      step(5, c.t(3) + 2.3);
+      K.cross(tl, pr[4], pr[5], c.t(3) + 2.6);
+      // "Answer: 5": the 6 stays lit beside the 1 (sell and buy), and the answer is stamped.
+      LC.stamp(tl, '#walk-ans', c.t(3) + 3.75, { from: -14, to: -6 });
+      window.__timelines['walk'] = tl;
+    })();
+  </script>
+</template>

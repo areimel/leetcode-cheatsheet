@@ -1,0 +1,47 @@
+<!-- Recap: three ideas as rows with a small picture each, then time and space. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #recap-seal { position: absolute; left: 867px; top: 314px; width: 132px; height: 132px; font-size: 88px; }
+    .recap-row { position: absolute; left: 108px; display: flex; align-items: center; gap: 30px; }
+    .recap-row p { font: 500 50px/1 var(--lc-serif); letter-spacing: 0.02em; white-space: nowrap; }
+    .recap-code { position: absolute; font-size: 34px; padding: 12px 22px 14px; }
+    #recap-lo { left: 680px; top: 590px; background: #6fb0a2; color: #26221f; }
+    #recap-pr { left: 650px; top: 770px; }
+    #recap-ord { left: 636px; top: 950px; }
+    #recap-lo em { color: #26221f; font-weight: 700; }
+    #recap-cx { position: absolute; left: 0; top: 1170px; width: 1080px; display: flex; justify-content: center; gap: 36px; }
+    #recap-cx .lc-code { position: relative; font-size: 40px; }
+  </style>
+  <div id="root" data-composition-id="recap" data-width="1080" data-height="1920">
+    <div id="recap-ground" class="lc-ground">
+      <div id="recap-stage" class="lc-stage">
+        <div id="recap-seal" class="lc-seal">買</div>
+        <div id="recap-r0" class="recap-row" style="top: 590px"><div class="lc-chip" style="--c: #d9776a">I</div><p>Carry the lowest</p></div>
+        <div id="recap-r1" class="recap-row" style="top: 770px"><div class="lc-chip" style="--c: #6fb0a2">II</div><p>Price minus lowest</p></div>
+        <div id="recap-r2" class="recap-row" style="top: 950px"><div class="lc-chip" style="--c: #d7a03a">III</div><p>Low comes first</p></div>
+        <div id="recap-lo" class="lc-code recap-code">lowest <em>1</em></div>
+        <div id="recap-pr" class="lc-code recap-code">6 − 1 = <em>5</em></div>
+        <div id="recap-ord" class="lc-code recap-code">low, <em>then</em> high</div>
+        <div id="recap-cx"><div class="lc-code">time <em>O(n)</em></div><div class="lc-code">space <em>O(1)</em></div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('recap');
+      LC.backdrop('#recap-ground', 'paper');
+      LC.screen(tl, '#recap-ground', { from: 'up' });
+      LC.hide(['#recap-seal', '#recap-lo', '#recap-pr', '#recap-ord', '#recap-cx .lc-code']);
+      [0, 1, 2].forEach((i) => {
+        tl.fromTo(`#recap-r${i}`, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: 'expo.out' }, c.t(i));
+        LC.pop(tl, ['#recap-lo', '#recap-pr', '#recap-ord'][i], c.t(i) + 0.3);
+      });
+      // "O(n) time, O(1) space."
+      LC.pop(tl, '#recap-cx .lc-code:nth-child(1)', c.t(3) + 0.2);
+      LC.pop(tl, '#recap-cx .lc-code:nth-child(2)', c.t(3) + 1.0);
+      LC.stamp(tl, '#recap-seal', c.end(3) - 0.3, { from: 16, to: 5 });
+      window.__timelines['recap'] = tl;
+    })();
+  </script>
+</template>

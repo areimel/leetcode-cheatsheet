@@ -1,0 +1,36 @@
+<!-- Recap: three ideas as rows, then the cost. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #recap-seal { position: absolute; left: 867px; top: 314px; width: 132px; height: 132px; font-size: 88px; }
+    #recap-title { position: absolute; left: 108px; top: 300px; width: 740px; font-size: 62px; }
+    .recap-row { position: absolute; left: 108px; display: flex; align-items: center; gap: 30px; }
+    .recap-row p { font: 500 60px/1 var(--lc-serif); letter-spacing: 0.02em; white-space: nowrap; }
+    #recap-cost { position: absolute; left: 108px; top: 1010px; }
+  </style>
+  <div id="root" data-composition-id="recap" data-width="1080" data-height="1920">
+    <div id="recap-ground" class="lc-ground">
+      <div id="recap-stage" class="lc-stage">
+        <h1 id="recap-title" class="lc-title">Minimum<br />Window</h1>
+        <div id="recap-seal" class="lc-seal">含</div>
+        <div id="recap-r0" class="recap-row" style="top: 590px"><div class="lc-chip" style="--c: #d9776a">I</div><p>One missing count</p></div>
+        <div id="recap-r1" class="recap-row" style="top: 770px"><div class="lc-chip" style="--c: #6fb0a2">II</div><p>Free shrinking</p></div>
+        <div id="recap-r2" class="recap-row" style="top: 950px"><div class="lc-chip" style="--c: #d7a03a">III</div><p>Count duplicates</p></div>
+        <div id="recap-cost" class="lc-code" style="top: 1110px">time <em>O(m + n)</em>   space <em>O(k)</em></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('recap');
+      LC.backdrop('#recap-ground', 'paper');
+      LC.screen(tl, '#recap-ground', { from: 'right' });
+      LC.hide('#recap-title');
+      LC.blurIn(tl, '#recap-title', c.t(0), { dur: 0.3 });
+      [0, 1, 2].forEach((i) => tl.fromTo(`#recap-r${i}`, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: 'expo.out' }, c.t(i)));
+      LC.pop(tl, '#recap-cost', c.t(3) + 0.2);
+      LC.stamp(tl, '#recap-seal', c.end(3) - 0.25, { from: 16, to: 5 });
+      window.__timelines['recap'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,67 @@
+<!-- II · Grow, Shrink, Record: ABDOBAC with t = ABC, to the answer BAC. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #walk-out { position: absolute; left: 0; top: 985px; width: 1080px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    #walk-out .lc-code { position: static; }
+    #walk-best { background: #6fb0a2; color: #26221f; }
+    #walk-ans { position: absolute; left: 730px; top: 1110px; }
+  </style>
+  <div id="root" data-composition-id="walk" data-width="1080" data-height="1920">
+    <div id="walk-ground" class="lc-ground">
+      <div id="walk-stage" class="lc-stage">
+        <div id="walk-out"><div id="walk-len" class="lc-code">6 − 4 + 1 = <em>3</em></div><div id="walk-best" class="lc-code">best 3</div></div>
+        <div id="walk-ans" class="lc-stamp">BAC</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('walk');
+      LC.backdrop('#walk-ground', 'dusk');
+      LC.screen(tl, '#walk-ground', { from: 'left' });
+      const M = LC.minWindow;
+      const row = M.row('#walk-stage', 'walk-row');
+      M.plaque('#walk-stage', 'walk-t', 't = "ABC"', 108, 468);
+      const need = M.plaque('#walk-stage', 'walk-need', 'missing 3', 640, 468, 330);
+      const win = M.win('#walk-stage', row, 'walk-win', 0, 0);
+      const { left, right } = M.tags('#walk-stage', 'walk', row, 0, 0);
+      LC.hide([left, right, '#walk-len', '#walk-best']);
+
+      // "Grow right": the window and right tag walk to the C; A, B and C each lower missing.
+      const g = c.t(0) + 0.2, step = 0.45;
+      LC.pop(tl, right, g);
+      LC.show(tl, win.el, g);
+      const counted = { 0: 2, 1: 1, 6: 0 };
+      for (let i = 0; i <= 6; i++) {
+        const t = g + 0.35 + i * step;
+        if (i > 0) { LC.hop(tl, right, row.tx(i), t, { height: -36, dur: 0.38 }); LC.windowTo(tl, win, 0, i, t, { dur: 0.38 }); }
+        if (i in counted) { M.ink(tl, row, [i], 'teal', t + 0.3); LC.swap(tl, need, 'missing ' + counted[i], t + 0.35, { mode: 'pop' }); }
+      }
+
+      // "Shrink left": left appears on A and steps to B(4); the surplus letters leave.
+      LC.pop(tl, left, c.t(1) + 0.1);
+      [1, 2, 3, 4].forEach((l, k) => {
+        const t = c.t(1) + 0.7 + k * 0.45;
+        LC.hop(tl, left, row.tx(l), t, { height: 36, dur: 0.36 });
+        LC.windowTo(tl, win, l, 6, t, { dur: 0.36 });
+        M.leave(tl, row, [l - 1], t + 0.1);
+      });
+      M.ink(tl, row, [4, 5], 'teal', c.t(1) + 0.7 + 4 * 0.45);
+
+      // "Record BAC, length three".
+      LC.pop(tl, '#walk-len', c.t(2) + 0.3);
+      LC.pop(tl, '#walk-best', c.t(2) + 1.6);
+
+      // "Drop a needed letter": left steps off B, missing is 1 again; then the answer.
+      const d = c.t(3) + 0.1;
+      M.ink(tl, row, [4], 'red', d);
+      LC.hop(tl, left, row.tx(5), d + 0.4, { height: 36 });
+      LC.windowTo(tl, win, 5, 6, d + 0.4);
+      M.leave(tl, row, [4], d + 0.6);
+      LC.swap(tl, need, 'missing 1', d + 0.7, { mode: 'pop' });
+      LC.stamp(tl, '#walk-ans', c.end(3) - 1.1, { from: -12, to: -5 });
+      window.__timelines['walk'] = tl;
+    })();
+  </script>
+</template>

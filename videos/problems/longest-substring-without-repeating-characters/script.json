@@ -1,0 +1,116 @@
+{
+	"slug": "problems/longest-substring-without-repeating-characters",
+	"title": "Longest Substring Without Repeating Characters",
+	"seal": "唯",
+	"poster": 29.4,
+	"scenes": [
+		{
+			"id": "hook",
+			"lead": 0.5,
+			"lines": [
+				{
+					"text": "Find the longest substring with no repeated letter."
+				},
+				{
+					"text": "Checking every substring costs n squared.",
+					"say": "Checking every substring costs n squared."
+				},
+				{
+					"text": "One moving window needs one pass."
+				}
+			]
+		},
+		{
+			"id": "window",
+			"card": {
+				"numeral": "I",
+				"title": "The Jumping Left",
+				"sub": "Longest Substring, idea one",
+				"color": "#d9776a"
+			},
+			"lines": [
+				{
+					"text": "Keep a window with no repeats."
+				},
+				{
+					"text": "Remember each letter's last index. A repeat jumps left.",
+					"after": 0.15
+				}
+			],
+			"tail": 0.2
+		},
+		{
+			"id": "walk",
+			"card": {
+				"numeral": "II",
+				"title": "One Pass",
+				"sub": "Longest Substring, idea two",
+				"color": "#6fb0a2"
+			},
+			"lines": [
+				{
+					"text": "Right visits each letter once. A, B, C fit.",
+					"say": "Right visits each letter once. Ay, bee, see fit.",
+					"after": 0.15
+				},
+				{
+					"text": "The next A was at zero. Left jumps to one.",
+					"say": "The next ay was at zero. Left jumps to one.",
+					"after": 0.15
+				},
+				{
+					"text": "Left jumps on to two, three, five, seven. Best: three.",
+					"after": 0.3
+				}
+			],
+			"tail": 0.2
+		},
+		{
+			"id": "inside",
+			"card": {
+				"numeral": "III",
+				"title": "Inside the Window",
+				"sub": "Longest Substring, idea three",
+				"color": "#d7a03a"
+			},
+			"lines": [
+				{
+					"text": "Now try a, b, b, a.",
+					"say": "Now try ay, bee, bee, ay."
+				},
+				{
+					"text": "The last A's old copy is left of the window.",
+					"say": "The last ay's old copy is left of the window.",
+					"after": 0.15
+				},
+				{
+					"text": "Skip that check and left jumps back: three, not two.",
+					"after": 0.3
+				}
+			],
+			"tail": 0.2
+		},
+		{
+			"id": "recap",
+			"lines": [
+				{
+					"text": "Window with no repeats.",
+					"caption": false
+				},
+				{
+					"text": "Jump left past the copy.",
+					"caption": false
+				},
+				{
+					"text": "Only if it's inside.",
+					"caption": false
+				},
+				{
+					"text": "O(n) time, O(k) space.",
+					"say": "O of n time, O of k space.",
+					"caption": false
+				}
+			]
+		}
+	]
+}

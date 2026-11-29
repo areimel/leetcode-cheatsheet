@@ -1,0 +1,57 @@
+<!-- III · Low comes first: max minus min ignores order. [2, 4, 1] says 3, the truth is 2. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #order-eq { position: absolute; left: 0; top: 1010px; width: 1080px; display: grid; justify-items: center; }
+    #order-eq .lc-code { position: static; grid-area: 1 / 1; }
+    #order-eq .lc-code.order-ok { background: #6fb0a2; color: #26221f; }
+    #order-eq .lc-code.order-ok em { color: #26221f; font-weight: 700; }
+    #order-rule { position: absolute; left: 0; top: 1130px; width: 1080px; display: flex; justify-content: center; }
+    #order-rule .lc-code { position: relative; }
+  </style>
+  <div id="root" data-composition-id="order" data-width="1080" data-height="1920">
+    <div id="order-ground" class="lc-ground">
+      <div id="order-stage" class="lc-stage">
+        <div id="order-eq">
+          <div class="lc-code">max − min</div>
+          <div class="lc-code">4 − 1 = <em>3</em></div>
+          <div class="lc-code order-ok">4 − 2 = <em>2</em></div>
+        </div>
+        <div id="order-rule"><div class="lc-code">low, <em>then</em> high</div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('order');
+      LC.backdrop('#order-ground', 'night');
+      LC.screen(tl, '#order-ground', { from: 'right' });
+      const K = LC.stock;
+      const row = K.row('#order-stage', 'order-row', { values: [2, 4, 1], label: 'prices' });
+      const eq = K.variants('#order-eq');
+      const buy = LC.tag('#order-stage', row, { id: 'order-buy', text: 'buy', color: LC.C.teal, at: 0, light: true });
+      const sell = LC.tag('#order-stage', row, { id: 'order-sell', text: 'sell', color: LC.C.indigo, dir: 'down', at: 1 });
+      LC.hide([...row.all(), row.label, ...eq, '#order-rule', buy, sell]);
+
+      // "Don't subtract lowest from highest."
+      LC.pop(tl, eq[0], c.t(0) + 0.6);
+      LC.strike(tl, eq[0], c.end(0) - 0.4);
+
+      // "In 2, 4, 1 that says 3. Truth: 2." the row, the wrong 3, then the real 2.
+      LC.pop(tl, [...row.all(), row.label], c.t(1) + 0.1, { stagger: 0.04 });
+      K.ink(tl, row, [1], 'indigo', c.t(1) + 0.9);
+      K.ink(tl, row, [2], 'teal', c.t(1) + 1.0);
+      K.cross(tl, eq[0], eq[1], c.t(1) + 1.1);
+      LC.strike(tl, eq[1], c.t(1) + 1.8);
+      K.ink(tl, row, [2], 'paper', c.t(1) + 2.3, 0.15);
+      K.ink(tl, row, [0], 'teal', c.t(1) + 2.4);
+      K.cross(tl, eq[1], eq[2], c.t(1) + 2.4);
+
+      // "The low must come first."
+      LC.pop(tl, buy, c.t(2) + 0.1);
+      LC.pop(tl, sell, c.t(2) + 0.5);
+      LC.pop(tl, '#order-rule .lc-code', c.t(2) + 0.9);
+      window.__timelines['order'] = tl;
+    })();
+  </script>
+</template>

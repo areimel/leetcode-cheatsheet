@@ -1,0 +1,46 @@
+<!-- I · The cheapest day: for a sell day, the best buy is the cheapest earlier price; carry it, never look back. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #lowest-code { position: absolute; left: 0; top: 985px; width: 1080px; display: flex; justify-content: center; }
+    #lowest-code .lc-code { position: static; }
+    #lowest-back { position: absolute; left: 0; top: 1085px; width: 1080px; display: flex; justify-content: center; }
+    #lowest-back .lc-code { position: relative; background: #f4ecd6; color: #26221f; }
+  </style>
+  <div id="root" data-composition-id="lowest" data-width="1080" data-height="1920">
+    <div id="lowest-ground" class="lc-ground">
+      <div id="lowest-stage" class="lc-stage">
+        <div id="lowest-code"><div id="lowest-lo" class="lc-code">lowest = <em>1</em></div></div>
+        <div id="lowest-back"><div id="lowest-bk" class="lc-code">look back</div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('lowest');
+      LC.backdrop('#lowest-ground', 'dawn');
+      LC.screen(tl, '#lowest-ground', { from: 'down' });
+      const K = LC.stock;
+      const row = K.row('#lowest-stage', 'lowest-row');
+      const sell = K.tag('#lowest-stage', 'lowest-sell', row, 'sell', 4);
+      const low = K.tag('#lowest-stage', 'lowest-low', row, 'lowest', 1);
+      const before = LC.window('#lowest-stage', row, { id: 'lowest-before', from: 0, to: 3, color: LC.C.lavender });
+      const arc = LC.arc('#lowest-stage', { id: 'lowest-arc', from: { x: row.cx(1), y: row.y + row.size + 18 }, to: { x: row.cx(4) - 20, y: row.y + row.size + 18 }, height: -70, color: LC.C.teal });
+      LC.hide(['#lowest-lo', '#lowest-bk']);
+
+      // "The best buy is the cheapest earlier price": sell day, the days before it, the cheapest of them.
+      LC.pop(tl, sell, c.t(0) + 0.2);
+      LC.show(tl, before.el, c.t(0) + 1.3);
+      K.ink(tl, row, [1], 'teal', c.t(0) + 2.0);
+
+      // "carry the lowest forward": the lowest price travels to the sell day.
+      LC.pop(tl, low, c.t(1) + 0.15);
+      LC.pop(tl, '#lowest-lo', c.t(1) + 0.5);
+      LC.arcDraw(tl, arc, c.t(1) + 1.0, { dur: 0.45 });
+      // "Never look back": the scan back is struck out.
+      LC.pop(tl, '#lowest-bk', c.t(1) + 1.9);
+      LC.strike(tl, '#lowest-bk', c.t(1) + 2.3);
+      window.__timelines['lowest'] = tl;
+    })();
+  </script>
+</template>

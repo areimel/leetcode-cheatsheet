@@ -1,0 +1,206 @@
+{
+	"total": 54.215,
+	"scenes": {
+		"hook": {
+			"start": 0,
+			"duration": 10.555,
+			"lines": [
+				{
+					"text": "Find the longest substring with no repeated letter.",
+					"start": 0.5,
+					"end": 3.725
+				},
+				{
+					"text": "Checking every substring costs n squared.",
+					"start": 4.075,
+					"end": 6.827
+				},
+				{
+					"text": "One moving window needs one pass.",
+					"start": 7.177,
+					"end": 9.855
+				}
+			]
+		},
+		"window": {
+			"start": 10.555,
+			"duration": 7.951,
+			"lines": [
+				{
+					"text": "Keep a window with no repeats.",
+					"start": 0.9,
+					"end": 3.225
+				},
+				{
+					"text": "Remember each letter's last index. A repeat jumps left.",
+					"start": 3.575,
+					"end": 7.601
+				}
+			]
+		},
+		"walk": {
+			"start": 18.505,
+			"duration": 12.954,
+			"lines": [
+				{
+					"text": "Right visits each letter once. A, B, C fit.",
+					"start": 0.9,
+					"end": 4.417
+				},
+				{
+					"text": "The next A was at zero. Left jumps to one.",
+					"start": 4.917,
+					"end": 8.113
+				},
+				{
+					"text": "Left jumps on to two, three, five, seven. Best: three.",
+					"start": 8.613,
+					"end": 12.454
+				}
+			]
+		},
+		"inside": {
+			"start": 31.46,
+			"duration": 10.884,
+			"lines": [
+				{
+					"text": "Now try a, b, b, a.",
+					"start": 0.9,
+					"end": 2.966
+				},
+				{
+					"text": "The last A's old copy is left of the window.",
+					"start": 3.316,
+					"end": 6.511
+				},
+				{
+					"text": "Skip that check and left jumps back: three, not two.",
+					"start": 7.011,
+					"end": 10.384
+				}
+			]
+		},
+		"recap": {
+			"start": 42.344,
+			"duration": 10.271,
+			"lines": [
+				{
+					"text": "Window with no repeats.",
+					"start": 0.9,
+					"end": 2.616
+				},
+				{
+					"text": "Jump left past the copy.",
+					"start": 2.966,
+					"end": 4.742
+				},
+				{
+					"text": "Only if it's inside.",
+					"start": 5.092,
+					"end": 6.732
+				},
+				{
+					"text": "O(n) time, O(k) space.",
+					"start": 7.082,
+					"end": 9.571
+				}
+			]
+		}
+	},
+	"lines": [
+		{
+			"text": "Find the longest substring with no repeated letter.",
+			"start": 0.5,
+			"end": 3.725,
+			"scene": "hook"
+		},
+		{
+			"text": "Checking every substring costs n squared.",
+			"start": 4.075,
+			"end": 6.827,
+			"scene": "hook"
+		},
+		{
+			"text": "One moving window needs one pass.",
+			"start": 7.177,
+			"end": 9.855,
+			"scene": "hook"
+		},
+		{
+			"text": "Keep a window with no repeats.",
+			"start": 11.455,
+			"end": 13.78,
+			"scene": "window"
+		},
+		{
+			"text": "Remember each letter's last index. A repeat jumps left.",
+			"start": 14.13,
+			"end": 18.155,
+			"scene": "window"
+		},
+		{
+			"text": "Right visits each letter once. A, B, C fit.",
+			"start": 19.405,
+			"end": 22.922,
+			"scene": "walk"
+		},
+		{
+			"text": "The next A was at zero. Left jumps to one.",
+			"start": 23.422,
+			"end": 26.618,
+			"scene": "walk"
+		},
+		{
+			"text": "Left jumps on to two, three, five, seven. Best: three.",
+			"start": 27.118,
+			"end": 30.96,
+			"scene": "walk"
+		},
+		{
+			"text": "Now try a, b, b, a.",
+			"start": 32.36,
+			"end": 34.425,
+			"scene": "inside"
+		},
+		{
+			"text": "The last A's old copy is left of the window.",
+			"start": 34.775,
+			"end": 37.971,
+			"scene": "inside"
+		},
+		{
+			"text": "Skip that check and left jumps back: three, not two.",
+			"start": 38.471,
+			"end": 41.844,
+			"scene": "inside"
+		},
+		{
+			"text": "Window with no repeats.",
+			"start": 43.244,
+			"end": 44.96,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Jump left past the copy.",
+			"start": 45.31,
+			"end": 47.086,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Only if it's inside.",
+			"start": 47.436,
+			"end": 49.076,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "O(n) time, O(k) space.",
+			"start": 49.426,
+			"end": 51.915,
+			"scene": "recap",
+			"caption": false
+		}
+	]
+}

@@ -1,0 +1,38 @@
+<!-- I · The jumping left: a duplicate-free window, a last-seen map, left = last + 1. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="window" data-width="1080" data-height="1920">
+    <div id="window-ground" class="lc-ground">
+      <div id="window-stage" class="lc-stage"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('window');
+      LC.backdrop('#window-ground', 'dawn');
+      LC.screen(tl, '#window-ground', { from: 'down' });
+      const W = LC.longestSub, S = '#window-stage';
+      const row = W.row(S, 'window-row', { index: true, label: 's = "' + W.S + '"' });
+      const win = W.win(S, row, 'window-win', 0, 2);
+      const { left, right } = W.tags(S, 'window', row, 0, 2);
+      LC.hide([left, right]);
+      const M = W.map(S, 'window-map', 3);
+      LC.hide([...M.el, M.titleEl]);
+      const code = W.plaque(S, 'window-code', 'left = <em>last_seen[ch] + 1</em>', 440, 1010, { w: 586, h: 86, fs: 36 });
+
+      // "a window with no repeats": the window frames a, b, c; both edges are tagged.
+      LC.show(tl, win.el, c.t(0) + 0.3);
+      LC.pop(tl, [left, right], c.t(0) + 0.6, { stagger: 0.15 });
+
+      // "last index": the map pops and records where each letter was last seen.
+      LC.pop(tl, [...M.el, M.titleEl], c.t(1) + 0.1);
+      ['a', 'b', 'c'].forEach((ch, i) => M.put(tl, ch, i, c.t(1) + 0.5 + i * 0.45));
+
+      // "a repeat jumps left": the rule that moves left.
+      LC.pop(tl, code, c.end(1) - 1.4);
+      window.__timelines['window'] = tl;
+    })();
+  </script>
+</template>

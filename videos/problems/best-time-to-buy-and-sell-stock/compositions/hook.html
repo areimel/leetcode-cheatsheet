@@ -1,0 +1,56 @@
+<!-- Hook: six prices, buy low and sell later, brute force tries every pair, the lowest price carried once. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #hook-seal { position: absolute; right: 96px; top: 118px; }
+    #hook-sq { position: absolute; left: 400px; top: 1010px; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-ground" class="lc-ground">
+      <div id="hook-stage" class="lc-stage">
+        <div id="hook-seal" class="lc-seal">買</div>
+        <div id="hook-sq" class="lc-stamp">n²</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('hook');
+      LC.backdrop('#hook-ground', 'paper');
+      const K = LC.stock;
+      const row = K.row('#hook-stage', 'hook-row');
+      const buy = LC.tag('#hook-stage', row, { id: 'hook-buy', text: 'buy', color: LC.C.teal, at: 1, light: true });
+      const sell = LC.tag('#hook-stage', row, { id: 'hook-sell', text: 'sell', color: LC.C.indigo, dir: 'down', at: 4 });
+      const low = K.tag('#hook-stage', 'hook-low', row, 'lowest', 1);
+      const today = K.tag('#hook-stage', 'hook-today', row, 'today', 0);
+      LC.hide([buy, sell, '#hook-sq']);
+
+      // "Buy one day, sell later": buy on the 1, sell on the 6.
+      LC.pop(tl, buy, c.t(0) + 0.9);
+      K.ink(tl, row, [1], 'teal', c.t(0) + 1.1);
+      LC.pop(tl, sell, c.t(0) + 1.8);
+      K.ink(tl, row, [4], 'indigo', c.t(0) + 2.0);
+
+      // "tries every pair": buy walks from 0, sell sweeps the days after it.
+      const s = c.t(1) + 0.05;
+      K.ink(tl, row, [1, 4], 'paper', s, 0.15);
+      LC.hop(tl, buy, row.tx(0), s, { dur: 0.3 });
+      LC.hop(tl, sell, row.tx(1), s, { dur: 0.3, height: -30 });
+      [2, 3, 4, 5].forEach((j, k) => LC.hop(tl, sell, row.tx(j), s + 0.4 + k * 0.2, { dur: 0.2, height: -20 }));
+      LC.hop(tl, buy, row.tx(1), s + 1.3, { dur: 0.25 });
+      LC.hop(tl, sell, row.tx(2), s + 1.3, { dur: 0.25, height: -20 });
+      [3, 4].forEach((j, k) => LC.hop(tl, sell, row.tx(j), s + 1.6 + k * 0.2, { dur: 0.2, height: -20 }));
+      // "n squared"
+      LC.stamp(tl, '#hook-sq', c.end(1) - 0.7, { from: -12, to: -4 });
+
+      // "Carry the lowest price": the pairs go, one tag finds the cheapest day, then one pass.
+      const t3 = c.t(2) + 0.05;
+      LC.out(tl, [buy, sell, '#hook-sq'], t3, { dur: 0.16 });
+      LC.pop(tl, low, t3 + 0.3);
+      K.ink(tl, row, [1], 'teal', t3 + 0.6);
+      LC.pop(tl, today, t3 + 0.9);
+      [1, 2, 3, 4, 5].forEach((j, k) => LC.hop(tl, today, row.tx(j), t3 + 1.25 + k * 0.17, { dur: 0.17, height: -16 }));
+      window.__timelines['hook'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,120 @@
+{
+	"slug": "minimum-window-substring",
+	"title": "Minimum Window Substring",
+	"seal": "含",
+	"poster": 29.5,
+	"scenes": [
+		{
+			"id": "hook",
+			"lead": 0.5,
+			"lines": [
+				{
+					"text": "Shortest piece of s containing A, B and C.",
+					"after": 0.1
+				},
+				{
+					"text": "Brute force checks every substring: O(m² · n), far too slow.",
+					"after": 0.2,
+					"say": "Brute force checks every substring: m squared times n, far too slow."
+				},
+				{
+					"text": "Instead, slide a window and track what's missing."
+				}
+			]
+		},
+		{
+			"id": "missing",
+			"card": {
+				"numeral": "I",
+				"title": "One Missing Count",
+				"sub": "Minimum Window Substring, idea one",
+				"color": "#d9776a"
+			},
+			"lines": [
+				{
+					"text": "One number: how many needed letters are missing.",
+					"after": 0.1
+				},
+				{
+					"text": "Start at three. Each needed letter lowers it.",
+					"after": 0.2
+				}
+			],
+			"tail": 0.4
+		},
+		{
+			"id": "walk",
+			"card": {
+				"numeral": "II",
+				"title": "Grow, Shrink, Record",
+				"sub": "Minimum Window Substring, idea two",
+				"color": "#6fb0a2"
+			},
+			"lines": [
+				{
+					"text": "Grow right until missing hits zero, at the C.",
+					"after": 0.2
+				},
+				{
+					"text": "Shrink left. Extra letters leave for free.",
+					"after": 0.2
+				},
+				{
+					"text": "A, B, D, O go. Record BAC, length three.",
+					"after": 0.2
+				},
+				{
+					"text": "Drop a needed letter to reset. The answer is BAC.",
+					"after": 0.2
+				}
+			],
+			"tail": 0.4
+		},
+		{
+			"id": "count",
+			"card": {
+				"numeral": "III",
+				"title": "Count Every Letter",
+				"sub": "Minimum Window Substring, idea three",
+				"color": "#d7a03a"
+			},
+			"lines": [
+				{
+					"text": "With t equal to AA, a set sees one A.",
+					"say": "With t equal to A A, a set sees one A.",
+					"after": 0.2
+				},
+				{
+					"text": "Wrong: the window needs two. Count, don't collect.",
+					"after": 0.3
+				}
+			],
+			"tail": 0.4
+		},
+		{
+			"id": "recap",
+			"lines": [
+				{
+					"text": "One missing count.",
+					"after": 0.1,
+					"caption": false
+				},
+				{
+					"text": "Free shrinking.",
+					"after": 0.1,
+					"caption": false
+				},
+				{
+					"text": "Count duplicates.",
+					"after": 0.1,
+					"caption": false
+				},
+				{
+					"text": "O(m + n) time, O(k) space.",
+					"say": "O of m plus n time, O of k space.",
+					"caption": false
+				}
+			]
+		}
+	]
+}

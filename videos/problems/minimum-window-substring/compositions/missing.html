@@ -1,0 +1,33 @@
+<!-- I · One Missing Count: a single number says how many needed letters are still uncovered. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="missing" data-width="1080" data-height="1920">
+    <div id="missing-ground" class="lc-ground">
+      <div id="missing-stage" class="lc-stage"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('missing');
+      LC.backdrop('#missing-ground', 'dawn');
+      LC.screen(tl, '#missing-ground', { from: 'down' });
+      const M = LC.minWindow;
+      const row = M.row('#missing-stage', 'missing-row');
+      M.plaque('#missing-stage', 'missing-t', 't = "ABC"', 108, 468);
+      const need = M.plaque('#missing-stage', 'missing-need', 'missing 3', 640, 468, 330);
+      LC.hide(need);
+
+      // "how many needed letters are missing": one counter.
+      LC.pop(tl, need, c.t(0) + 0.9);
+      // "Start at three. Each needed letter lowers it": A, B, C light up, the count drops.
+      [0, 1, 6].forEach((i, k) => {
+        const t = c.t(1) + 0.5 + k * 0.6;
+        M.ink(tl, row, [i], 'ochre', t);
+        LC.swap(tl, need, 'missing ' + (2 - k), t + 0.15, { mode: 'pop' });
+      });
+      window.__timelines['missing'] = tl;
+    })();
+  </script>
+</template>

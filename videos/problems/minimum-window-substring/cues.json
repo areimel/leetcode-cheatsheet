@@ -1,0 +1,206 @@
+{
+	"total": 56.569,
+	"scenes": {
+		"hook": {
+			"start": 0,
+			"duration": 13.104,
+			"lines": [
+				{
+					"text": "Shortest piece of s containing A, B and C.",
+					"start": 0.5,
+					"end": 3.643
+				},
+				{
+					"text": "Brute force checks every substring: O(m² · n), far too slow.",
+					"start": 4.093,
+					"end": 8.83
+				},
+				{
+					"text": "Instead, slide a window and track what's missing.",
+					"start": 9.38,
+					"end": 12.404
+				}
+			]
+		},
+		"missing": {
+			"start": 13.104,
+			"duration": 7.547,
+			"lines": [
+				{
+					"text": "One number: how many needed letters are missing.",
+					"start": 0.9,
+					"end": 3.697
+				},
+				{
+					"text": "Start at three. Each needed letter lowers it.",
+					"start": 4.147,
+					"end": 6.947
+				}
+			]
+		},
+		"walk": {
+			"start": 20.651,
+			"duration": 16.513,
+			"lines": [
+				{
+					"text": "Grow right until missing hits zero, at the C.",
+					"start": 0.9,
+					"end": 4.16
+				},
+				{
+					"text": "Shrink left. Extra letters leave for free.",
+					"start": 4.71,
+					"end": 7.458
+				},
+				{
+					"text": "A, B, D, O go. Record BAC, length three.",
+					"start": 8.008,
+					"end": 11.462
+				},
+				{
+					"text": "Drop a needed letter to reset. The answer is BAC.",
+					"start": 12.012,
+					"end": 15.913
+				}
+			]
+		},
+		"count": {
+			"start": 37.164,
+			"duration": 8.095,
+			"lines": [
+				{
+					"text": "With t equal to AA, a set sees one A.",
+					"start": 0.9,
+					"end": 3.822
+				},
+				{
+					"text": "Wrong: the window needs two. Count, don't collect.",
+					"start": 4.372,
+					"end": 7.395
+				}
+			]
+		},
+		"recap": {
+			"start": 45.259,
+			"duration": 9.71,
+			"lines": [
+				{
+					"text": "One missing count.",
+					"start": 0.9,
+					"end": 2.234
+				},
+				{
+					"text": "Free shrinking.",
+					"start": 2.684,
+					"end": 3.784
+				},
+				{
+					"text": "Count duplicates.",
+					"start": 4.234,
+					"end": 5.497
+				},
+				{
+					"text": "O(m + n) time, O(k) space.",
+					"start": 5.947,
+					"end": 9.01
+				}
+			]
+		}
+	},
+	"lines": [
+		{
+			"text": "Shortest piece of s containing A, B and C.",
+			"start": 0.5,
+			"end": 3.643,
+			"scene": "hook"
+		},
+		{
+			"text": "Brute force checks every substring: O(m² · n), far too slow.",
+			"start": 4.093,
+			"end": 8.83,
+			"scene": "hook"
+		},
+		{
+			"text": "Instead, slide a window and track what's missing.",
+			"start": 9.38,
+			"end": 12.404,
+			"scene": "hook"
+		},
+		{
+			"text": "One number: how many needed letters are missing.",
+			"start": 14.004,
+			"end": 16.802,
+			"scene": "missing"
+		},
+		{
+			"text": "Start at three. Each needed letter lowers it.",
+			"start": 17.252,
+			"end": 20.051,
+			"scene": "missing"
+		},
+		{
+			"text": "Grow right until missing hits zero, at the C.",
+			"start": 21.551,
+			"end": 24.811,
+			"scene": "walk"
+		},
+		{
+			"text": "Shrink left. Extra letters leave for free.",
+			"start": 25.361,
+			"end": 28.109,
+			"scene": "walk"
+		},
+		{
+			"text": "A, B, D, O go. Record BAC, length three.",
+			"start": 28.659,
+			"end": 32.113,
+			"scene": "walk"
+		},
+		{
+			"text": "Drop a needed letter to reset. The answer is BAC.",
+			"start": 32.663,
+			"end": 36.564,
+			"scene": "walk"
+		},
+		{
+			"text": "With t equal to AA, a set sees one A.",
+			"start": 38.064,
+			"end": 40.987,
+			"scene": "count"
+		},
+		{
+			"text": "Wrong: the window needs two. Count, don't collect.",
+			"start": 41.537,
+			"end": 44.559,
+			"scene": "count"
+		},
+		{
+			"text": "One missing count.",
+			"start": 46.159,
+			"end": 47.493,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Free shrinking.",
+			"start": 47.943,
+			"end": 49.044,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Count duplicates.",
+			"start": 49.494,
+			"end": 50.756,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "O(m + n) time, O(k) space.",
+			"start": 51.206,
+			"end": 54.269,
+			"scene": "recap",
+			"caption": false
+		}
+	]
+}

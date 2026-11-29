@@ -1,0 +1,44 @@
+<!-- III · Count Every Letter: t = AA, a set is satisfied by one A, counts need two. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #count-set { background: #4a2f2a; }
+    #count-ans { position: absolute; left: 700px; top: 1020px; font-size: 60px; }
+  </style>
+  <div id="root" data-composition-id="count" data-width="1080" data-height="1920">
+    <div id="count-ground" class="lc-ground">
+      <div id="count-stage" class="lc-stage">
+        <div id="count-ans" class="lc-stamp">ABA</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('count');
+      LC.backdrop('#count-ground', 'night');
+      LC.screen(tl, '#count-ground', { from: 'up' });
+      const M = LC.minWindow;
+      const row = M.row('#count-stage', 'count-row', { s: 'ABA' });
+      M.plaque('#count-stage', 'count-t', 't = "AA"', 108, 468);
+      const set = M.plaque('#count-stage', 'count-set', 'set: one A', 560, 468);
+      const need = M.plaque('#count-stage', 'count-need', 'missing 2', 108, 1010, 330);
+      const win = M.win('#count-stage', row, 'count-win', 0, 0);
+      LC.hide([need, win.el]);
+
+      // "a set sees one A": the window on the first A looks done to a set.
+      LC.pop(tl, set, c.t(0) + 1.4);
+      LC.show(tl, win.el, c.t(0) + 1.8);
+      M.ink(tl, row, [0], 'teal', c.t(0) + 2.0);
+
+      // "Wrong... Count": strike the set, count instead and grow to ABA.
+      LC.strike(tl, set, c.t(1) + 0.1);
+      LC.pop(tl, need, c.t(1) + 0.7);
+      LC.swap(tl, need, 'missing 1', c.t(1) + 1.3, { mode: 'pop' });
+      LC.windowTo(tl, win, 0, 2, c.t(1) + 1.9);
+      M.ink(tl, row, [2], 'teal', c.t(1) + 2.3);
+      LC.swap(tl, need, 'missing 0', c.t(1) + 2.4, { mode: 'pop' });
+      LC.stamp(tl, '#count-ans', c.t(1) + 2.6, { from: -12, to: -5 });
+      window.__timelines['count'] = tl;
+    })();
+  </script>
+</template>

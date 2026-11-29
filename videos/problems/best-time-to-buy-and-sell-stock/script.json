@@ -1,0 +1,121 @@
+{
+	"slug": "best-time-to-buy-and-sell-stock",
+	"title": "Best Time to Buy and Sell Stock",
+	"seal": "買",
+	"poster": 32,
+	"scenes": [
+		{
+			"id": "hook",
+			"lead": 0.5,
+			"lines": [
+				{
+					"text": "Buy one day, sell later, for the most profit."
+				},
+				{
+					"text": "Brute force tries every pair: n squared.",
+					"say": "Brute force tries every pair. That is n squared."
+				},
+				{
+					"text": "Carry the lowest price: one pass."
+				}
+			]
+		},
+		{
+			"id": "lowest",
+			"card": {
+				"numeral": "I",
+				"title": "The Cheapest Day",
+				"sub": "Best Time to Buy and Sell Stock, idea one",
+				"color": "#d9776a"
+			},
+			"lines": [
+				{
+					"text": "The best buy is the cheapest earlier price."
+				},
+				{
+					"text": "So carry the lowest forward. Never look back.",
+					"after": 0.2
+				}
+			],
+			"tail": 0.4
+		},
+		{
+			"id": "walk",
+			"card": {
+				"numeral": "II",
+				"title": "One Pass",
+				"sub": "Best Time to Buy and Sell Stock, idea two",
+				"color": "#6fb0a2"
+			},
+			"lines": [
+				{
+					"text": "Each day: update lowest, then price minus lowest."
+				},
+				{
+					"text": "7, then 1. The lowest drops to 1.",
+					"say": "Seven, then one. The lowest drops to one.",
+					"after": 0.1
+				},
+				{
+					"text": "5 earns 4. 3 earns 2.",
+					"say": "Five earns four. Three earns two.",
+					"after": 0.1
+				},
+				{
+					"text": "6 earns 5, a new best. 4 earns 3. Answer: 5.",
+					"say": "Six earns five, a new best. Four earns three. Answer: five.",
+					"after": 0.2
+				}
+			],
+			"tail": 0.4
+		},
+		{
+			"id": "order",
+			"card": {
+				"numeral": "III",
+				"title": "Low Comes First",
+				"sub": "Best Time to Buy and Sell Stock, idea three",
+				"color": "#d7a03a"
+			},
+			"lines": [
+				{
+					"text": "Don't subtract lowest from highest.",
+					"after": 0.1
+				},
+				{
+					"text": "In 2, 4, 1 that says 3. Truth: 2.",
+					"say": "In two, four, one, that says three. The truth is two."
+				},
+				{
+					"text": "The low must come first.",
+					"after": 0.3
+				}
+			],
+			"tail": 0.4
+		},
+		{
+			"id": "recap",
+			"lines": [
+				{
+					"text": "Carry the lowest.",
+					"caption": false,
+					"after": 0.1
+				},
+				{
+					"text": "Price minus lowest.",
+					"caption": false
+				},
+				{
+					"text": "Low comes first.",
+					"after": 0.1,
+					"caption": false
+				},
+				{
+					"text": "O(n) time, O(1) space.",
+					"say": "O of n time, O of 1 space.",
+					"caption": false
+				}
+			]
+		}
+	]
+}

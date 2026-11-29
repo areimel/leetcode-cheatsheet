@@ -1,0 +1,46 @@
+<!-- Hook: ABDOBAC and t = ABC, a brute-force scan that restarts, then a window promised. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #hook-seal { position: absolute; right: 96px; top: 118px; }
+    #hook-slow { position: absolute; left: 380px; top: 950px; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-ground" class="lc-ground">
+      <div id="hook-stage" class="lc-stage">
+        <div id="hook-seal" class="lc-seal">含</div>
+        <div id="hook-slow" class="lc-stamp">too slow</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('hook');
+      LC.backdrop('#hook-ground', 'paper');
+      const M = LC.minWindow;
+      const row = M.row('#hook-stage', 'hook-row');
+      M.plaque('#hook-stage', 'hook-t', 't = "ABC"', 108, 468);
+      const brute = M.win('#hook-stage', row, 'hook-brute', 0, 0, LC.C.lavender);
+      const win = M.win('#hook-stage', row, 'hook-win', 0, 0);
+
+      // "containing A, B and C": the three needed letters flash.
+      const a0 = c.t(0) + 0.9;
+      M.ink(tl, row, [0, 1, 6], 'ochre', a0);
+      M.ink(tl, row, [0, 1, 6], 'paper', a0 + 1.4);
+
+      // "every substring": scan from 0 to the end, then restart from 1.
+      const s = c.t(1) + 0.1;
+      LC.show(tl, brute.el, s);
+      [1, 2, 3, 4, 5, 6].forEach((to, k) => LC.windowTo(tl, brute, 0, to, s + 0.3 + k * 0.4, { dur: 0.36, ease: 'power1.inOut' }));
+      LC.windowTo(tl, brute, 1, 1, s + 3.0, { dur: 0.2 });
+      [2, 3].forEach((to, k) => LC.windowTo(tl, brute, 1, to, s + 3.3 + k * 0.3, { dur: 0.25 }));
+      LC.stamp(tl, '#hook-slow', s + 3.5, { from: -12, to: -4 });
+
+      // "slide a window": the scan clears, a single window grows.
+      LC.out(tl, [brute.el, '#hook-slow'], c.t(2) + 0.05, { dur: 0.16 });
+      LC.show(tl, win.el, c.t(2) + 0.4);
+      [1, 2].forEach((to, k) => LC.windowTo(tl, win, 0, to, c.t(2) + 0.9 + k * 0.5));
+      window.__timelines['hook'] = tl;
+    })();
+  </script>
+</template>

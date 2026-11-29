@@ -1,0 +1,217 @@
+{
+	"total": 54.34,
+	"scenes": {
+		"hook": {
+			"start": 0,
+			"duration": 10.276,
+			"lines": [
+				{
+					"text": "Buy one day, sell later, for the most profit.",
+					"start": 0.5,
+					"end": 3.3
+				},
+				{
+					"text": "Brute force tries every pair: n squared.",
+					"start": 3.65,
+					"end": 6.904
+				},
+				{
+					"text": "Carry the lowest price: one pass.",
+					"start": 7.254,
+					"end": 9.576
+				}
+			]
+		},
+		"lowest": {
+			"start": 10.276,
+			"duration": 7.535,
+			"lines": [
+				{
+					"text": "The best buy is the cheapest earlier price.",
+					"start": 0.9,
+					"end": 3.629
+				},
+				{
+					"text": "So carry the lowest forward. Never look back.",
+					"start": 3.979,
+					"end": 6.935
+				}
+			]
+		},
+		"walk": {
+			"start": 17.811,
+			"duration": 15.54,
+			"lines": [
+				{
+					"text": "Each day: update lowest, then price minus lowest.",
+					"start": 0.9,
+					"end": 4.31
+				},
+				{
+					"text": "7, then 1. The lowest drops to 1.",
+					"start": 4.66,
+					"end": 7.395
+				},
+				{
+					"text": "5 earns 4. 3 earns 2.",
+					"start": 7.845,
+					"end": 10.192
+				},
+				{
+					"text": "6 earns 5, a new best. 4 earns 3. Answer: 5.",
+					"start": 10.642,
+					"end": 14.94
+				}
+			]
+		},
+		"order": {
+			"start": 33.351,
+			"duration": 9.842,
+			"lines": [
+				{
+					"text": "Don't subtract lowest from highest.",
+					"start": 0.9,
+					"end": 3.232
+				},
+				{
+					"text": "In 2, 4, 1 that says 3. Truth: 2.",
+					"start": 3.682,
+					"end": 7.033
+				},
+				{
+					"text": "The low must come first.",
+					"start": 7.383,
+					"end": 9.142
+				}
+			]
+		},
+		"recap": {
+			"start": 43.193,
+			"duration": 9.547,
+			"lines": [
+				{
+					"text": "Carry the lowest.",
+					"start": 0.9,
+					"end": 2.089
+				},
+				{
+					"text": "Price minus lowest.",
+					"start": 2.539,
+					"end": 4.169
+				},
+				{
+					"text": "Low comes first.",
+					"start": 4.519,
+					"end": 5.842
+				},
+				{
+					"text": "O(n) time, O(1) space.",
+					"start": 6.292,
+					"end": 8.847
+				}
+			]
+		}
+	},
+	"lines": [
+		{
+			"text": "Buy one day, sell later, for the most profit.",
+			"start": 0.5,
+			"end": 3.3,
+			"scene": "hook"
+		},
+		{
+			"text": "Brute force tries every pair: n squared.",
+			"start": 3.65,
+			"end": 6.904,
+			"scene": "hook"
+		},
+		{
+			"text": "Carry the lowest price: one pass.",
+			"start": 7.254,
+			"end": 9.576,
+			"scene": "hook"
+		},
+		{
+			"text": "The best buy is the cheapest earlier price.",
+			"start": 11.176,
+			"end": 13.905,
+			"scene": "lowest"
+		},
+		{
+			"text": "So carry the lowest forward. Never look back.",
+			"start": 14.255,
+			"end": 17.211,
+			"scene": "lowest"
+		},
+		{
+			"text": "Each day: update lowest, then price minus lowest.",
+			"start": 18.711,
+			"end": 22.122,
+			"scene": "walk"
+		},
+		{
+			"text": "7, then 1. The lowest drops to 1.",
+			"start": 22.472,
+			"end": 25.206,
+			"scene": "walk"
+		},
+		{
+			"text": "5 earns 4. 3 earns 2.",
+			"start": 25.656,
+			"end": 28.003,
+			"scene": "walk"
+		},
+		{
+			"text": "6 earns 5, a new best. 4 earns 3. Answer: 5.",
+			"start": 28.453,
+			"end": 32.751,
+			"scene": "walk"
+		},
+		{
+			"text": "Don't subtract lowest from highest.",
+			"start": 34.251,
+			"end": 36.583,
+			"scene": "order"
+		},
+		{
+			"text": "In 2, 4, 1 that says 3. Truth: 2.",
+			"start": 37.033,
+			"end": 40.384,
+			"scene": "order"
+		},
+		{
+			"text": "The low must come first.",
+			"start": 40.734,
+			"end": 42.493,
+			"scene": "order"
+		},
+		{
+			"text": "Carry the lowest.",
+			"start": 44.093,
+			"end": 45.282,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Price minus lowest.",
+			"start": 45.732,
+			"end": 47.362,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Low comes first.",
+			"start": 47.712,
+			"end": 49.035,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "O(n) time, O(1) space.",
+			"start": 49.485,
+			"end": 52.04,
+			"scene": "recap",
+			"caption": false
+		}
+	]
+}
