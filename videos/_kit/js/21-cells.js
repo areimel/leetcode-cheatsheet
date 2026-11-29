@@ -45,12 +45,8 @@
    * old -> new, so no text is ever rewritten at runtime. Call in time order per cell.
    */
   LC.setCell = function (tl, row, i, value, t, o = {}) {
-    const c = row.cells[i], old = c._cur, d = o.dur || 0.22;
-    const nu = span(c, value, row.size);
-    c._cur = nu;
-    tl.fromTo(old, { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: 14, duration: d, ease: 'power1.in', immediateRender: false }, t);
-    tl.fromTo(nu, { autoAlpha: 0, y: -14 }, { autoAlpha: 1, y: 0, duration: d, ease: 'power2.out' }, t + d * 0.6);
-    return tl;
+    const c = row.cells[i];
+    return LC.swap(tl, c, value, t, { dur: o.dur, style: { fontSize: fit(value, row.size) + 'px' } });
   };
 
   /**
@@ -95,27 +91,31 @@
 
   /**
    * Open-topped stack. Cells are created by push() at build time; nothing is created while playing.
-   * o: { id, x?, y, size=110, capacity=5, label? }  y = top of the tray. x = left of the cells (centred if omitted).
-   * Returns { push(tl, value, t, {color}), pop(tl, t), top(), depth(), el, floorY, cx }.
+   * o: { id, x?, y, size=110, capacity=5, label?, initial?:[values] }  y = top of the tray. x = left of the cells (centred if omitted).
+   * `initial` cells (bottom first) rest in the tray from t=0. Returns { push(tl, value, t, {color}), pop(tl, t), top(), depth(), el, label, floorY, cx }.
    */
   LC.stack = function (stage, o) {
     const host = LC.$(stage), size = o.size || 110, cap = o.capacity || 5, pitch = size - 5, pad = 14;
     const x = o.x ?? Math.round((1080 - size) / 2), floor = o.y + cap * pitch + 5 + 6;
     const tray = LC.el('div', 'lc-tray', host, '', { left: x - pad - 6 + 'px', top: o.y - 20 + 'px', width: size + 2 * (pad + 6) + 'px', height: floor - o.y + 20 + 'px' });
     tray.id = o.id;
-    if (o.label) LC.el('div', 'lc-stack-label', host, o.label, { left: x - pad - 6 + 'px', top: floor + 28 + 'px', width: size + 2 * (pad + 6) + 'px' });
+    const lab = o.label && LC.el('div', 'lc-stack-label', host, o.label, { left: x - pad - 6 + 'px', top: floor + 28 + 'px', width: size + 2 * (pad + 6) + 'px' });
     const items = [];
-    const S = { el: tray, floorY: floor, cx: x + size / 2, depth: () => items.length, top: () => items[items.length - 1] };
+    const S = { el: tray, label: lab, floorY: floor, cx: x + size / 2, depth: () => items.length, top: () => items[items.length - 1] };
     const yAt = (k) => floor - 6 - size - k * pitch;
-    S.push = function (tl, value, t, p = {}) {
-      if (items.length >= cap) throw new Error(`LC.stack ${o.id}: over capacity`);
-      const k = items.length, y = yAt(k);
-      const c = LC.el('div', 'lc-cell', host, '', { left: x + 'px', top: y + 'px', borderRadius: '8px' });
+    const make = (value, color) => {
+      const c = LC.el('div', 'lc-cell', host, '', { left: x + 'px', top: yAt(items.length) + 'px', borderRadius: '8px' });
       c.id = `${o.id}-s${S._n = (S._n || 0) + 1}`;
       c.style.setProperty('--s', size + 'px');
-      if (p.color) c.style.background = p.color;
-      span(c, value, size);
+      if (color) c.style.background = color;
+      c._cur = span(c, value, size);
       items.push(c);
+      return c;
+    };
+    (o.initial || []).forEach((v) => make(v));   // already resting, visible from t=0
+    S.push = function (tl, value, t, p = {}) {
+      if (items.length >= cap) throw new Error(`LC.stack ${o.id}: over capacity`);
+      const y = yAt(items.length), c = make(value, p.color);
       tl.fromTo(c, { opacity: 0, y: -(y - o.y + 260) }, { opacity: 1, y: 0, duration: 0.55, ease: 'bounce.out' }, t);
       return c;
     };

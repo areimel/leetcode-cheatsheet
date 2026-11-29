@@ -1,7 +1,8 @@
 /* Node-and-edge structures: round nodes, trie root dot and word-end ring, token, loose label.
    Doubled selectors: this file loads before pieces.css and must win over .lc-node. */
 .lc-node.lc-node--round { border-radius: 50%; }
-.lc-node.lc-node--end::after { content: ''; position: absolute; inset: 6px; border: 3px solid currentColor; border-radius: 50%; }
+.lc-node.lc-node--end::after { content: ''; position: absolute; inset: 6px; border: 3px solid currentColor; border-radius: 50%;
+  opacity: var(--ring, 1); transform: scale(var(--rs, 1)); }
 .lc-node.lc-node--dot { background: var(--lc-line); border: 0; box-shadow: none; }
 .lc-token { position: absolute; left: 0; top: 0; border-radius: 50%; border: 14px solid var(--c, var(--lc-red));
   box-shadow: 0 0 0 4px var(--lc-ink), inset 0 0 0 4px var(--lc-ink); pointer-events: none; }

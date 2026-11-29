@@ -6,6 +6,7 @@
 .lc-cell > span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; white-space: nowrap; }
 .lc-cells-shadow { position: absolute; background: rgba(38, 34, 31, 0.28); border-radius: 12px; }
 .lc-cells-index { position: absolute; font: 600 30px/1 var(--lc-serif); font-style: italic; color: var(--lc-line); }
+.lc-barval { position: absolute; text-align: center; font: 600 40px/1 var(--lc-serif); color: var(--lc-line); }
 .lc-cells-label { position: absolute; font: 600 40px/1 var(--lc-serif); letter-spacing: 0.04em; color: var(--lc-line); white-space: nowrap; }
 
 /* Window frame: two bars and two posts, coloured with an ink outline. Only transforms move them. */

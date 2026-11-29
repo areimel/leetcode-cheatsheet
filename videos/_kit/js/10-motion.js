@@ -57,6 +57,34 @@
     tl.fromTo(el, { rotation: 0, transformOrigin: `${-(o.pivot || 55)}px 50%` },
       { rotation: -180, duration: o.dur || 0.5, ease: 'power2.inOut' }, t);
 
+  /**
+   * Seek-safe text change for any element: appends a new absolutely-centred span now (build time) and
+   * cross-fades from the previous one at time t. Call in time order per element; never rewrite textContent.
+   * o: { dur=0.22, mode='drop' (old sinks, new drops in) | 'pop' (new scales in), cls='lc-swap', style? (css for the span) }
+   * The element's existing content becomes the first span. Tracks the visible span in el._cur (and el._last).
+   */
+  LC.swap = function (tl, el, value, t, o = {}) {
+    const host = LC.$(el), d = o.dur || 0.22, cls = o.cls || 'lc-swap';
+    let prev = host._cur || host._last;
+    if (!prev && host.childNodes.length) {
+      prev = LC.el('span', cls, null, host.innerHTML, o.style);
+      host.innerHTML = '';
+      host.appendChild(prev);
+    }
+    if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+    const nu = LC.el('span', cls, host, String(value), o.style);
+    host._cur = host._last = nu;
+    if (o.mode === 'pop') {
+      gsap.set(nu, { opacity: 0 });
+      tl.fromTo(nu, { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: d, ease: 'back.out(1.6)', immediateRender: false }, t);
+      if (prev) tl.fromTo(prev, { opacity: 1 }, { opacity: 0, duration: d * 0.8, ease: 'power1.in', immediateRender: false }, t);
+    } else {
+      if (prev) tl.fromTo(prev, { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: 14, duration: d, ease: 'power1.in', immediateRender: false }, t);
+      tl.fromTo(nu, { autoAlpha: 0, y: -14 }, { autoAlpha: 1, y: 0, duration: d, ease: 'power2.out' }, t + (prev ? d * 0.6 : 0));
+    }
+    return tl;
+  };
+
   /** Sliding paper screen: the scene's ground wipes in over the previous scene. Call once per scene at t=0. */
   LC.screen = function (tl, ground, o = {}) {
     const from = { left: 'inset(0% 100% 0% 0%)', right: 'inset(0% 0% 0% 100%)', up: 'inset(100% 0% 0% 0%)', down: 'inset(0% 0% 100% 0%)' }[o.from || 'right'];

@@ -32,14 +32,19 @@ LC.draw(tl, G.edge(1, 2), t);
 ```
 
 ## LC.trie(stage, o)
-`o: { id, words, x=540, y=440, width (span of leaf centres; default 860, capped at 2.2 x size per leaf), levelGap=130, size=84 }`.
+`o: { id, words, x=540, y=440, width (span of leaf centres; default 860, capped at 2.2 x size per leaf), levelGap=130, size=84, ends=true }`.
 Root (prefix `''`) is a small filled dot; each child shows one letter; end-of-word nodes get a double
 ring (inner ring uses the text colour, so it follows `LC.ink`). Siblings are sorted alphabetically.
+`ends: false` builds the rings hidden (CSS vars `--ring`, `--rs` on the node); `LC.trieEnd(tl, T, word, t, { dur=0.3 })`
+reveals one word's ring (fade + scale pop, `back.out`). Rings still follow `LC.ink` colours.
 Returns `{ node(prefix), edge(prefix) (edge into that node), pos(prefix), path(word) -> [root..end] elements,
 nodes:{prefix: el}, edges:{prefix: el}, size, all() }`. The bottom of a trie is `y + size + depth*levelGap`.
 ```js
 const R = LC.trie(S, { id: 's-r', words: ['car', 'cat', 'dog'], y: 850, levelGap: 95, size: 80 });
 R.path('cat').forEach((el, k) => LC.ink(tl, el, t + k * 0.3));
+// ring-by-ring reveal:
+const F = LC.trie(S, { id: 's-f', words: ['car', 'cat'], ends: false });
+LC.trieEnd(tl, F, 'car', t);
 ```
 
 ## LC.token(stage, o) and LC.tokenTo(tl, token, pos, t, o)

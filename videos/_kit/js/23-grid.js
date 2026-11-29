@@ -2,18 +2,8 @@
 (function () {
   const BORDER = 5;
 
-  /** Fade `html` in over the previous span of `host` at time t. `host._last` tracks the visible span. Build time only. */
-  function swapText(tl, host, html, t, dur = 0.25) {
-    const next = LC.el('span', 'lc-gv', host, html);
-    gsap.set(next, { opacity: 0 });
-    const prev = host._last;
-    tl.fromTo(next, { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: dur, ease: 'back.out(1.6)', immediateRender: false }, t);
-    if (prev) tl.fromTo(prev, { opacity: 1 }, { opacity: 0, duration: dur * 0.8, ease: 'power1.in', immediateRender: false }, t);
-    host._last = next;
-  }
-
   /**
-   * o: { id, rows, cols, y, x?, size=120, values?:[[..]] (null = empty), rowLabels?:[..], colLabels?:[..] }
+   * o: { id, rows, cols, y, x?, size=120, values?:[[..]] (null = empty), rowLabels?:[..], colLabels?:[..], labelColor? (default var(--lc-line)) }
    * Cells share 5px borders. Nothing is animated here.
    */
   LC.grid = function (stage, o) {
@@ -37,6 +27,7 @@
     const label = (txt, left, top, w2, h2, id) => {
       const e = LC.el('div', 'lc-glabel', host, String(txt), { left: left + 'px', top: top + 'px', width: w2 + 'px', height: h2 + 'px' });
       e.style.setProperty('--gs', size + 'px');
+      if (o.labelColor) e.style.color = o.labelColor;
       e.id = id;
       return e;
     };
@@ -51,8 +42,7 @@
 
   /** Write `value` into a cell at time t (cross-fade of stacked spans: seek-safe both ways). value null/'' clears it. */
   LC.setGrid = function (tl, grid, r, c, value, t) {
-    swapText(tl, grid.cell(r, c), value == null ? '' : String(value), t);
-    return tl;
+    return LC.swap(tl, grid.cell(r, c), value == null ? '' : String(value), t, { mode: 'pop', cls: 'lc-gv', dur: 0.25 });
   };
 
   /** A thick frame the size of one cell. Starts hidden at (0,0): show it with LC.pop, move it with LC.cursorTo. */
@@ -84,11 +74,12 @@
   };
 
   /**
-   * Time axis with lanes above it. o: { id, y (axis line), x=110, width=860, min, max, rows=1, ticks=true, rowGap=84, step=1 }
+   * Time axis with lanes above it. o: { id, y (axis line), x=110, width=860, min, max, rows=1, ticks=true, rowGap=84, step=1,
+   *   barHeight=64, labelSize=32 }
    * Returns { bar(), x(t), rowY(row), barTo(), all(), bars }.
    */
   LC.intervals = function (stage, o) {
-    const host = LC.$(stage), x0 = o.x ?? 110, width = o.width || 860, H = 64, gap = o.rowGap || 84;
+    const host = LC.$(stage), x0 = o.x ?? 110, width = o.width || 860, H = o.barHeight || 64, gap = o.rowGap || 84;
     const X = (t) => x0 + ((t - o.min) / (o.max - o.min)) * width;
     const I = { id: o.id, bars: [], axisEls: [], x: X, H };
     /** Top y of lane `row` (0 = nearest the axis). */
@@ -103,12 +94,13 @@
         I.axisEls.push(tk, nm);
       }
     }
-    /** o: { id?, start, end, row=0, label?, color? }. Starts hidden; reveal with LC.pop. */
+    /** o: { id?, start, end, row=0, y? (absolute top px, overrides row), label?, color? }. Starts hidden; reveal with LC.pop. */
     I.bar = function (b) {
       const n = I.bars.length, row = b.row || 0, len = Math.max(H, X(b.end) - X(b.start));
       const el = LC.el('div', 'lc-bar', host);
       el.id = b.id || `${o.id}-b${n}`;
       el.style.setProperty('--bh', H + 'px');
+      if (o.labelSize) el.style.setProperty('--bl', o.labelSize + 'px');
       if (b.color) el.style.setProperty('--bc', b.color);
       const body = LC.el('div', 'lc-bar-body', el);
       const capL = LC.el('div', 'lc-bar-cap lc-bar-cap--l', body), mid = LC.el('div', 'lc-bar-mid', body), capR = LC.el('div', 'lc-bar-cap lc-bar-cap--r', body);
@@ -116,7 +108,7 @@
       label._last = LC.el('span', 'lc-gv', label, b.label ?? `[${b.start}, ${b.end}]`);
       gsap.set(mid, { scaleX: len - H });
       gsap.set(capR, { x: len - H / 2 });
-      gsap.set(el, { x: X(b.start), y: I.rowY(row), opacity: 0 });
+      gsap.set(el, { x: X(b.start), y: b.y ?? I.rowY(row), opacity: 0 });
       el._iv = { mid, capR, label };
       el.fill = [capL, mid, capR];
       /** Flood the bar with colour (and recolour its label). */
@@ -128,13 +120,13 @@
       I.bars.push(el);
       return el;
     };
-    /** Move a bar to { start, end, row } with transforms only. Optional `label` cross-fades to new text. */
+    /** Move a bar to { start, end, row | y (absolute top px) } with transforms only. Optional `label` cross-fades to new text. */
     I.barTo = function (tl, bar, to, t, oo = {}) {
       const d = oo.dur || 0.6, len = Math.max(H, X(to.end) - X(to.start)), v = bar._iv, ease = 'power2.inOut';
-      tl.to(bar, { x: X(to.start), y: I.rowY(to.row ?? 0), duration: d, ease }, t);
+      tl.to(bar, { x: X(to.start), y: to.y ?? I.rowY(to.row ?? 0), duration: d, ease }, t);
       tl.to(v.mid, { scaleX: len - H, duration: d, ease }, t);
       tl.to(v.capR, { x: len - H / 2, duration: d, ease }, t);
-      if (to.label != null) swapText(tl, v.label, String(to.label), t + d * 0.5);
+      if (to.label != null) LC.swap(tl, v.label, String(to.label), t + d * 0.5, { mode: 'pop', cls: 'lc-gv', dur: 0.25 });
       return tl;
     };
     I.all = () => [...I.axisEls, ...I.bars];

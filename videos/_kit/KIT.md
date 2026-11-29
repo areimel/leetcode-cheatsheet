@@ -79,6 +79,7 @@ Signature is always `(tl, target, time, options)`.
 | `docs/cells.md` | `LC.cells` array row (works with `LC.tag`/`LC.hop`), `LC.setCell`, `LC.window`/`windowTo`/`windowSet`, `LC.stack` push/pop, `LC.map` put/hit |
 | `docs/graph.md` | `LC.tree` (level-order array), `LC.graph`, `LC.trie`, `LC.token`/`tokenTo`, `LC.label` |
 | `docs/grid.md` | `LC.grid`, `LC.setGrid`, `LC.cursor`/`cursorTo`, `LC.link`, `LC.intervals` with `bar`/`barTo` |
+| `docs/extras.md` | `LC.swap` (any text change), `LC.arc`/`arcDraw` (curved "comes from" arrow), `LC.bars` + `LC.water`/`waterTo` (bar chart row with water) |
 | `docs/STORY-BRIEF.md`, `docs/BUILD-BRIEF.md` | Briefs for the agents that write and build a video |
 
 ## Rules

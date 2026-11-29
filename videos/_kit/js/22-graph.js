@@ -111,7 +111,7 @@
   }
 
   /**
-   * o: { id, words, x=540, y=440, width (span of leaf centres; default fits), levelGap=130, size=84 }
+   * o: { id, words, x=540, y=440, width (span of leaf centres; default fits), levelGap=130, size=84, ends=true (false: end rings start hidden; reveal with LC.trieEnd) }
    * Returns { node(prefix), edge(prefix) (edge into that node), pos(prefix), path(word) -> [root..end] elements,
    * nodes:{prefix:el}, edges:{prefix:el}, size, all() }. The root is prefix ''.
    */
@@ -138,10 +138,15 @@
         ? nodeEl(host, `${idOf(n.prefix)}-n`, at[n.prefix].x, at[n.prefix].y, size, n.ch, n.end ? 'lc-node--end' : '')
         : nodeEl(host, `${idOf('')}-n`, at[''].x, at[''].y, rootR * 2, '', 'lc-node--dot');
     });
+    if (o.ends === false) Object.values(R.nodes).forEach((e) => { e.style.setProperty('--ring', 0); e.style.setProperty('--rs', 0.6); });
     R.path = (word) => [...word].reduce((a, _, i) => a.concat(R.nodes[word.slice(0, i + 1)]), [R.nodes['']]);
     R.all = () => [...Object.values(R.nodes), ...Object.values(R.edges)];
     return R;
   };
+
+  /** Reveal one word's end ring (trie built with ends:false): fade + small scale pop. o: { dur=0.3 } */
+  LC.trieEnd = (tl, T, word, t, o = {}) =>
+    tl.fromTo(T.node(word), { '--ring': 0, '--rs': 0.6 }, { '--ring': 1, '--rs': 1, duration: o.dur || 0.3, ease: 'back.out(1.7)' }, t);
 
   /* ---- token and label ---- */
 
