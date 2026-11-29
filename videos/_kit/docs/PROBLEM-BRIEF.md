@@ -48,3 +48,8 @@ Same commands, with the problem id: `npm run video -- new|voice|check|snap probl
 render lands at `public/videos/problems/<slug>.mp4` and appears on the problem page automatically.
 Voice lines are cached per text, so re-running `voice` after a trim is fast; seven first-time `voice` runs in
 parallel share the CPU and take ~10 min each.
+
+## QA for problem videos
+The QA reviewer may run `npm run video -- check|snap problems/<slug>` (they only write generated
+files) and writes its findings to `REVIEW.md`. This overrides QA-BRIEF's "read only, no npm" line.
+Never `render`, never git.
