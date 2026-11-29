@@ -1,0 +1,206 @@
+{
+	"total": 50.586,
+	"scenes": {
+		"hook": {
+			"start": 0,
+			"duration": 9.761,
+			"lines": [
+				{
+					"text": "A linked list has no index.",
+					"start": 0.5,
+					"end": 2.549
+				},
+				{
+					"text": "To reach a node, you walk from the head.",
+					"start": 3.199,
+					"end": 5.542
+				},
+				{
+					"text": "Three moves solve almost every problem.",
+					"start": 6.392,
+					"end": 9.061
+				}
+			]
+		},
+		"dummy": {
+			"start": 9.761,
+			"duration": 9.458,
+			"lines": [
+				{
+					"text": "One: put a dummy node in front.",
+					"start": 0.9,
+					"end": 3.18
+				},
+				{
+					"text": "Now the head is never a special case, even if you remove it.",
+					"start": 3.83,
+					"end": 7.558
+				}
+			]
+		},
+		"speeds": {
+			"start": 19.219,
+			"duration": 11.01,
+			"lines": [
+				{
+					"text": "Two: send two pointers at different speeds.",
+					"start": 0.9,
+					"end": 3.316
+				},
+				{
+					"text": "Slow takes one step. Fast takes two.",
+					"start": 3.666,
+					"end": 6.482
+				},
+				{
+					"text": "When fast runs out, slow is at the middle.",
+					"start": 7.132,
+					"end": 9.71
+				}
+			]
+		},
+		"flip": {
+			"start": 30.228,
+			"duration": 11.473,
+			"lines": [
+				{
+					"text": "Three: reverse the list in place.",
+					"start": 0.9,
+					"end": 2.94
+				},
+				{
+					"text": "Save the next node, or you lose the rest.",
+					"start": 3.29,
+					"end": 5.772
+				},
+				{
+					"text": "Then turn each arrow around as you walk.",
+					"start": 6.522,
+					"end": 9.173
+				}
+			]
+		},
+		"recap": {
+			"start": 41.701,
+			"duration": 7.285,
+			"lines": [
+				{
+					"text": "Dummy head.",
+					"start": 0.9,
+					"end": 1.781
+				},
+				{
+					"text": "Two speeds.",
+					"start": 2.131,
+					"end": 3.099
+				},
+				{
+					"text": "The flip.",
+					"start": 3.449,
+					"end": 4.217
+				},
+				{
+					"text": "Three moves, one chain.",
+					"start": 4.767,
+					"end": 6.585
+				}
+			]
+		}
+	},
+	"lines": [
+		{
+			"text": "A linked list has no index.",
+			"start": 0.5,
+			"end": 2.549,
+			"scene": "hook"
+		},
+		{
+			"text": "To reach a node, you walk from the head.",
+			"start": 3.199,
+			"end": 5.542,
+			"scene": "hook"
+		},
+		{
+			"text": "Three moves solve almost every problem.",
+			"start": 6.392,
+			"end": 9.061,
+			"scene": "hook"
+		},
+		{
+			"text": "One: put a dummy node in front.",
+			"start": 10.661,
+			"end": 12.941,
+			"scene": "dummy"
+		},
+		{
+			"text": "Now the head is never a special case, even if you remove it.",
+			"start": 13.591,
+			"end": 17.319,
+			"scene": "dummy"
+		},
+		{
+			"text": "Two: send two pointers at different speeds.",
+			"start": 20.119,
+			"end": 22.535,
+			"scene": "speeds"
+		},
+		{
+			"text": "Slow takes one step. Fast takes two.",
+			"start": 22.885,
+			"end": 25.701,
+			"scene": "speeds"
+		},
+		{
+			"text": "When fast runs out, slow is at the middle.",
+			"start": 26.351,
+			"end": 28.928,
+			"scene": "speeds"
+		},
+		{
+			"text": "Three: reverse the list in place.",
+			"start": 31.128,
+			"end": 33.168,
+			"scene": "flip"
+		},
+		{
+			"text": "Save the next node, or you lose the rest.",
+			"start": 33.518,
+			"end": 36,
+			"scene": "flip"
+		},
+		{
+			"text": "Then turn each arrow around as you walk.",
+			"start": 36.75,
+			"end": 39.401,
+			"scene": "flip"
+		},
+		{
+			"text": "Dummy head.",
+			"start": 42.601,
+			"end": 43.482,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Two speeds.",
+			"start": 43.832,
+			"end": 44.8,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "The flip.",
+			"start": 45.15,
+			"end": 45.919,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Three moves, one chain.",
+			"start": 46.469,
+			"end": 48.286,
+			"scene": "recap",
+			"caption": false
+		}
+	]
+}

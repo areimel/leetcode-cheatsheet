@@ -1,0 +1,52 @@
+{
+	"slug": "linked-list",
+	"title": "Linked List",
+	"seal": "鎖",
+	"poster": 6,
+	"scenes": [
+		{
+			"id": "hook",
+			"lead": 0.5,
+			"lines": [
+				{ "text": "A linked list has no index.", "after": 0.3 },
+				{ "text": "To reach a node, you walk from the head.", "after": 0.5 },
+				{ "text": "Three moves solve almost every problem." }
+			]
+		},
+		{
+			"id": "dummy",
+			"card": { "numeral": "I", "title": "The Dummy Head", "sub": "linked list, move one", "color": "#d9776a" },
+			"lines": [
+				{ "text": "One: put a dummy node in front.", "after": 0.3 },
+				{ "text": "Now the head is never a special case, even if you remove it.", "after": 1.2 }
+			]
+		},
+		{
+			"id": "speeds",
+			"card": { "numeral": "II", "title": "Two Speeds", "sub": "linked list, move two", "color": "#6fb0a2" },
+			"lines": [
+				{ "text": "Two: send two pointers at different speeds." },
+				{ "text": "Slow takes one step. Fast takes two.", "after": 0.3 },
+				{ "text": "When fast runs out, slow is at the middle.", "after": 0.6 }
+			]
+		},
+		{
+			"id": "flip",
+			"card": { "numeral": "III", "title": "The Flip", "sub": "linked list, move three", "color": "#d7a03a" },
+			"lines": [
+				{ "text": "Three: reverse the list in place." },
+				{ "text": "Save the next node, or you lose the rest.", "after": 0.4 },
+				{ "text": "Then turn each arrow around as you walk.", "after": 1.6 }
+			]
+		},
+		{
+			"id": "recap",
+			"lines": [
+				{ "text": "Dummy head.", "caption": false },
+				{ "text": "Two speeds.", "caption": false },
+				{ "text": "The flip.", "after": 0.2, "caption": false },
+				{ "text": "Three moves, one chain.", "caption": false }
+			]
+		}
+	]
+}
