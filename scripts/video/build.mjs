@@ -51,7 +51,7 @@ export function build(slug) {
 	hosts.push(host('captions', 'compositions/kit/captions.html', 0, cues.total, 4, 60, 'captions'));
 	hosts.push(audio('narration', 'assets/narration.mp3', cues.total, 5, 'data-volume="1"'));
 	if (existsSync(join(KIT, 'assets', 'music.mp3'))) {
-		hosts.push(audio('music', 'assets/kit/music.mp3', cues.total, 6, `data-volume="${script.musicVolume ?? 0.14}" data-fade-in="0.6" data-fade-out="1.6"`));
+		hosts.push(audio('music', 'assets/kit/music.mp3', cues.total, 6, `data-volume="${script.musicVolume ?? 0.4}" data-fade-in="0.6" data-fade-out="1.2"`));
 	}
 
 	const index = fill(readFileSync(join(KIT, 'index.template.html'), 'utf8'), { slug, total: cues.total, cues: JSON.stringify(cues), hosts: hosts.join('\n') });

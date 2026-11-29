@@ -31,6 +31,7 @@ The 31-ish `outside_safe_zone` warnings (TikTok/Reels UI) are expected: these pl
 | `scenes[].lead`, `tail` | Silence before the first / after the last line (defaults 0.9 / 0.7 s). |
 | `lines[].text` | Spoken line and caption. ≤ 12 words. `say` overrides the spoken text (`"dummy dot next"`). |
 | `lines[].after` | Extra silence after the line, for action the viewer must watch. |
+| `musicVolume` | Bed level under the voice (default 0.4). The bed is `_kit/assets/music.mp3` (75 s; keep videos under 70 s). |
 | `lines[].caption: false` | No caption plaque (when the scene itself prints the words). |
 
 Film shape: `hook` (no card) → 3 chapter scenes with cards → `recap` (no card). 40-55 s, 90-110 words.
