@@ -1,0 +1,45 @@
+<!-- Hook: the string, the clean-copy brute force costing space, two pointers promised. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #hook-seal { position: absolute; right: 96px; top: 118px; }
+    #hook-strikehost { position: absolute; left: 410px; top: 1010px; width: 260px; height: 90px; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-ground" class="lc-ground">
+      <div id="hook-stage" class="lc-stage">
+        <div id="hook-seal" class="lc-seal">鏡</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('hook');
+      LC.backdrop('#hook-ground', 'paper');
+      const vp = LC.validPalindrome, S = '#hook-stage';
+      const R = vp.row(S, 'hook-row');
+
+      // "read the same both ways": the five cells ripple left to right (frame 0 already shows them).
+      R.cells.forEach((b, i) => {
+        const t = c.t(0) + 0.1 + i * 0.07;
+        tl.to(b, { y: -18, duration: 0.12, ease: 'power2.out' }, t);
+        tl.to(b, { y: 0, duration: 0.16, ease: 'power2.in' }, t + 0.12);
+      });
+
+      // "spaces and punctuation": the space, then the comma, drop out.
+      tl.to(R.cells[1], { opacity: 0.35, duration: 0.3 }, c.t(1) + 1.15);
+      tl.to(R.cells[3], { opacity: 0.35, duration: 0.3 }, c.t(1) + 1.95);
+
+      // "clean reversed copy": a second row of just the kept letters.
+      const copy = vp.row(S, 'hook-copy', { values: ['a', 'b', 'a'], y: 1010, size: 90, label: 'copy', index: false });
+      LC.pop(tl, copy.all(), c.t(2) + 0.35, { stagger: 0.08 });
+
+      // "costs O(n) space": the copy is struck as waste. "Two pointers": a pointer on each end.
+      const host = LC.el('div', '', LC.$(S), '', { position: 'absolute', left: '410px', top: '1010px', width: '260px', height: '90px' });
+      LC.strike(tl, host, c.t(3) + 0.4, { angle: -6 });
+      const [l, r] = vp.pointers(S, 'hook', R, 0, 4);
+      LC.pop(tl, l, c.t(3) + 2.0); LC.pop(tl, r, c.t(3) + 2.15);
+      window.__timelines['hook'] = tl;
+    })();
+  </script>
+</template>

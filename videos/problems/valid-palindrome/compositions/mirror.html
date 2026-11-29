@@ -1,0 +1,35 @@
+<!-- I · Mirror Ends: positions mirror around the middle, so compare the ends and move inward. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #mirror-axis { position: absolute; left: 538px; top: 570px; width: 0; height: 330px; border-left: 5px dashed var(--lc-ink); opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="mirror" data-width="1080" data-height="1920">
+    <div id="mirror-ground" class="lc-ground">
+      <div id="mirror-stage" class="lc-stage"><div id="mirror-axis"></div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('mirror');
+      LC.backdrop('#mirror-ground', 'dawn');
+      LC.screen(tl, '#mirror-ground', { from: 'down' });
+      const vp = LC.validPalindrome, S = '#mirror-stage';
+      const R = vp.row(S, 'mirror-row');
+      const [l, r] = vp.pointers(S, 'mirror', R, 0, 4);
+      
+
+      // "mirrored positions": the middle is the mirror; matching pairs share a colour.
+      tl.to('#mirror-axis', { opacity: 1, duration: 0.3 }, c.t(0) + 0.9);
+      LC.ink(tl, [R.cells[0], R.cells[4]], c.t(0) + 1.5, { bg: LC.C.coral, fg: LC.C.ink });
+      LC.ink(tl, [R.cells[1], R.cells[3]], c.t(0) + 2.0, { bg: LC.C.teal, fg: LC.C.ink });
+
+      // "compare the two ends, then move inward": the end pair is compared, then both pointers step in.
+      const cmp = vp.plaque(S, 'mirror-cmp', '<em>a</em> = <em>a</em>', 1000);
+      LC.pop(tl, cmp, c.t(1) + 0.5);
+      LC.hop(tl, l, R.tx(1), c.t(1) + 1.9, { dur: 0.45 });
+      LC.hop(tl, r, R.tx(3), c.t(1) + 1.9, { dur: 0.45, height: -40 });
+      window.__timelines['mirror'] = tl;
+    })();
+  </script>
+</template>

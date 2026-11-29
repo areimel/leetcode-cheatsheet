@@ -1,0 +1,123 @@
+{
+	"slug": "valid-palindrome",
+	"title": "Valid Palindrome",
+	"seal": "鏡",
+	"poster": 29,
+	"scenes": [
+		{
+			"id": "hook",
+			"lead": 0.5,
+			"lines": [
+				{
+					"text": "Does this string read the same both ways?",
+					"after": 0.1
+				},
+				{
+					"text": "Ignore case, spaces and punctuation.",
+					"after": 0.1
+				},
+				{
+					"text": "Brute force builds a clean reversed copy.",
+					"after": 0.1
+				},
+				{
+					"text": "That costs O(n) space. Pointers need none.",
+					"say": "That costs O of n space. Pointers need none."
+				}
+			]
+		},
+		{
+			"id": "mirror",
+			"card": {
+				"numeral": "I",
+				"title": "Mirror Ends",
+				"sub": "Valid Palindrome, idea one",
+				"color": "#d9776a"
+			},
+			"lines": [
+				{
+					"text": "A palindrome matches at mirrored positions.",
+					"after": 0.1
+				},
+				{
+					"text": "So compare the two ends, then move inward.",
+					"after": 0.1
+				}
+			],
+			"tail": 0.3
+		},
+		{
+			"id": "walk",
+			"card": {
+				"numeral": "II",
+				"title": "Skip, Then Compare",
+				"sub": "Valid Palindrome, idea two",
+				"color": "#6fb0a2"
+			},
+			"lines": [
+				{
+					"text": "Left on A, right on a. Same letter, ignoring case.",
+					"after": 0.1
+				},
+				{
+					"text": "Step in. A space and a comma both skip.",
+					"after": 0.1
+				},
+				{
+					"text": "Both land on b. Pointers meet: true.",
+					"after": 0.1
+				}
+			],
+			"tail": 0.3
+		},
+		{
+			"id": "trap",
+			"card": {
+				"numeral": "III",
+				"title": "Digits Count",
+				"sub": "Valid Palindrome, idea three",
+				"color": "#d7a03a"
+			},
+			"lines": [
+				{
+					"text": "Now zero P. Digits count as characters.",
+					"after": 0.1
+				},
+				{
+					"text": "Skipping the zero wrongly says true.",
+					"after": 0.1
+				},
+				{
+					"text": "Zero and p differ: false.",
+					"after": 0.1
+				}
+			],
+			"tail": 0.3
+		},
+		{
+			"id": "recap",
+			"lines": [
+				{
+					"text": "Mirror the ends.",
+					"caption": false,
+					"after": 0.1
+				},
+				{
+					"text": "Skip, then compare.",
+					"caption": false,
+					"after": 0.1
+				},
+				{
+					"text": "Digits count.",
+					"caption": false,
+					"after": 0.1
+				},
+				{
+					"text": "O(n) time, O(1) space.",
+					"say": "O of n time, O of one space.",
+					"caption": false
+				}
+			]
+		}
+	]
+}

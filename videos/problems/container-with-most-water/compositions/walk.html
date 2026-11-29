@@ -1,0 +1,67 @@
+<!-- II · Move the Shorter: the whole walk, 6 -> 40, ending on the answer stamp. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #walk-best { position: absolute; left: 700px; top: 440px; }
+    #walk-40 { left: 850px; top: 452px; }
+  </style>
+  <div id="root" data-composition-id="walk" data-width="1080" data-height="1920">
+    <div id="walk-ground" class="lc-ground">
+      <div id="walk-stage" class="lc-stage">
+        <div id="walk-best" class="cw-best"><div class="lc-code">best 6</div></div>
+        <div id="walk-40" class="lc-stamp">40</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('walk');
+      LC.backdrop('#walk-ground', 'dusk');
+      LC.screen(tl, '#walk-ground', { from: 'right' });
+      const cw = LC.containerWater, S = '#walk-stage';
+      const B = cw.walls(S, 'walk-walls'), water = LC.water(S, B, { id: 'walk-water' });
+      const [left, right] = cw.pointers(S, 'walk', B, 0, 6);
+      const area = cw.plaque(S, 'walk-area', cw.area(0, 6));
+      const best = LC.$('#walk-best .lc-code');
+
+      // "Heights 1 and 8, six apart: area 6": tags on both ends, water to the 1, the sum, best 6.
+      cw.openEnds(tl, B, [left, right], water, 0, 6, c.t(0), 1.0);
+      LC.pop(tl, area, c.t(0) + 1.7);
+      LC.stamp(tl, '#walk-best', c.t(0) + 2.4, { from: 8, to: -3 });
+
+      // "The 1 is shorter. Move left.": it turns red, left steps to the 8, the water deepens to 8.
+      LC.ink(tl, B.bars[0], c.t(1) + 0.1, { bg: LC.C.red, fg: LC.C.paper });
+      LC.swap(tl, area.code, '<em>1</em> &lt; 8', c.t(1) + 0.15);
+      LC.hop(tl, left, B.tx(1), c.t(1) + 0.7, { dur: 0.42 });
+      LC.ink(tl, B.bars[1], c.t(1) + 1.0, { bg: LC.C.coral, fg: LC.C.ink });
+      cw.dim(tl, B, 0, c.t(1) + 1.0);
+      LC.waterTo(tl, water, 1, 6, c.t(1) + 1.0, { dur: 0.5 });
+
+      // "Now two 8s, five apart: area 40": the new best.
+      LC.swap(tl, area.code, cw.area(1, 6), c.t(2) + 0.2);
+      LC.swap(tl, best, 'best 40', c.t(2) + 1.6);
+      tl.to('#walk-best', { scale: 1.12, duration: 0.18, ease: 'power2.out' }, c.t(2) + 1.6);
+      tl.to('#walk-best', { scale: 1, duration: 0.3, ease: 'power2.inOut' }, c.t(2) + 1.78);
+
+      // "Ties are fine. Nothing beats 40": right walks in; each landing is read, best stays 40.
+      const m0 = c.t(3) + 0.3, gapT = 0.42, hop = 0.3;
+      for (let r = 6; r >= 2; r--) {
+        const t = m0 + (6 - r) * gapT, n = r - 1;
+        LC.hop(tl, right, B.tx(n), t, { dur: hop, height: -30 });
+        tl.to([B.bars[r], B.labelEls[r]], { opacity: 0.35, duration: 0.2 }, t + hop * 0.5);
+        if (n > 1) {
+          LC.ink(tl, B.bars[n], t + hop * 0.6, { bg: LC.C.coral, fg: LC.C.ink });
+          LC.waterTo(tl, water, 1, n, t + hop * 0.4, { dur: 0.3 });
+          LC.swap(tl, area.code, cw.area(1, n), t + hop * 0.7, { dur: 0.16 });
+        }
+      }
+      // The last hop lands on the left tag: the pointers meet, the water and the sum go, the answer is stamped.
+      const meet = m0 + 4 * gapT + hop;
+      tl.to(water, { autoAlpha: 0, duration: 0.25 }, meet);
+      LC.out(tl, area, meet - 0.1);
+      [1, 6].forEach((i) => { tl.to([B.bars[i], B.labelEls[i]], { opacity: 1, duration: 0.2 }, meet + 0.1); LC.ink(tl, B.bars[i], meet + 0.1, { bg: LC.C.ochre, fg: LC.C.ink }); });
+      LC.stamp(tl, '#walk-40', meet + 0.35, { from: -12, to: -6 });
+      window.__timelines['walk'] = tl;
+    })();
+  </script>
+</template>

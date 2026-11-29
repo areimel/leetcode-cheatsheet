@@ -1,0 +1,50 @@
+<!-- Recap: the three ideas with a small picture each, then the cost. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #recap-title { position: absolute; left: 108px; top: 300px; width: 720px; font-size: 76px; white-space: nowrap; }
+    #recap-seal { position: absolute; left: 850px; top: 334px; width: 120px; height: 120px; font-size: 80px; }
+    .recap-row { position: absolute; left: 108px; display: flex; align-items: center; gap: 30px; }
+    .recap-row p { font: 500 56px/1 var(--lc-serif); letter-spacing: 0.02em; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="recap" data-width="1080" data-height="1920">
+    <div id="recap-ground" class="lc-ground">
+      <div id="recap-stage" class="lc-stage">
+        <h1 id="recap-title" class="lc-title">O(n) time,<br />O(1) space</h1>
+        <div id="recap-seal" class="lc-seal">雨</div>
+        <div id="recap-r0" class="recap-row" style="top: 590px"><div class="lc-chip" style="--c: #d9776a">I</div><p>The lower wall</p></div>
+        <div id="recap-r1" class="recap-row" style="top: 770px"><div class="lc-chip" style="--c: #6fb0a2">II</div><p>Move the shorter side</p></div>
+        <div id="recap-r2" class="recap-row" style="top: 950px"><div class="lc-chip" style="--c: #d7a03a">III</div><p>Max first, then water</p></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('recap');
+      LC.backdrop('#recap-ground', 'paper');
+      LC.screen(tl, '#recap-ground', { from: 'up' });
+      const rw = LC.rain, S = '#recap-stage';
+      // A small copy of the five bars beside each name, marked to match its idea.
+      const mini = (id, y) => LC.bars(S, { id, values: rw.H, baseY: y, x: 800, width: 210, maxHeight: 80, labels: false });
+      const m = [mini('recap-mini0', 666), mini('recap-mini1', 846), mini('recap-mini2', 1026)];
+      rw.ink(m[0], { ochre: [0, 2] });
+      rw.ink(m[1], { coral: [0], ochre: [4] });
+      rw.ink(m[2], { teal: [0] });
+      const pool = rw.pool(S, m[0], 'recap-pool', 1, 2);
+      m.forEach((r, i) => {
+        tl.fromTo(`#recap-r${i}`, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: 'expo.out' }, c.t(i));
+        LC.pop(tl, r.all(), c.t(i) + 0.12, { stagger: 0.04 });
+      });
+      rw.fill(tl, pool, c.t(0) + 0.6, 0.35);
+
+      // The full row, with both pools, and the cost; the seal is pressed at the end.
+      const B = LC.bars(S, { id: 'recap-bars', values: rw.H, baseY: 1320, width: 700, maxHeight: 200 });
+      const p1 = rw.pool(S, B, 'recap-p1', 1, 2), p3 = rw.pool(S, B, 'recap-p3', 3, 3);
+      LC.blurIn(tl, '#recap-title', c.t(2) + 0.6, { dur: 0.3 });
+      LC.pop(tl, B.all(), c.t(2) + 0.9, { stagger: 0.07 });
+      rw.fill(tl, p1, c.t(2) + 1.6, 0.35); rw.fill(tl, p3, c.t(2) + 1.8, 0.35);
+      LC.stamp(tl, '#recap-seal', c.end(2) - 0.1, { from: 16, to: 5 });
+      window.__timelines['recap'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,75 @@
+{
+	"slug": "container-with-most-water",
+	"title": "Container With Most Water",
+	"seal": "器",
+	"poster": 33.3,
+	"scenes": [
+		{
+			"id": "hook",
+			"lead": 0.5,
+			"lines": [
+				{ "text": "Seven walls. Which two hold the most water?", "after": 0.2 },
+				{ "text": "Water is gap times the shorter wall.", "after": 0.2 },
+				{
+					"text": "Brute force is O(n²). Two pointers need one pass.",
+					"say": "Brute force is n squared. Two pointers need one pass."
+				}
+			]
+		},
+		{
+			"id": "widest",
+			"card": { "numeral": "I", "title": "Start Widest", "sub": "Container With Most Water, idea one", "color": "#d9776a" },
+			"lines": [
+				{ "text": "Start at the two ends, the widest pair.", "after": 0.1 },
+				{ "text": "Moving inward only shrinks the gap.", "after": 0.1 },
+				{ "text": "So only the shorter wall is worth moving.", "after": 0.2 }
+			],
+			"tail": 0.4
+		},
+		{
+			"id": "walk",
+			"card": { "numeral": "II", "title": "Move the Shorter", "sub": "Container With Most Water, idea two", "color": "#6fb0a2" },
+			"lines": [
+				{
+					"text": "Heights 1 and 8, six apart: area 6.",
+					"say": "Heights one and eight, six apart: area six.",
+					"after": 0.1
+				},
+				{ "text": "The 1 is shorter. Move left.", "say": "The one is shorter. Move left.", "after": 0.2 },
+				{
+					"text": "Now two 8s, five apart: area 40.",
+					"say": "Now two eights, five apart: area forty.",
+					"after": 0.2
+				},
+				{
+					"text": "Ties are fine. Nothing beats 40.",
+					"say": "Ties are fine. Nothing beats forty.",
+					"after": 0.2
+				}
+			],
+			"tail": 0.4
+		},
+		{
+			"id": "trap",
+			"card": { "numeral": "III", "title": "Never the Taller", "sub": "Container With Most Water, idea three", "color": "#d7a03a" },
+			"lines": [
+				{ "text": "Never move the taller wall.", "after": 0.1 },
+				{ "text": "It loses width, and the height limit stays.", "after": 0.3 }
+			],
+			"tail": 0.4
+		},
+		{
+			"id": "recap",
+			"lines": [
+				{ "text": "Start at both ends.", "caption": false, "after": 0.1 },
+				{ "text": "Move the shorter wall.", "caption": false, "after": 0.1 },
+				{ "text": "Keep the best.", "caption": false, "after": 0.1 },
+				{
+					"text": "O(n) time, O(1) space.",
+					"say": "O of n time, O of one space.",
+					"caption": false
+				}
+			]
+		}
+	]
+}

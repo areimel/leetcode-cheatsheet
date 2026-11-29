@@ -1,0 +1,38 @@
+<!-- I · The Limit: a bar holds the lower of its tallest walls minus itself; the shorter side's max is that limit. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="limit" data-width="1080" data-height="1920">
+    <div id="limit-ground" class="lc-ground">
+      <div id="limit-stage" class="lc-stage"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('limit');
+      LC.backdrop('#limit-ground', 'dawn');
+      LC.screen(tl, '#limit-ground', { from: 'left' });
+      const rw = LC.rain, S = '#limit-stage';
+      const B = rw.bars(S, 'limit-bars');
+      const water = rw.pool(S, B, 'limit-pool', 1, 2);
+      const [left, right] = rw.pointers(S, 'limit', B, 0, 4);
+      const q = rw.plaque(S, 'limit-q', 'min(<em>2</em>, <em>4</em>) − 0 = <em>2</em>', 1040, 540, 640);
+
+      // "lower tall wall": the tallest walls either side of the 0 are inked, the pool rises to the lower one.
+      LC.ink(tl, B.bars[0], c.t(0) + 0.5, { bg: LC.C.ochre, fg: LC.C.ink });
+      LC.ink(tl, B.bars[2], c.t(0) + 0.8, { bg: LC.C.ochre, fg: LC.C.ink });
+      LC.pop(tl, q, c.t(0) + 1.6);
+      rw.fill(tl, water, c.t(0) + 1.1);
+
+      // "shorter side's running max": pool and formula leave; left (2) and right (3) are placed, the shorter one is the limit.
+      tl.to(water, { autoAlpha: 0, duration: 0.25 }, c.t(1) - 0.1);
+      LC.ink(tl, B.bars[2], c.t(1), { bg: LC.C.paper, fg: LC.C.ink });
+      LC.ink(tl, B.bars[0], c.t(1) + 0.1, { bg: LC.C.coral, fg: LC.C.ink });
+      LC.pop(tl, left, c.t(1) + 0.2);
+      LC.pop(tl, right, c.t(1) + 0.4);
+      LC.swap(tl, q.code, '<em>2</em> &lt; 3: limit <em>2</em>', c.t(1) + 1.0);
+      window.__timelines['limit'] = tl;
+    })();
+  </script>
+</template>

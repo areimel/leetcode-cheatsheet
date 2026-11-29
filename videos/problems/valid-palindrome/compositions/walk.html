@@ -1,0 +1,44 @@
+<!-- II · Skip, Then Compare: "A b,a" through the real loop, ending on true. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="walk" data-width="1080" data-height="1920">
+    <div id="walk-ground" class="lc-ground">
+      <div id="walk-stage" class="lc-stage"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('walk');
+      LC.backdrop('#walk-ground', 'dusk');
+      LC.screen(tl, '#walk-ground', { from: 'right' });
+      const vp = LC.validPalindrome, S = '#walk-stage';
+      const R = vp.row(S, 'walk-row');
+      const [l, r] = vp.pointers(S, 'walk', R, 0, 4);
+
+      // L1: A and a match once case is ignored.
+      LC.ink(tl, [R.cells[0], R.cells[4]], c.t(0) + 0.5, { bg: LC.C.ochre, fg: LC.C.ink });
+      const eq = vp.plaque(S, 'walk-eq', '<em>a</em> = <em>a</em>');
+      LC.pop(tl, eq, c.t(0) + 2.2);
+      LC.out(tl, eq, c.t(1) - 0.1);
+
+      // L2: step in (kept ends go teal); the space is skipped by left, the comma by right.
+      LC.ink(tl, [R.cells[0], R.cells[4]], c.t(1), { bg: LC.C.teal, fg: LC.C.ink });
+      LC.hop(tl, l, R.tx(1), c.t(1) + 0.1, { dur: 0.4 });
+      LC.hop(tl, r, R.tx(3), c.t(1) + 0.1, { dur: 0.4, height: -40 });
+      tl.to(R.cells[1], { opacity: 0.35, duration: 0.3 }, c.t(1) + 1.2);
+      LC.hop(tl, l, R.tx(2), c.t(1) + 1.3, { dur: 0.4 });
+      tl.to(R.cells[3], { opacity: 0.35, duration: 0.3 }, c.t(1) + 2.0);
+      LC.hop(tl, r, R.tx(2), c.t(1) + 2.1, { dur: 0.4, height: -40 });
+
+      // L3: both on b, the pointers have met, so every pair matched.
+      LC.ink(tl, R.cells[2], c.t(2) + 0.2, { bg: LC.C.ochre, fg: LC.C.ink });
+      const met = vp.plaque(S, 'walk-met', '<em>left</em> = <em>right</em>');
+      LC.blurIn(tl, met, c.t(2) + 1.1);
+      const ans = vp.stamp(S, 'walk-true', 'true');
+      LC.stamp(tl, ans.wrap, c.end(2) - 0.6, { from: -12, to: -3 });
+      window.__timelines['walk'] = tl;
+    })();
+  </script>
+</template>

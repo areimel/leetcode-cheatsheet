@@ -1,0 +1,130 @@
+{
+	"slug": "3sum",
+	"title": "3Sum",
+	"seal": "零",
+	"poster": 29.2,
+	"scenes": [
+		{
+			"id": "hook",
+			"lead": 0.3,
+			"lines": [
+				{
+					"text": "Find every triplet that sums to zero.",
+					"after": 0
+				},
+				{
+					"text": "Brute force checks every triple: O(n³).",
+					"say": "Brute force checks every triple, n cubed.",
+					"after": 0
+				},
+				{
+					"text": "Sort, fix one, and two pointers do the rest."
+				}
+			]
+		},
+		{
+			"id": "fix",
+			"card": {
+				"numeral": "I",
+				"title": "Fix One, Sort",
+				"sub": "3Sum, idea one",
+				"color": "#d9776a"
+			},
+			"lines": [
+				{
+					"text": "Fix one number; the rest is Two Sum.",
+					"after": 0
+				},
+				{
+					"text": "Sort. Too small, left up. Too big, right down.",
+					"after": 0.1
+				}
+			],
+			"tail": 0.2
+		},
+		{
+			"id": "walk",
+			"card": {
+				"numeral": "II",
+				"title": "Walk the Row",
+				"sub": "3Sum, idea two",
+				"color": "#6fb0a2"
+			},
+			"lines": [
+				{
+					"text": "Sorted, the row runs minus four to two.",
+					"after": 0
+				},
+				{
+					"text": "Fix minus 4. Every sum is negative.",
+					"say": "Fix minus four. Every sum is negative.",
+					"after": 0.1
+				},
+				{
+					"text": "Fix minus 1: left minus 1, right 2. Zero. Record.",
+					"say": "Fix minus one: left minus one, right two. Zero. Record.",
+					"after": 0.1
+				},
+				{
+					"text": "Both move in: 0 and 1 make zero again.",
+					"say": "Both move in: zero and one make zero again.",
+					"after": 0.15
+				}
+			],
+			"tail": 0.2
+		},
+		{
+			"id": "dupes",
+			"card": {
+				"numeral": "III",
+				"title": "Skip Repeats",
+				"sub": "3Sum, idea three",
+				"color": "#d7a03a"
+			},
+			"lines": [
+				{
+					"text": "Next i is minus 1 again.",
+					"say": "Next i is minus one again.",
+					"after": 0
+				},
+				{
+					"text": "Without a skip, it records the same triplet twice.",
+					"after": 0.1
+				},
+				{
+					"text": "Compare with the previous i, then skip.",
+					"after": 0.15
+				}
+			],
+			"tail": 0.2
+		},
+		{
+			"id": "recap",
+			"lines": [
+				{
+					"text": "Fix one.",
+					"caption": false,
+					"after": 0
+				},
+				{
+					"text": "Two pointers.",
+					"caption": false,
+					"after": 0
+				},
+				{
+					"text": "Skip repeats.",
+					"caption": false,
+					"after": 0
+				},
+				{
+					"text": "O(n²) time, O(n) space.",
+					"say": "O of n squared time, O of n space.",
+					"caption": false,
+					"after": 0
+				}
+			],
+			"lead": 0.6,
+			"tail": 0.2
+		}
+	]
+}

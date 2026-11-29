@@ -1,0 +1,217 @@
+{
+	"total": 52.581,
+	"scenes": {
+		"hook": {
+			"start": 0,
+			"duration": 11.421,
+			"lines": [
+				{
+					"text": "Seven walls. Which two hold the most water?",
+					"start": 0.5,
+					"end": 3.459
+				},
+				{
+					"text": "Water is gap times the shorter wall.",
+					"start": 4.009,
+					"end": 6.513
+				},
+				{
+					"text": "Brute force is O(n²). Two pointers need one pass.",
+					"start": 7.063,
+					"end": 10.721
+				}
+			]
+		},
+		"widest": {
+			"start": 11.421,
+			"duration": 10.17,
+			"lines": [
+				{
+					"text": "Start at the two ends, the widest pair.",
+					"start": 0.9,
+					"end": 3.353
+				},
+				{
+					"text": "Moving inward only shrinks the gap.",
+					"start": 3.803,
+					"end": 6.277
+				},
+				{
+					"text": "So only the shorter wall is worth moving.",
+					"start": 6.727,
+					"end": 9.57
+				}
+			]
+		},
+		"walk": {
+			"start": 21.591,
+			"duration": 13.622,
+			"lines": [
+				{
+					"text": "Heights 1 and 8, six apart: area 6.",
+					"start": 0.9,
+					"end": 3.856
+				},
+				{
+					"text": "The 1 is shorter. Move left.",
+					"start": 4.307,
+					"end": 6.259
+				},
+				{
+					"text": "Now two 8s, five apart: area 40.",
+					"start": 6.809,
+					"end": 9.827
+				},
+				{
+					"text": "Ties are fine. Nothing beats 40.",
+					"start": 10.377,
+					"end": 13.022
+				}
+			]
+		},
+		"trap": {
+			"start": 35.213,
+			"duration": 6.618,
+			"lines": [
+				{
+					"text": "Never move the taller wall.",
+					"start": 0.9,
+					"end": 2.805
+				},
+				{
+					"text": "It loses width, and the height limit stays.",
+					"start": 3.255,
+					"end": 5.918
+				}
+			]
+		},
+		"recap": {
+			"start": 41.831,
+			"duration": 9.15,
+			"lines": [
+				{
+					"text": "Start at both ends.",
+					"start": 0.9,
+					"end": 2.157
+				},
+				{
+					"text": "Move the shorter wall.",
+					"start": 2.607,
+					"end": 4
+				},
+				{
+					"text": "Keep the best.",
+					"start": 4.45,
+					"end": 5.444
+				},
+				{
+					"text": "O(n) time, O(1) space.",
+					"start": 5.894,
+					"end": 8.45
+				}
+			]
+		}
+	},
+	"lines": [
+		{
+			"text": "Seven walls. Which two hold the most water?",
+			"start": 0.5,
+			"end": 3.459,
+			"scene": "hook"
+		},
+		{
+			"text": "Water is gap times the shorter wall.",
+			"start": 4.009,
+			"end": 6.513,
+			"scene": "hook"
+		},
+		{
+			"text": "Brute force is O(n²). Two pointers need one pass.",
+			"start": 7.063,
+			"end": 10.721,
+			"scene": "hook"
+		},
+		{
+			"text": "Start at the two ends, the widest pair.",
+			"start": 12.321,
+			"end": 14.774,
+			"scene": "widest"
+		},
+		{
+			"text": "Moving inward only shrinks the gap.",
+			"start": 15.224,
+			"end": 17.698,
+			"scene": "widest"
+		},
+		{
+			"text": "So only the shorter wall is worth moving.",
+			"start": 18.148,
+			"end": 20.991,
+			"scene": "widest"
+		},
+		{
+			"text": "Heights 1 and 8, six apart: area 6.",
+			"start": 22.491,
+			"end": 25.448,
+			"scene": "walk"
+		},
+		{
+			"text": "The 1 is shorter. Move left.",
+			"start": 25.898,
+			"end": 27.851,
+			"scene": "walk"
+		},
+		{
+			"text": "Now two 8s, five apart: area 40.",
+			"start": 28.401,
+			"end": 31.418,
+			"scene": "walk"
+		},
+		{
+			"text": "Ties are fine. Nothing beats 40.",
+			"start": 31.968,
+			"end": 34.613,
+			"scene": "walk"
+		},
+		{
+			"text": "Never move the taller wall.",
+			"start": 36.113,
+			"end": 38.017,
+			"scene": "trap"
+		},
+		{
+			"text": "It loses width, and the height limit stays.",
+			"start": 38.467,
+			"end": 41.131,
+			"scene": "trap"
+		},
+		{
+			"text": "Start at both ends.",
+			"start": 42.731,
+			"end": 43.988,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Move the shorter wall.",
+			"start": 44.438,
+			"end": 45.831,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Keep the best.",
+			"start": 46.281,
+			"end": 47.275,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "O(n) time, O(1) space.",
+			"start": 47.725,
+			"end": 50.281,
+			"scene": "recap",
+			"caption": false
+		}
+	]
+}

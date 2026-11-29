@@ -1,0 +1,46 @@
+<!-- III · Digits Count: "0P". Skipping the 0 wrongly says true; comparing 0 with p says false. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="trap" data-width="1080" data-height="1920">
+    <div id="trap-ground" class="lc-ground">
+      <div id="trap-stage" class="lc-stage"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('trap');
+      LC.backdrop('#trap-ground', 'night');
+      LC.screen(tl, '#trap-ground', { from: 'up' });
+      const vp = LC.validPalindrome, S = '#trap-stage';
+      const R = vp.row(S, 'trap-row', { values: ['0', 'P'], size: 150, y: 660, light: true });
+      LC.hide(R.all());
+      const [l, r] = vp.pointers(S, 'trap', R, 0, 1);
+      LC.hide([l, r]);
+
+      // L1: the two characters; the digit is a real character (ochre).
+      LC.pop(tl, R.all(), c.t(0) + 0.3, { stagger: 0.06 });
+      LC.pop(tl, l, c.t(0) + 1.0); LC.pop(tl, r, c.t(0) + 1.15);
+      LC.ink(tl, R.cells[0], c.t(0) + 2.0, { bg: LC.C.ochre, fg: LC.C.ink });
+
+      // L2: wrong version: treat 0 as skippable, left steps onto the P, loop ends, "true" is struck.
+      tl.to(R.cells[0], { opacity: 0.35, duration: 0.3 }, c.t(1) + 0.5);
+      LC.hop(tl, l, R.tx(1), c.t(1) + 0.5, { dur: 0.4 });
+      const bad = vp.plaque(S, 'trap-bad', 'letters only: <em>true</em>');
+      LC.pop(tl, bad, c.t(1) + 1.3);
+      LC.strike(tl, bad.code, c.t(1) + 2.0, { angle: -4 });
+
+      // L3: fixed: the 0 is compared with p, they differ, false.
+      LC.out(tl, bad, c.t(2) - 0.1);
+      tl.to(R.cells[0], { opacity: 1, duration: 0.2 }, c.t(2));
+      LC.hop(tl, l, R.tx(0), c.t(2) + 0.05, { dur: 0.4 });
+      LC.ink(tl, R.cells[1], c.t(2) + 0.45, { bg: LC.C.ochre, fg: LC.C.ink });
+      const ne = vp.plaque(S, 'trap-ne', '<em>0</em> ≠ <em>p</em>');
+      LC.pop(tl, ne, c.t(2) + 0.7);
+      const ans = vp.stamp(S, 'trap-false', 'false');
+      LC.stamp(tl, ans.wrap, c.end(2) - 0.5, { from: -12, to: -3 });
+      window.__timelines['trap'] = tl;
+    })();
+  </script>
+</template>

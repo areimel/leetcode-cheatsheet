@@ -1,0 +1,68 @@
+<!-- II · Walk the row: i = -4 finds nothing; i = -1 records two triplets. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="walk" data-width="1080" data-height="1920">
+    <div id="walk-ground" class="lc-ground">
+      <div id="walk-stage" class="lc-stage"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('walk');
+      LC.backdrop('#walk-ground', 'dusk');
+      LC.screen(tl, '#walk-ground', { from: 'right' });
+      const ts = LC.threeSum, S = '#walk-stage', V = ts.V;
+      const R = ts.row(S, 'walk-row');
+      const [i, left, right] = ts.pointers(S, 'walk', R, 0, 1, 5);
+      const sum = ts.plaque(S, 'walk-sum', ts.sum(-4, -1, 2));
+      const f1 = ts.found(S, 'walk-f1', [-1, -1, 2], 440), f2 = ts.found(S, 'walk-f2', [-1, 0, 1], 515);
+
+      // "Sorted": the row ripples once.
+      R.cells.forEach((cell, k) => {
+        const t = c.t(0) + 0.1 + k * 0.08;
+        tl.to(cell, { y: -16, duration: 0.12, ease: 'power2.out' }, t);
+        tl.to(cell, { y: 0, duration: 0.16, ease: 'power2.in' }, t + 0.12);
+      });
+
+      // "Fix minus 4": i on cell 0, left walks up; every sum stays below zero.
+      ts.ink(tl, R, 0, c.t(1) + 0.1, LC.C.lavender);
+      LC.pop(tl, i, c.t(1) + 0.1); LC.pop(tl, left, c.t(1) + 0.2); LC.pop(tl, right, c.t(1) + 0.3);
+      LC.pop(tl, sum, c.t(1) + 0.4);
+      [2, 3, 4, 5].forEach((l, k) => {
+        const t = c.t(1) + 0.9 + k * 0.45;
+        LC.hop(tl, left, R.tx(l), t, { dur: 0.38 });
+        LC.swap(tl, sum.code, l < 5 ? ts.sum(-4, V[l], 2) : 'left meets right', t + 0.3);
+      });
+      LC.out(tl, [i, left, right], c.t(2) - 0.15);
+      LC.out(tl, sum, c.t(2) - 0.15);
+      tl.to(R.cells[0], { opacity: 0.35, duration: 0.3 }, c.t(2));
+
+      // "Fix minus 1": i hops to cell 1, left on 2, right on 5: zero, recorded.
+      tl.set([left, right], { x: (k) => R.tx(k ? 5 : 2) }, c.t(2) + 0.1);
+      ts.ink(tl, R, 1, c.t(2) + 0.3, LC.C.lavender);
+      LC.pop(tl, i, c.t(2) + 0.1); LC.hop(tl, i, R.tx(1), c.t(2) + 0.7);
+      LC.pop(tl, left, c.t(2) + 1.3); LC.pop(tl, right, c.t(2) + 1.5);
+      LC.swap(tl, sum.code, ts.sum(-1, -1, 2), c.t(2) + 1.9);
+      LC.pop(tl, sum, c.t(2) + 1.9);
+      [2, 5].forEach((k) => ts.ink(tl, R, k, c.t(2) + 2.7, LC.C.teal));
+      LC.pop(tl, f1, c.end(2) - 0.6);
+
+      // "Both move in": left to 3, right to 4: zero again.
+      [2, 5].forEach((k) => LC.ink(tl, R.cells[k], c.t(3) + 0.1, { bg: LC.C.paper, fg: LC.C.ink }));
+      LC.hop(tl, left, R.tx(3), c.t(3) + 0.15); LC.hop(tl, right, R.tx(4), c.t(3) + 0.15, { height: -46 });
+      LC.swap(tl, sum.code, ts.sum(-1, 0, 1), c.t(3) + 0.8);
+      [3, 4].forEach((k) => ts.ink(tl, R, k, c.t(3) + 1.5, LC.C.teal));
+      LC.pop(tl, f2, c.end(3) - 0.7);
+      // The answer: both triplets stamped in red.
+      const ans = LC.el('div', '', LC.$(S), '', { position: 'absolute', left: '0px', top: '1030px', width: '1080px', display: 'flex', justifyContent: 'center' });
+      ans.id = 'walk-answer';
+      const stamp = LC.el('div', 'lc-stamp', ans, '[[\u22121, \u22121, 2], [\u22121, 0, 1]]', { position: 'relative', fontSize: '44px' });
+      gsap.set(stamp, { opacity: 0 });
+      LC.out(tl, sum, c.end(3) - 0.5);
+      LC.stamp(tl, stamp, c.end(3) - 0.3);
+      window.__timelines['walk'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,48 @@
+<!-- Hook: five bars, prefix arrays cost space, two pointers need none, three ideas promised. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #hook-seal { position: absolute; right: 96px; top: 118px; }
+    #hook-moves { position: absolute; left: 0; top: 1010px; width: 1080px; display: flex; justify-content: center; gap: 44px; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-ground" class="lc-ground">
+      <div id="hook-stage" class="lc-stage">
+        <div id="hook-seal" class="lc-seal">雨</div>
+        <div id="hook-moves">
+          <div class="lc-chip" style="--c: #d9776a">I</div>
+          <div class="lc-chip" style="--c: #6fb0a2">II</div>
+          <div class="lc-chip" style="--c: #d7a03a">III</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('hook');
+      LC.backdrop('#hook-ground', 'paper');
+      const rw = LC.rain, S = '#hook-stage';
+      const B = rw.bars(S, 'hook-bars');
+
+      // "five bars": a ripple runs left to right (frame 0 already shows them).
+      B.bars.forEach((b, i) => {
+        const t = c.t(0) + 0.05 + i * 0.1;
+        tl.to([b, B.labelEls[i]], { y: -18, duration: 0.12, ease: 'power2.out' }, t);
+        tl.to([b, B.labelEls[i]], { y: 0, duration: 0.16, ease: 'power2.in' }, t + 0.12);
+      });
+
+      // "Prefix arrays ... O(n) space": the two extra arrays, one row each.
+      const lm = rw.plaque(S, 'hook-lm', 'left_max  [<em>2, 2, 4, 4, 4</em>]', 990, 540, 760);
+      const rm = rw.plaque(S, 'hook-rm', 'right_max [<em>4, 4, 4, 3, 3</em>]', 1100, 540, 760);
+      LC.pop(tl, lm, c.t(1) + 0.15);
+      LC.pop(tl, rm, c.t(1) + 0.6);
+
+      // "need none": the arrays are struck and leave; the three chapter colours are stamped.
+      LC.strike(tl, lm.code, c.t(2) + 0.1, { angle: -3 });
+      LC.strike(tl, rm.code, c.t(2) + 0.3, { angle: 3 });
+      LC.out(tl, [lm, rm], c.t(2) + 0.9);
+      tl.fromTo('#hook-moves .lc-chip', { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.24, ease: 'power4.out', stagger: 0.28 }, c.t(2) + 1.45);
+      window.__timelines['hook'] = tl;
+    })();
+  </script>
+</template>

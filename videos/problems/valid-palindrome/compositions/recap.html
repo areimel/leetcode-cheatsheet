@@ -1,0 +1,47 @@
+<!-- Recap: the three ideas with a small picture each, then time and space. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #recap-title { position: absolute; left: 108px; top: 300px; width: 720px; font-size: 76px; white-space: nowrap; }
+    #recap-seal { position: absolute; left: 850px; top: 334px; width: 120px; height: 120px; font-size: 80px; }
+    .recap-row { position: absolute; left: 108px; display: flex; align-items: center; gap: 30px; }
+    .recap-row p { font: 500 52px/1 var(--lc-serif); letter-spacing: 0.02em; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="recap" data-width="1080" data-height="1920">
+    <div id="recap-ground" class="lc-ground">
+      <div id="recap-stage" class="lc-stage">
+        <h1 id="recap-title" class="lc-title">O(n) time<br />O(1) space</h1>
+        <div id="recap-seal" class="lc-seal">鏡</div>
+        <div id="recap-r0" class="recap-row" style="top: 590px"><div class="lc-chip" style="--c: #d9776a">I</div><p>Mirror the ends</p></div>
+        <div id="recap-r1" class="recap-row" style="top: 770px"><div class="lc-chip" style="--c: #6fb0a2">II</div><p>Skip, then compare</p></div>
+        <div id="recap-r2" class="recap-row" style="top: 950px"><div class="lc-chip" style="--c: #d7a03a">III</div><p>Digits count</p></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('recap');
+      LC.backdrop('#recap-ground', 'paper');
+      LC.screen(tl, '#recap-ground', { from: 'left' });
+      const vp = LC.validPalindrome, S = '#recap-stage';
+      // A small row beside each name, marked to match its idea.
+      const mini = (id, y, o = {}) => LC.cells(S, { id, values: vp.CH, y, x: 700, size: 68, index: false, ...o });
+      const m = [mini('recap-m0', 600), mini('recap-m1', 780), mini('recap-m2', 960, { values: ['0', 'P'], x: 850 })];
+      LC.ink(tl, [m[0].cells[0], m[0].cells[4]], 0, { bg: LC.C.coral, fg: LC.C.ink, dur: 0.001 });
+      gsap.set([m[1].cells[1], m[1].cells[3]], { opacity: 0.35 });
+      gsap.set(m[2].cells[0], { backgroundColor: LC.C.ochre });
+      m.forEach((r, i) => {
+        tl.fromTo(`#recap-r${i}`, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: 'expo.out' }, c.t(i));
+        LC.pop(tl, r.all(), c.t(i) + 0.12, { stagger: 0.04 });
+      });
+
+      // "O of n time, O of one space": the line lands over the full row, the seal is pressed.
+      const B = LC.cells(S, { id: 'recap-row', values: vp.CH, y: 1130, size: 90, index: false });
+      gsap.set([B.cells[0], B.cells[2], B.cells[4]], { backgroundColor: LC.C.teal });
+      LC.blurIn(tl, '#recap-title', c.t(3), { dur: 0.3 });
+      LC.pop(tl, B.all(), c.t(3) + 0.5, { stagger: 0.07 });
+      LC.stamp(tl, '#recap-seal', c.end(3) - 0.25, { from: 16, to: 5 });
+      window.__timelines['recap'] = tl;
+    })();
+  </script>
+</template>

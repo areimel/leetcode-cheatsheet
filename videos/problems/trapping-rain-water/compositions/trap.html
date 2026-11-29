@@ -1,0 +1,42 @@
+<!-- III · Max First: adding water before updating the max gives minus 2; update first gives 0. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="trap" data-width="1080" data-height="1920">
+    <div id="trap-ground" class="lc-ground">
+      <div id="trap-stage" class="lc-stage">
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('trap');
+      LC.backdrop('#trap-ground', 'night');
+      LC.screen(tl, '#trap-ground', { from: 'right' });
+      const rw = LC.rain, S = '#trap-stage';
+      const B = rw.bars(S, 'trap-bars');
+      const [left, right] = rw.pointers(S, 'trap', B, 0, 4);
+      gsap.set([left, right], { opacity: 0 });
+      const lm = rw.plaque(S, 'trap-lm', 'left max <em>0</em>', 1045, 300, 400);
+      const bad = rw.plaque(S, 'trap-bad', '0 − 2 = <em>−2</em>', 1045, 760, 400);
+      const fix = rw.plaque(S, 'trap-fix', '2 − 2 = <em>0</em>', 1135, 540, 420);
+      fix.code.style.background = '#1f6f66';
+
+      // "add before updating": the pointers are placed on the first bar with the stale max 0.
+      LC.pop(tl, [left, right], c.t(0) + 0.1);
+      LC.pop(tl, lm, c.t(0) + 0.9);
+
+      // "0 minus 2 is minus 2": negative water, which is nonsense.
+      LC.ink(tl, B.bars[0], c.t(1) + 0.2, { bg: LC.C.red, fg: LC.C.paper });
+      LC.pop(tl, bad, c.t(1) + 1.0);
+
+      // "Update first": the wrong line is struck, the max becomes 2, the sum is 0.
+      LC.strike(tl, bad.code, c.t(2) + 0.1, { angle: -4 });
+      LC.ink(tl, B.bars[0], c.t(2) + 0.9, { bg: LC.C.ochre, fg: LC.C.ink });
+      LC.swap(tl, lm.code, 'left max <em>2</em>', c.t(2) + 0.9);
+      LC.pop(tl, fix, c.t(2) + 1.6);
+      window.__timelines['trap'] = tl;
+    })();
+  </script>
+</template>

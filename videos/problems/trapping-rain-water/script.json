@@ -1,0 +1,55 @@
+{
+	"slug": "trapping-rain-water",
+	"title": "Trapping Rain Water",
+	"seal": "雨",
+	"poster": 32,
+	"scenes": [
+		{
+			"id": "hook",
+			"lead": 0.5,
+			"lines": [
+				{ "text": "Rain falls on five bars. How much stays?", "after": 0.1 },
+				{ "text": "Prefix arrays work, but cost O(n) space.", "say": "Prefix arrays work, but cost O of n space.", "after": 0.1 },
+				{ "text": "Two pointers need none. Three ideas." }
+			]
+		},
+		{
+			"id": "limit",
+			"card": { "numeral": "I", "title": "The Limit", "sub": "Trapping Rain Water, idea one", "color": "#d9776a" },
+			"lines": [
+				{ "text": "Each bar holds its lower tall wall, minus itself.", "after": 0.1 },
+				{ "text": "The shorter side's running max is that limit.", "after": 0.2 }
+			],
+			"tail": 0.3
+		},
+		{
+			"id": "walk",
+			"card": { "numeral": "II", "title": "Five Bars, Water 5", "sub": "Trapping Rain Water, idea two", "color": "#6fb0a2" },
+			"lines": [
+				{ "text": "Left walks: the 2 adds 0, the 0 adds 2.", "say": "Left walks: the two adds zero, the zero adds two.", "after": 0.1 },
+				{ "text": "At the 4, left is taller, so right moves.", "say": "At the four, left is taller, so right moves.", "after": 0.1 },
+				{ "text": "Right's 3 adds 0, then the 0 adds 3.", "say": "Right's three adds zero, then the zero adds three.", "after": 0.1 },
+				{ "text": "Pointers meet. Total: 5.", "say": "Pointers meet. Total: five.", "after": 0.2 }
+			],
+			"tail": 0.3
+		},
+		{
+			"id": "trap",
+			"card": { "numeral": "III", "title": "Max First", "sub": "Trapping Rain Water, idea three", "color": "#d7a03a" },
+			"lines": [
+				{ "text": "Say we add before updating the max.", "after": 0.1 },
+				{ "text": "Left max is still 0: 0 minus 2 is minus 2.", "say": "Left max is still zero: zero minus two is minus two.", "after": 0.1 },
+				{ "text": "Update first: the max is 2, and it adds 0.", "say": "Update first: the max is two, and it adds zero.", "after": 0.2 }
+			],
+			"tail": 0.3
+		},
+		{
+			"id": "recap",
+			"lines": [
+				{ "text": "The lower wall.", "caption": false },
+				{ "text": "Move the shorter side.", "caption": false },
+				{ "text": "Max first, then water.", "caption": false }
+			]
+		}
+	]
+}

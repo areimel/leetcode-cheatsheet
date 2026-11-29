@@ -1,0 +1,64 @@
+<!-- II · Walk the Example: [2, 0, 4, 0, 3]. Left moves twice, right moves twice, total 5. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #walk-ans { left: 770px; top: 440px; font-size: 84px; padding: 4px 18px; }
+  </style>
+  <div id="root" data-composition-id="walk" data-width="1080" data-height="1920">
+    <div id="walk-ground" class="lc-ground">
+      <div id="walk-stage" class="lc-stage">
+        <div id="walk-ans" class="lc-stamp">5</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('walk');
+      LC.backdrop('#walk-ground', 'dusk');
+      LC.screen(tl, '#walk-ground', { from: 'down' });
+      const rw = LC.rain, S = '#walk-stage';
+      const B = rw.bars(S, 'walk-bars');
+      rw.ink(B, { coral: [0] });
+      const [left, right] = rw.pointers(S, 'walk', B, 0, 4);
+      const p1 = rw.pool(S, B, 'walk-p1', 1, 2), p3 = rw.pool(S, B, 'walk-p3', 3, 3);
+      const lm = rw.plaque(S, 'walk-lm', 'left max <em>2</em>', 1045, 300, 400);
+      const rm = rw.plaque(S, 'walk-rm', 'right max <em>0</em>', 1045, 780, 440);
+      const wt = rw.plaque(S, 'walk-wt', 'water <em>0</em>', 1135, 540, 560);
+      const fade = (i, t) => tl.to([B.bars[i], B.labelEls[i]], { opacity: 0.35, duration: 0.25 }, t);
+      const paper = { bg: LC.C.paper, fg: LC.C.ink }, coral = { bg: LC.C.coral, fg: LC.C.ink };
+
+      // "Left walks": max 2 is set, the 2 adds 0, then left steps to the 0, which holds 2.
+      [lm, rm, wt].forEach((p, k) => LC.pop(tl, p, c.t(0) + 0.1 + k * 0.2));
+      LC.hop(tl, left, B.tx(1), c.t(0) + 1.6);
+      fade(0, c.t(0) + 1.7);
+      LC.ink(tl, B.bars[1], c.t(0) + 1.9, coral);
+      rw.fill(tl, p1, c.t(0) + 2.0);
+      LC.swap(tl, wt.code, 'water <em>2</em>', c.t(0) + 2.3);
+
+      // End of line 1: left steps on to the 4 (index 2) so it is already there when "At the 4" is spoken.
+      LC.hop(tl, left, B.tx(2), c.t(0) + 2.75);
+      fade(1, c.t(0) + 2.85);
+      LC.ink(tl, B.bars[2], c.t(0) + 3.0, coral);
+
+      // "At the 4, left is taller": the 3 is inked for comparison, the plaque reads it.
+      LC.ink(tl, B.bars[4], c.t(1) + 0.2, { bg: LC.C.ochre, fg: LC.C.ink });
+      LC.swap(tl, wt.code, '<em>4</em> ≥ 3: right moves', c.t(1) + 0.5);
+
+      // "Right's 3 adds 0, then the 0 adds 3": right max 3, then right steps to the 0.
+      LC.swap(tl, rm.code, 'right max <em>3</em>', c.t(2) + 0.1);
+      LC.swap(tl, wt.code, 'water <em>2</em>', c.t(2) + 0.1);
+      LC.hop(tl, right, B.tx(3), c.t(2) + 1.3);
+      fade(4, c.t(2) + 1.4);
+      LC.ink(tl, B.bars[3], c.t(2) + 1.6, coral);
+      rw.fill(tl, p3, c.t(2) + 1.7);
+      LC.swap(tl, wt.code, 'water <em>5</em>', c.t(2) + 2.0);
+
+      // "Pointers meet. Total 5": right steps onto left, the answer is stamped.
+      LC.hop(tl, right, B.tx(2), c.t(3) + 0.1);
+      fade(3, c.t(3) + 0.2);
+      LC.out(tl, [lm, rm], c.t(3) + 0.3);
+      LC.stamp(tl, '#walk-ans', c.t(3) + 0.9, { from: -12, to: -6 });
+      window.__timelines['walk'] = tl;
+    })();
+  </script>
+</template>

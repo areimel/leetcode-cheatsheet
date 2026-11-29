@@ -1,0 +1,45 @@
+<!-- Hook: the six numbers, brute force over triples, sorting, the promise. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #hook-seal { position: absolute; right: 96px; top: 118px; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-ground" class="lc-ground">
+      <div id="hook-stage" class="lc-stage">
+        <div id="hook-seal" class="lc-seal">零</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('hook');
+      LC.backdrop('#hook-ground', 'paper');
+      const ts = LC.threeSum, S = '#hook-stage';
+      const R = ts.row(S, 'hook-row', ts.U);
+
+      // "sums to zero": one triplet lights up, its sum is shown.
+      const sum = ts.plaque(S, 'hook-sum', ts.sum(-1, 0, 1));
+      [0, 1, 2].forEach((i) => ts.ink(tl, R, i, c.t(0) + 0.9, LC.C.teal));
+      LC.pop(tl, sum, c.t(0) + 1.2);
+      [0, 1, 2].forEach((i) => LC.ink(tl, R.cells[i], c.t(1) - 0.15, { bg: LC.C.paper, fg: LC.C.ink }));
+      LC.out(tl, sum, c.t(1) - 0.15);
+
+      // "every triple": triples flick past, then the cost is named.
+      [[0, 1, 3], [0, 2, 4], [1, 3, 5], [2, 4, 5]].forEach((tr, k) => {
+        const t = c.t(1) + 0.1 + k * 0.45;
+        tr.forEach((i) => { LC.ink(tl, R.cells[i], t, { bg: LC.C.coral, fg: LC.C.ink, dur: 0.12 }); LC.ink(tl, R.cells[i], t + 0.36, { bg: LC.C.paper, fg: LC.C.ink, dur: 0.12 }); });
+      });
+      const cost = ts.plaque(S, 'hook-cost', 'every triple: <em>O(n³)</em>');
+      LC.pop(tl, cost, c.t(1) + 1.9);
+      LC.strike(tl, cost.code, c.end(1) - 0.3, { angle: -4 });
+      LC.out(tl, cost, c.t(2) - 0.1);
+
+      // "Sort": every cell takes its sorted value.
+      ts.V.forEach((v, i) => LC.setCell(tl, R, i, ts.f(v), c.t(2) + 0.2 + i * 0.09));
+      // "fix one": the first cell is lavender, the row of three chips is not needed.
+      ts.ink(tl, R, 0, c.t(2) + 1.6, LC.C.lavender);
+      window.__timelines['hook'] = tl;
+    })();
+  </script>
+</template>

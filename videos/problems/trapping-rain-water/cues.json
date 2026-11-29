@@ -1,0 +1,205 @@
+{
+	"total": 53.995,
+	"scenes": {
+		"hook": {
+			"start": 0,
+			"duration": 10.918,
+			"lines": [
+				{
+					"text": "Rain falls on five bars. How much stays?",
+					"start": 0.5,
+					"end": 3.472
+				},
+				{
+					"text": "Prefix arrays work, but cost O(n) space.",
+					"start": 3.922,
+					"end": 7.103
+				},
+				{
+					"text": "Two pointers need none. Three ideas.",
+					"start": 7.553,
+					"end": 10.218
+				}
+			]
+		},
+		"limit": {
+			"start": 10.918,
+			"duration": 8.025,
+			"lines": [
+				{
+					"text": "Each bar holds its lower tall wall, minus itself.",
+					"start": 0.9,
+					"end": 4.316
+				},
+				{
+					"text": "The shorter side's running max is that limit.",
+					"start": 4.766,
+					"end": 7.525
+				}
+			]
+		},
+		"walk": {
+			"start": 18.944,
+			"duration": 14.632,
+			"lines": [
+				{
+					"text": "Left walks: the 2 adds 0, the 0 adds 2.",
+					"start": 0.9,
+					"end": 4.401
+				},
+				{
+					"text": "At the 4, left is taller, so right moves.",
+					"start": 4.851,
+					"end": 7.889
+				},
+				{
+					"text": "Right's 3 adds 0, then the 0 adds 3.",
+					"start": 8.339,
+					"end": 11.484
+				},
+				{
+					"text": "Pointers meet. Total: 5.",
+					"start": 11.934,
+					"end": 14.132
+				}
+			]
+		},
+		"trap": {
+			"start": 33.575,
+			"duration": 12.189,
+			"lines": [
+				{
+					"text": "Say we add before updating the max.",
+					"start": 0.9,
+					"end": 3.363
+				},
+				{
+					"text": "Left max is still 0: 0 minus 2 is minus 2.",
+					"start": 3.813,
+					"end": 7.959
+				},
+				{
+					"text": "Update first: the max is 2, and it adds 0.",
+					"start": 8.409,
+					"end": 11.689
+				}
+			]
+		},
+		"recap": {
+			"start": 45.764,
+			"duration": 6.631,
+			"lines": [
+				{
+					"text": "The lower wall.",
+					"start": 0.9,
+					"end": 1.923
+				},
+				{
+					"text": "Move the shorter side.",
+					"start": 2.273,
+					"end": 3.739
+				},
+				{
+					"text": "Max first, then water.",
+					"start": 4.089,
+					"end": 5.931
+				}
+			]
+		}
+	},
+	"lines": [
+		{
+			"text": "Rain falls on five bars. How much stays?",
+			"start": 0.5,
+			"end": 3.472,
+			"scene": "hook"
+		},
+		{
+			"text": "Prefix arrays work, but cost O(n) space.",
+			"start": 3.922,
+			"end": 7.103,
+			"scene": "hook"
+		},
+		{
+			"text": "Two pointers need none. Three ideas.",
+			"start": 7.553,
+			"end": 10.218,
+			"scene": "hook"
+		},
+		{
+			"text": "Each bar holds its lower tall wall, minus itself.",
+			"start": 11.818,
+			"end": 15.234,
+			"scene": "limit"
+		},
+		{
+			"text": "The shorter side's running max is that limit.",
+			"start": 15.684,
+			"end": 18.444,
+			"scene": "limit"
+		},
+		{
+			"text": "Left walks: the 2 adds 0, the 0 adds 2.",
+			"start": 19.844,
+			"end": 23.345,
+			"scene": "walk"
+		},
+		{
+			"text": "At the 4, left is taller, so right moves.",
+			"start": 23.795,
+			"end": 26.833,
+			"scene": "walk"
+		},
+		{
+			"text": "Right's 3 adds 0, then the 0 adds 3.",
+			"start": 27.283,
+			"end": 30.428,
+			"scene": "walk"
+		},
+		{
+			"text": "Pointers meet. Total: 5.",
+			"start": 30.878,
+			"end": 33.075,
+			"scene": "walk"
+		},
+		{
+			"text": "Say we add before updating the max.",
+			"start": 34.475,
+			"end": 36.939,
+			"scene": "trap"
+		},
+		{
+			"text": "Left max is still 0: 0 minus 2 is minus 2.",
+			"start": 37.389,
+			"end": 41.534,
+			"scene": "trap"
+		},
+		{
+			"text": "Update first: the max is 2, and it adds 0.",
+			"start": 41.984,
+			"end": 45.264,
+			"scene": "trap"
+		},
+		{
+			"text": "The lower wall.",
+			"start": 46.664,
+			"end": 47.687,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Move the shorter side.",
+			"start": 48.037,
+			"end": 49.503,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Max first, then water.",
+			"start": 49.853,
+			"end": 51.695,
+			"scene": "recap",
+			"caption": false
+		}
+	]
+}

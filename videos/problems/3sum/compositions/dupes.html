@@ -1,0 +1,52 @@
+<!-- III · Skip repeats: the next i equals the last one, so it is skipped. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="dupes" data-width="1080" data-height="1920">
+    <div id="dupes-ground" class="lc-ground">
+      <div id="dupes-stage" class="lc-stage"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('dupes');
+      LC.backdrop('#dupes-ground', 'night');
+      LC.screen(tl, '#dupes-ground', { from: 'down' });
+      const ts = LC.threeSum, S = '#dupes-stage';
+      const R = ts.row(S, 'dupes-row');
+      // Start: the first i = -1 already done (cell 1), two triplets recorded, cell 0 spent.
+      ts.ink(tl, R, 1, 0.01, LC.C.lavender);
+      gsap.set(R.cells[0], { opacity: 0.35 });
+      const [i, left, right] = ts.pointers(S, 'dupes', R, 1, 3, 5);
+      gsap.set([left, right], { opacity: 0 });
+      const f1 = ts.found(S, 'dupes-f1', [-1, -1, 2], 415), f2 = ts.found(S, 'dupes-f2', [-1, 0, 1], 485), f3 = ts.found(S, 'dupes-f3', [-1, 0, 1], 555);
+      gsap.set([f1, f2], { opacity: 1 });
+      const sum = ts.plaque(S, 'dupes-sum', 'same as before: <em>skip</em>');
+
+      // "Next i is minus 1 again": i hops to cell 2, which matches the one before.
+      LC.hop(tl, i, R.tx(2), c.t(0) + 0.3, { height: -46 });
+      ts.ink(tl, R, 2, c.t(0) + 0.7, LC.C.ochre);
+      LC.pop(tl, sum, c.t(0) + 1.3);
+
+      // "Without a skip": the scan runs and finds [-1, 0, 1] again.
+      LC.out(tl, sum, c.t(1) + 0.05);
+      LC.pop(tl, left, c.t(1) + 0.15); LC.pop(tl, right, c.t(1) + 0.3);
+      LC.swap(tl, sum.code, ts.sum(-1, 0, 2), c.t(1) + 0.4);
+      LC.swap(tl, sum.code, ts.sum(-1, 0, 1), c.t(1) + 1.2);
+      LC.pop(tl, sum, c.t(1) + 0.4);
+      LC.hop(tl, right, R.tx(4), c.t(1) + 0.9, { height: -46 });
+      [3, 4].forEach((k) => ts.ink(tl, R, k, c.t(1) + 1.5, LC.C.teal));
+      LC.pop(tl, f3, c.t(1) + 2.1);
+
+      // "Compare with the previous i, then skip": arc back to cell 1, then the duplicate is struck.
+      LC.out(tl, [left, right, sum], c.t(2) - 0.05);
+      const arc = LC.arc(S, { id: 'dupes-arc', from: { x: R.cx(2), y: 724 }, to: { x: R.cx(1) + 10, y: 724 }, height: 60, color: LC.C.ochre });
+      LC.arcDraw(tl, arc, c.t(2) + 0.1, { dur: 0.45 });
+      LC.strike(tl, f3.firstChild, c.t(2) + 0.9, { angle: -4 });
+      tl.to(f3, { opacity: 0.35, duration: 0.3 }, c.t(2) + 1.3);
+      LC.strike(tl, R.cells[2], c.t(2) + 1.5, { angle: -20 });
+      window.__timelines['dupes'] = tl;
+    })();
+  </script>
+</template>

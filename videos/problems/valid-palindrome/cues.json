@@ -1,0 +1,217 @@
+{
+	"total": 54.263,
+	"scenes": {
+		"hook": {
+			"start": 0,
+			"duration": 14.155,
+			"lines": [
+				{
+					"text": "Does this string read the same both ways?",
+					"start": 0.5,
+					"end": 3.199
+				},
+				{
+					"text": "Ignore case, spaces and punctuation.",
+					"start": 3.649,
+					"end": 6.502
+				},
+				{
+					"text": "Brute force builds a clean reversed copy.",
+					"start": 6.952,
+					"end": 9.741
+				},
+				{
+					"text": "That costs O(n) space. Pointers need none.",
+					"start": 10.191,
+					"end": 13.455
+				}
+			]
+		},
+		"mirror": {
+			"start": 14.155,
+			"duration": 7.604,
+			"lines": [
+				{
+					"text": "A palindrome matches at mirrored positions.",
+					"start": 0.9,
+					"end": 4.014
+				},
+				{
+					"text": "So compare the two ends, then move inward.",
+					"start": 4.464,
+					"end": 7.204
+				}
+			]
+		},
+		"walk": {
+			"start": 21.76,
+			"duration": 11.58,
+			"lines": [
+				{
+					"text": "Left on A, right on a. Same letter, ignoring case.",
+					"start": 0.9,
+					"end": 4.6
+				},
+				{
+					"text": "Step in. A space and a comma both skip.",
+					"start": 5.05,
+					"end": 7.942
+				},
+				{
+					"text": "Both land on b. Pointers meet: true.",
+					"start": 8.392,
+					"end": 11.18
+				}
+			]
+		},
+		"trap": {
+			"start": 33.34,
+			"duration": 10.101,
+			"lines": [
+				{
+					"text": "Now zero P. Digits count as characters.",
+					"start": 0.9,
+					"end": 4.064
+				},
+				{
+					"text": "Skipping the zero wrongly says true.",
+					"start": 4.514,
+					"end": 7.084
+				},
+				{
+					"text": "Zero and p differ: false.",
+					"start": 7.534,
+					"end": 9.701
+				}
+			]
+		},
+		"recap": {
+			"start": 43.441,
+			"duration": 9.223,
+			"lines": [
+				{
+					"text": "Mirror the ends.",
+					"start": 0.9,
+					"end": 2.028
+				},
+				{
+					"text": "Skip, then compare.",
+					"start": 2.478,
+					"end": 3.987
+				},
+				{
+					"text": "Digits count.",
+					"start": 4.437,
+					"end": 5.517
+				},
+				{
+					"text": "O(n) time, O(1) space.",
+					"start": 5.967,
+					"end": 8.523
+				}
+			]
+		}
+	},
+	"lines": [
+		{
+			"text": "Does this string read the same both ways?",
+			"start": 0.5,
+			"end": 3.199,
+			"scene": "hook"
+		},
+		{
+			"text": "Ignore case, spaces and punctuation.",
+			"start": 3.649,
+			"end": 6.502,
+			"scene": "hook"
+		},
+		{
+			"text": "Brute force builds a clean reversed copy.",
+			"start": 6.952,
+			"end": 9.741,
+			"scene": "hook"
+		},
+		{
+			"text": "That costs O(n) space. Pointers need none.",
+			"start": 10.191,
+			"end": 13.455,
+			"scene": "hook"
+		},
+		{
+			"text": "A palindrome matches at mirrored positions.",
+			"start": 15.055,
+			"end": 18.169,
+			"scene": "mirror"
+		},
+		{
+			"text": "So compare the two ends, then move inward.",
+			"start": 18.619,
+			"end": 21.36,
+			"scene": "mirror"
+		},
+		{
+			"text": "Left on A, right on a. Same letter, ignoring case.",
+			"start": 22.66,
+			"end": 26.359,
+			"scene": "walk"
+		},
+		{
+			"text": "Step in. A space and a comma both skip.",
+			"start": 26.809,
+			"end": 29.701,
+			"scene": "walk"
+		},
+		{
+			"text": "Both land on b. Pointers meet: true.",
+			"start": 30.151,
+			"end": 32.94,
+			"scene": "walk"
+		},
+		{
+			"text": "Now zero P. Digits count as characters.",
+			"start": 34.24,
+			"end": 37.404,
+			"scene": "trap"
+		},
+		{
+			"text": "Skipping the zero wrongly says true.",
+			"start": 37.854,
+			"end": 40.424,
+			"scene": "trap"
+		},
+		{
+			"text": "Zero and p differ: false.",
+			"start": 40.874,
+			"end": 43.041,
+			"scene": "trap"
+		},
+		{
+			"text": "Mirror the ends.",
+			"start": 44.341,
+			"end": 45.469,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Skip, then compare.",
+			"start": 45.919,
+			"end": 47.427,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Digits count.",
+			"start": 47.877,
+			"end": 48.957,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "O(n) time, O(1) space.",
+			"start": 49.407,
+			"end": 51.963,
+			"scene": "recap",
+			"caption": false
+		}
+	]
+}

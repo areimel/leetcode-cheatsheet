@@ -1,0 +1,41 @@
+<!-- I · Start Widest: tags on both ends, moving inward shrinks the gap, so move the shorter wall. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="widest" data-width="1080" data-height="1920">
+    <div id="widest-ground" class="lc-ground">
+      <div id="widest-stage" class="lc-stage"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('widest');
+      LC.backdrop('#widest-ground', 'dawn');
+      LC.screen(tl, '#widest-ground', { from: 'up' });
+      const cw = LC.containerWater, S = '#widest-stage';
+      const B = cw.walls(S, 'widest-walls'), water = LC.water(S, B, { id: 'widest-water' });
+      const [left, right] = cw.pointers(S, 'widest', B, 0, 6);
+      const gap = cw.plaque(S, 'widest-gap', 'gap <em>6</em>');
+
+      // "the two ends, the widest pair": a tag on each end wall, both inked coral, water between.
+      cw.openEnds(tl, B, [left, right], water, 0, 6, c.t(0), 1.3);
+
+      // "Moving inward only shrinks the gap": right steps in twice, the gap and the water shrink.
+      LC.pop(tl, gap, c.t(1) + 0.05);
+      LC.hop(tl, right, B.tx(5), c.t(1) + 0.6, { dur: 0.4, height: -30 });
+      LC.waterTo(tl, water, 0, 5, c.t(1) + 0.7, { dur: 0.35 });
+      LC.swap(tl, gap.code, 'gap <em>5</em>', c.t(1) + 0.8);
+      LC.hop(tl, right, B.tx(4), c.t(1) + 1.4, { dur: 0.4, height: -30 });
+      LC.waterTo(tl, water, 0, 4, c.t(1) + 1.5, { dur: 0.35 });
+      LC.swap(tl, gap.code, 'gap <em>4</em>', c.t(1) + 1.6);
+
+      // "only the shorter wall is worth moving": the 1 turns red and left steps in.
+      LC.ink(tl, B.bars[0], c.t(2) + 0.15, { bg: LC.C.red, fg: LC.C.paper });
+      LC.swap(tl, gap.code, 'move the <em>shorter</em>', c.t(2) + 0.2);
+      LC.hop(tl, left, B.tx(1), c.t(2) + 1.0, { dur: 0.42 });
+      cw.dim(tl, B, 0, c.t(2) + 1.2);
+      window.__timelines['widest'] = tl;
+    })();
+  </script>
+</template>
