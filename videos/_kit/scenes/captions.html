@@ -1,0 +1,28 @@
+<!-- Caption plaques (kit template). The build writes one group per narration line; times come from the cues. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .lc-cap { position: absolute; left: 0; top: 1236px; width: 1080px; display: flex; justify-content: center; opacity: 0; }
+    .lc-cap > div { display: flex; align-items: center; gap: 20px; max-width: 900px; padding: 16px 34px 20px 26px; }
+    .lc-cap p { font: 500 46px/1.18 var(--lc-serif); text-align: center; }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+{{groups}}
+  </div>
+  <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true }), lines = LC.cues.lines;
+        lines.forEach((line, i) => {
+          const g = `#cap-${i}`, next = lines[i + 1];
+          if (!document.querySelector(g)) return; // a line with "caption": false in script.json
+          const start = Math.max(0.1, line.start - 0.08);
+          const end = Math.min(line.end + 0.3, next ? next.start - 0.12 : line.end + 0.3);
+          tl.set(g, { visibility: 'visible' }, start);
+          tl.fromTo(g, { opacity: 0 }, { opacity: 1, duration: 0.16, ease: 'power2.out' }, start);
+          tl.to(g, { opacity: 0, duration: 0.12, ease: 'power2.in' }, end - 0.12);
+          tl.set(g, { opacity: 0, visibility: 'hidden' }, end);
+        });
+        window.__timelines['captions'] = tl;
+      })();
+  </script>
+</template>

@@ -1,0 +1,33 @@
+<!-- Chapter card (kit template). The build writes one per scene that has a "card" in script.json. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #{{id}}-row { position: absolute; left: 0; top: 118px; width: 1080px; display: flex; justify-content: center; align-items: center; gap: 22px; }
+    #{{id}}-band { display: flex; align-items: stretch; }
+    #{{id}}-num { width: 96px; border: 3px solid var(--lc-ink); border-right: 0; background: {{color}}; display: flex; align-items: center; justify-content: center; font: 600 50px/1 var(--lc-serif); color: var(--lc-ink); }
+    #{{id}}-text { padding: 12px 40px 16px; text-align: center; }
+    #{{id}}-title { font: 500 62px/1.05 var(--lc-serif); letter-spacing: 0.09em; white-space: nowrap; }
+    #{{id}}-sub { font: 400 30px/1.1 var(--lc-serif); letter-spacing: 0.04em; margin-top: 4px; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="{{id}}" data-width="1080" data-height="1920">
+    <div id="{{id}}-row" class="clip" data-start="0" data-duration="{{duration}}">
+      <div id="{{id}}-band">
+        <div id="{{id}}-num">{{numeral}}</div>
+        <div id="{{id}}-text" class="lc-plaque">
+          <div id="{{id}}-title">{{title}}</div>
+          <div id="{{id}}-sub">{{sub}}</div>
+        </div>
+      </div>
+      <div id="{{id}}-seal" class="lc-seal lc-seal--small" style="width:58px;height:58px;font-size:38px">{{seal}}</div>
+    </div>
+  </div>
+  <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true }), id = '{{id}}', end = {{duration}};
+        tl.fromTo(`#${id}-band`, { opacity: 0, clipPath: 'inset(0% 50% 0% 50%)' }, { opacity: 1, clipPath: 'inset(-20% -5% -30% -5%)', duration: 0.45, ease: 'power3.out' }, 0.5);
+        LC.stamp(tl, `#${id}-seal`, 0.85, { from: 14, to: 4 });
+        LC.out(tl, [`#${id}-band`, `#${id}-seal`], end - 0.3, { dur: 0.2 });
+        window.__timelines[id] = tl;
+      })();
+  </script>
+</template>
