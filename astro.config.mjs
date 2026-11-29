@@ -5,6 +5,7 @@ import { PATTERNS } from './src/lib/patterns.mjs';
 
 // https://astro.build/config
 export default defineConfig({
+	site: 'https://leetcode.alecreimel.com',
 	integrations: [
 		starlight({
 			title: 'LeetCode Cheatsheet',

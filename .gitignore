@@ -34,4 +34,6 @@ videos/*/.render/
 videos/*/.hyperframes/
 videos/*/hyperframes.json
 videos/*/meta.json
+videos/*/.thumbnails/
+videos/*/.waveform-cache/
 !videos/_kit/hyperframes.json
