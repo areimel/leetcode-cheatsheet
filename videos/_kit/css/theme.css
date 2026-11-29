@@ -28,7 +28,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 
 /* Paper fibre over everything in a ground (last child, multiply). */
 .lc-fibre {
-  position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; opacity: 0.9;
+  position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; opacity: 0.55;
   background: url('../assets/kit/paper.png') 0 0 / 1080px 1920px;
 }
 .lc-scenery { position: absolute; inset: 0; width: 1080px; height: 1920px; }

@@ -53,7 +53,7 @@ export function voice(slug) {
 	mkdirSync(assets, { recursive: true });
 	const inputs = takes.flatMap((k) => ['-i', k.file]);
 	const delays = takes.map((k, i) => `[${i}:a]adelay=${Math.round(k.at * 1000)}:all=1[a${i}]`).join(';');
-	const mix = `${takes.map((_, i) => `[a${i}]`).join('')}amix=inputs=${takes.length}:normalize=0,apad=whole_dur=${cues.total},loudnorm=I=-16:TP=-1.5:LRA=11[out]`;
+	const mix = `${takes.map((_, i) => `[a${i}]`).join('')}amix=inputs=${takes.length}:normalize=0,apad=whole_dur=${cues.total},loudnorm=I=-18:TP=-1.5:LRA=11[out]`;
 	ff([...inputs, '-filter_complex', `${delays};${mix}`, '-map', '[out]', '-ar', '48000', '-c:a', 'libmp3lame', '-q:a', '2', join(assets, 'narration.mp3')]);
 	writeFileSync(join(projectDir(slug), 'cues.json'), JSON.stringify(cues, null, '\t') + '\n');
 
