@@ -1,0 +1,16 @@
+{
+	"slug": "CHANGE-ME",
+	"title": "Pattern or Problem Name",
+	"seal": "鎖",
+	"poster": 6,
+	"scenes": [
+		{
+			"id": "hook",
+			"lead": 0.5,
+			"lines": [
+				{ "text": "One short spoken line, ten words at most.", "after": 0.3 },
+				{ "text": "Each line is one caption and one cue for the picture." }
+			]
+		}
+	]
+}

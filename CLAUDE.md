@@ -166,3 +166,20 @@ onChange(cb: () => void): void            // same-tab changes and other-tab stor
   blocks you, say so in your report.
 - Report back: files written, the pasted output of the checks you ran, and anything you
   were unsure about. Say plainly if something failed or was skipped.
+
+## Video explainers (`videos/`)
+
+Each pattern overview (and later each problem) gets a ~45 s vertical explainer built with
+Hyperframes. **Read `videos/_kit/KIT.md` before touching a video.** Reference video:
+`videos/linked-list/`. Design: `docs/superpowers/specs/2026-11-28-video-explainers-design.md`.
+
+- `videos/_kit/` is the only place for theme, shared scenes and helpers. `videos/<slug>/`
+  holds just `script.json`, `cues.json`, `assets/narration.mp3` and 4-6 scene files.
+- `<slug>` is the pattern slug (`linked-list`) or problem slug (`two-sum`).
+- `npm run video -- <new|voice|build|check|snap|preview|render> <slug>`. A video is not done
+  until `check` prints `0 errors` and the snapshots have been looked at.
+- `render` writes `public/videos/<slug>.mp4` + `.jpg`; `VideoExplainer.astro` (mounted in
+  `PageTitle.astro`) shows it on the matching page automatically. No per-page edits.
+- Every claim on screen or in narration must come from that page's article.
+- Subagents: stay in your `videos/<slug>/` folder, never edit `videos/_kit/`, never run
+  `render` (the lead renders, a few at a time).

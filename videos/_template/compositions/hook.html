@@ -1,0 +1,22 @@
+<!-- One scene = one file. Rename every "hook" to your scene id (file name, ids, LC.scene, __timelines key). -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-ground" class="lc-ground">
+      <div id="hook-stage" class="lc-stage"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('hook');
+      LC.backdrop('#hook-ground', 'paper'); // paper | night | dawn | dusk
+      // Every scene after the first starts with: LC.screen(tl, '#hook-ground', { from: 'right' });
+      const list = LC.list('#hook-stage', { id: 'hook-list', values: [1, 2, 3], y: 740 });
+      LC.draw(tl, list.arrows, 0.05, { stagger: 0.08 }); // frame 0 must not be empty
+      LC.ink(tl, list.nodes[1], c.t(1)); // c.t(i) = when narration line i starts, in scene time
+      window.__timelines['hook'] = tl;
+    })();
+  </script>
+</template>
