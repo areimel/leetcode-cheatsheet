@@ -1,0 +1,56 @@
+<!-- II · Two Looks: mid 2 holds 3, 3 < 9 so lo = mid + 1, mid 4 holds 9, return 4. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #walk-cmp { position: absolute; left: 600px; top: 520px; padding: 6px 22px 10px; font-size: 44px; font-weight: 600; }
+    #walk-ret { left: 330px; top: 1060px; }
+  </style>
+  <div id="root" data-composition-id="walk" data-width="1080" data-height="1920">
+    <div id="walk-ground" class="lc-ground">
+      <div id="walk-stage" class="lc-stage">
+        <div id="walk-cmp" class="lc-plaque">3 &lt; 9</div>
+        <div id="walk-ret" class="lc-stamp">return 4</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('walk'), S = '#walk-stage';
+      LC.backdrop('#walk-ground', 'dusk');
+      LC.screen(tl, '#walk-ground', { from: 'left' });
+      const row = LC.bsp.nums(S, 'walk');
+      LC.bsp.target(S, 'walk');
+      const { lo, hi, mid } = LC.bsp.tags(S, 'walk', row, { lo: 0, hi: 5, mid: 2 });
+      const W = LC.window(S, row, { id: 'walk-win', from: 0, to: 5, color: LC.C.sky });
+      gsap.set(W.el, { opacity: 1 });
+      const code0 = LC.bsp.code(S, 'walk-c0', 960, 'mid = 0 + (5 - 0) // 2 = <em>2</em>');
+      const code1 = LC.bsp.code(S, 'walk-c1', 960, 'lo = mid <em>+ 1</em>');
+      const code2 = LC.bsp.code(S, 'walk-c2', 960, 'mid = 3 + (5 - 3) // 2 = <em>4</em>');
+      LC.hide(['#walk-cmp', '#walk-ret', mid]);
+      const span = LC.el('div', '', LC.$(S), '', { position: 'absolute', left: row.lx(0) + 'px', top: row.y + 'px',
+        width: row.lx(2) + row.size - row.lx(0) + 'px', height: row.size + 'px' });
+
+      // 1. "The middle is index 2": mid drops on cell 2, the formula lands.
+      LC.pop(tl, mid, c.t(0) + 0.5);
+      LC.pop(tl, code0, c.t(0) + 1.3);
+
+      // 2. "3 < 9, so lo becomes mid plus 1": compare, strike and dim cells 0-2, lo hops to 3, frame follows.
+      LC.out(tl, code0, c.t(1) - 0.1);
+      LC.pop(tl, '#walk-cmp', c.t(1) + 0.1);
+      LC.strike(tl, span, c.t(1) + 0.8, { angle: -4, dur: 0.35 });
+      tl.to(row.cells.slice(0, 3), { opacity: 0.35, duration: 0.3 }, c.t(1) + 1.15);
+      LC.out(tl, '#walk-cmp', c.t(1) + 1.6);
+      LC.hop(tl, lo, row.tx(3), c.t(1) + 2.0, { height: -50 });
+      LC.windowTo(tl, W, 3, 5, c.t(1) + 2.0, { dur: 0.5 });
+      LC.pop(tl, code1, c.t(1) + 2.6);
+
+      // 3. "New middle, index 4, holds 9. Return 4.": mid hops to 4, cell inks green, answer stamped.
+      LC.out(tl, code1, c.t(2) - 0.05);
+      LC.pop(tl, code2, c.t(2) + 0.1);
+      LC.hop(tl, mid, row.tx(4), c.t(2) + 0.6, { height: 60 });
+      LC.ink(tl, row.cells[4], c.t(2) + 1.1, { bg: LC.C.green, fg: LC.C.ink });
+      LC.stamp(tl, '#walk-ret', c.end(2) - 0.6);
+      window.__timelines['walk'] = tl;
+    })();
+  </script>
+</template>

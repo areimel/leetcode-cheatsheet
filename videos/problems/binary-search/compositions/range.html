@@ -1,0 +1,37 @@
+<!-- I · Half Is Ruled Out: the range [lo, hi] where 9 could be; the middle rules out one side. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .range-side { position: absolute; top: 1020px; padding: 8px 24px 12px; font-size: 40px; font-weight: 600; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="range" data-width="1080" data-height="1920">
+    <div id="range-ground" class="lc-ground">
+      <div id="range-stage" class="lc-stage">
+        <div id="range-s0" class="lc-plaque range-side" style="left: 90px">smaller: drop left</div>
+        <div id="range-s1" class="lc-plaque range-side" style="left: 600px">larger: drop right</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('range'), S = '#range-stage';
+      LC.backdrop('#range-ground', 'dawn');
+      LC.screen(tl, '#range-ground', { from: 'right' });
+      const row = LC.bsp.nums(S, 'range');
+      LC.bsp.target(S, 'range');
+      const { lo, hi } = LC.bsp.tags(S, 'range', row, { lo: 0, hi: 5 });
+      const W = LC.window(S, row, { id: 'range-win', from: 0, to: 5, color: LC.C.sky });
+      LC.hide(['#range-s0', '#range-s1', lo, hi]);
+
+      // 1. "Keep a range": lo and hi drop on the ends, then the frame is drawn around 0-5.
+      LC.pop(tl, lo, c.t(0) + 1.0);
+      LC.pop(tl, hi, c.t(0) + 1.5);
+      LC.show(tl, W.el, c.t(0) + 2.1);
+
+      // 2. "The middle rules out a whole side": the two cases print, one after the other.
+      LC.pop(tl, '#range-s0', c.t(1) + 0.4);
+      LC.pop(tl, '#range-s1', c.t(1) + 1.2);
+      window.__timelines['range'] = tl;
+    })();
+  </script>
+</template>

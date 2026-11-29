@@ -1,0 +1,52 @@
+<!-- Recap: three ideas named with a small picture each, then time and space. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .recap-row { position: absolute; left: 100px; font: 600 54px/1 var(--lc-serif); letter-spacing: 0.02em; white-space: nowrap; color: var(--lc-ink); }
+    #recap-line { position: absolute; left: 100px; top: 1140px; font: 500 56px/1 var(--lc-serif); white-space: nowrap; color: var(--lc-ink); }
+    #recap-seal { position: absolute; left: 880px; top: 1110px; width: 100px; height: 100px; font-size: 66px; }
+    .recap-mini { position: absolute; left: 640px; font-size: 38px; }
+  </style>
+  <div id="root" data-composition-id="recap" data-width="1080" data-height="1920">
+    <div id="recap-ground" class="lc-ground">
+      <div id="recap-stage" class="lc-stage">
+        <div id="recap-r0" class="recap-row" style="top: 500px">One half is sorted.</div>
+        <div id="recap-r1" class="recap-row" style="top: 690px">Check its range.</div>
+        <div id="recap-r2" class="recap-row" style="top: 880px">Use less-or-equal.</div>
+        <div id="recap-m1" class="lc-code recap-mini" style="top: 676px; border: 5px solid var(--lc-teal)">0 &le; 0 &lt; 1</div>
+        <div id="recap-m2" class="lc-code recap-mini" style="top: 866px">lo &le; mid</div>
+        <div id="recap-line">O(log n) time, O(1) space.</div>
+        <div id="recap-seal" class="lc-seal">転</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('recap'), S = '#recap-stage';
+      LC.backdrop('#recap-ground', 'paper');
+      LC.screen(tl, '#recap-ground', { from: 'down' });
+      const text = (i) => tl.fromTo(`#recap-r${i}`, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: 'expo.out' }, c.t(i));
+
+      // 1. a mini row: left half sorted (teal), the rest paper.
+      const a = LC.cells(S, { id: 'recap-a', values: [4, 5, 6, 7, 0, 1, 2], y: 520, x: 590, size: 58, index: false });
+      a.cells.slice(0, 4).forEach((e) => gsap.set(e, { backgroundColor: LC.C.teal }));
+      text(0);
+      LC.pop(tl, a.all(), c.t(0) + 0.15, { stagger: 0.04 });
+      // 2. the range check that passes (step 2 of the walk).
+      LC.hide('#recap-m1');
+      text(1);
+      LC.pop(tl, '#recap-m1', c.t(1) + 0.2);
+      // 3. the comparison that must be less-or-equal.
+      LC.hide('#recap-m2');
+      text(2);
+      LC.pop(tl, '#recap-m2', c.t(2) + 0.2);
+      // 4. the row with its answer green, time and space, then the seal.
+      const e = LC.cells(S, { id: 'recap-nums', values: [4, 5, 6, 7, 0, 1, 2], y: 1010, size: 80, index: false });
+      LC.pop(tl, e.all(), c.t(3) + 0.1, { stagger: 0.06 });
+      LC.ink(tl, e.cells[4], c.t(3) + 0.8, { bg: LC.C.green, fg: LC.C.ink });
+      LC.blurIn(tl, '#recap-line', c.t(3) + 0.9, { dur: 0.3 });
+      LC.stamp(tl, '#recap-seal', c.end(3) - 0.25, { from: 16, to: 5 });
+      window.__timelines['recap'] = tl;
+    })();
+  </script>
+</template>

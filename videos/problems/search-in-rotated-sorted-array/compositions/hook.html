@@ -1,0 +1,38 @@
+<!-- Hook: the rotated row has a target; it is not sorted, so mid cannot pick a side; O(log n) is required. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #hook-q { position: absolute; left: 0; width: 1080px; top: 900px; text-align: center; }
+    #hook-q span { display: inline-block; padding: 8px 28px 12px; font-size: 50px; font-weight: 600; }
+    #hook-big { left: 330px; top: 1010px; font-size: 64px; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-ground" class="lc-ground">
+      <div id="hook-stage" class="lc-stage">
+        <div id="hook-q"><span class="lc-plaque">left or right?</span></div>
+        <div id="hook-big" class="lc-stamp">O(log n)</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('hook'), S = '#hook-stage';
+      LC.backdrop('#hook-ground', 'paper');
+      const row = LC.rot.nums(S, 'hook');
+      LC.rot.target(S, 'hook');
+      const mid = LC.tag(S, row, { id: 'hook-mid', text: 'mid', color: LC.C.red, at: 3 });
+      LC.hide(['#hook-q span', '#hook-big', mid]);
+
+      // 1. "Find 0": the target plaque is there from frame 0; cell 4 (the 0) is ringed in green.
+      LC.ink(tl, row.cells[4], c.t(0) + 1.4, { bg: LC.C.green, fg: LC.C.ink });
+      // 2. "not sorted, mid can't pick a side": mid drops on the 7, the question appears.
+      tl.to(row.cells[4], { backgroundColor: LC.C.paper, color: LC.C.ink, duration: 0.22 }, c.t(1) - 0.1);
+      LC.pop(tl, mid, c.t(1) + 0.1);
+      LC.pop(tl, '#hook-q span', c.t(1) + 1.2);
+      // 3. "must run in O(log n)": the stamp.
+      LC.out(tl, '#hook-q span', c.t(2) - 0.05);
+      LC.stamp(tl, '#hook-big', c.t(2) + 0.7);
+      window.__timelines['hook'] = tl;
+    })();
+  </script>
+</template>

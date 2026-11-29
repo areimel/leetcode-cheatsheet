@@ -1,0 +1,206 @@
+{
+	"total": 52.712,
+	"scenes": {
+		"hook": {
+			"start": 0,
+			"duration": 11.116,
+			"lines": [
+				{
+					"text": "Find 9 in a sorted row, in O(log n).",
+					"start": 0.5,
+					"end": 3.756
+				},
+				{
+					"text": "A scan checks every cell, ignoring the sorting.",
+					"start": 4.206,
+					"end": 7.499
+				},
+				{
+					"text": "One look at the middle can drop half.",
+					"start": 7.949,
+					"end": 10.216
+				}
+			]
+		},
+		"range": {
+			"start": 11.116,
+			"duration": 7.359,
+			"lines": [
+				{
+					"text": "Keep a range, lo to hi, where 9 could be.",
+					"start": 0.9,
+					"end": 3.951
+				},
+				{
+					"text": "The middle rules out a whole side.",
+					"start": 4.401,
+					"end": 6.759
+				}
+			]
+		},
+		"walk": {
+			"start": 18.475,
+			"duration": 12.214,
+			"lines": [
+				{
+					"text": "The middle is index 2. It holds 3.",
+					"start": 0.9,
+					"end": 3.619
+				},
+				{
+					"text": "3 is less than 9, so lo becomes mid plus 1.",
+					"start": 4.069,
+					"end": 7.771
+				},
+				{
+					"text": "New middle, index 4, holds 9. Return 4.",
+					"start": 8.221,
+					"end": 11.614
+				}
+			]
+		},
+		"trap": {
+			"start": 30.689,
+			"duration": 10.295,
+			"lines": [
+				{
+					"text": "Try one cell: 5, target 5.",
+					"start": 0.9,
+					"end": 3.364
+				},
+				{
+					"text": "With lo less than hi, the loop never looks.",
+					"start": 3.814,
+					"end": 6.517
+				},
+				{
+					"text": "Use lo less than or equal to hi.",
+					"start": 7.067,
+					"end": 9.595
+				}
+			]
+		},
+		"recap": {
+			"start": 40.984,
+			"duration": 10.128,
+			"lines": [
+				{
+					"text": "Keep a range, drop half.",
+					"start": 0.9,
+					"end": 2.767
+				},
+				{
+					"text": "Check the middle.",
+					"start": 3.217,
+					"end": 4.166
+				},
+				{
+					"text": "Include the last cell.",
+					"start": 4.616,
+					"end": 6.11
+				},
+				{
+					"text": "O(log n) time, O(1) space.",
+					"start": 6.56,
+					"end": 9.428
+				}
+			]
+		}
+	},
+	"lines": [
+		{
+			"text": "Find 9 in a sorted row, in O(log n).",
+			"start": 0.5,
+			"end": 3.756,
+			"scene": "hook"
+		},
+		{
+			"text": "A scan checks every cell, ignoring the sorting.",
+			"start": 4.206,
+			"end": 7.499,
+			"scene": "hook"
+		},
+		{
+			"text": "One look at the middle can drop half.",
+			"start": 7.949,
+			"end": 10.216,
+			"scene": "hook"
+		},
+		{
+			"text": "Keep a range, lo to hi, where 9 could be.",
+			"start": 12.016,
+			"end": 15.067,
+			"scene": "range"
+		},
+		{
+			"text": "The middle rules out a whole side.",
+			"start": 15.517,
+			"end": 17.875,
+			"scene": "range"
+		},
+		{
+			"text": "The middle is index 2. It holds 3.",
+			"start": 19.375,
+			"end": 22.094,
+			"scene": "walk"
+		},
+		{
+			"text": "3 is less than 9, so lo becomes mid plus 1.",
+			"start": 22.544,
+			"end": 26.246,
+			"scene": "walk"
+		},
+		{
+			"text": "New middle, index 4, holds 9. Return 4.",
+			"start": 26.696,
+			"end": 30.089,
+			"scene": "walk"
+		},
+		{
+			"text": "Try one cell: 5, target 5.",
+			"start": 31.589,
+			"end": 34.053,
+			"scene": "trap"
+		},
+		{
+			"text": "With lo less than hi, the loop never looks.",
+			"start": 34.503,
+			"end": 37.206,
+			"scene": "trap"
+		},
+		{
+			"text": "Use lo less than or equal to hi.",
+			"start": 37.756,
+			"end": 40.284,
+			"scene": "trap"
+		},
+		{
+			"text": "Keep a range, drop half.",
+			"start": 41.884,
+			"end": 43.751,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Check the middle.",
+			"start": 44.201,
+			"end": 45.15,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Include the last cell.",
+			"start": 45.6,
+			"end": 47.094,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "O(log n) time, O(1) space.",
+			"start": 47.544,
+			"end": 50.412,
+			"scene": "recap",
+			"caption": false
+		}
+	]
+}

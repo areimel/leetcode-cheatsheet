@@ -1,0 +1,130 @@
+{
+	"slug": "search-in-rotated-sorted-array",
+	"title": "Search in Rotated Sorted Array",
+	"seal": "転",
+	"poster": 31,
+	"scenes": [
+		{
+			"id": "hook",
+			"lead": 0.5,
+			"lines": [
+				{
+					"text": "Find 0 in a rotated sorted array.",
+					"say": "Find zero in a rotated sorted array.",
+					"after": 0.05
+				},
+				{
+					"text": "It is not sorted, so mid can't pick a side.",
+					"after": 0.05
+				},
+				{
+					"text": "And it must run in O(log n).",
+					"say": "And it must run in O of log n.",
+					"after": 0.05
+				}
+			]
+		},
+		{
+			"id": "half",
+			"card": {
+				"numeral": "I",
+				"title": "One Half Is Sorted",
+				"sub": "Rotated Sorted Search, idea one",
+				"color": "#d9776a"
+			},
+			"lines": [
+				{
+					"text": "The rotation point sits in only one half.",
+					"after": 0.05
+				},
+				{
+					"text": "So one half around mid is always sorted.",
+					"after": 0.05
+				}
+			],
+			"tail": 0.2
+		},
+		{
+			"id": "walk",
+			"card": {
+				"numeral": "II",
+				"title": "Range Check",
+				"sub": "Rotated Sorted Search, idea two",
+				"color": "#6fb0a2"
+			},
+			"lines": [
+				{
+					"text": "Mid is 7. Left half, 4 to 7, is sorted.",
+					"say": "Mid is seven. Left half four to seven is sorted.",
+					"after": 0.05
+				},
+				{
+					"text": "0 is not in 4 to 7. Go right.",
+					"say": "Zero is not in four to seven. Go right.",
+					"after": 0.05
+				},
+				{
+					"text": "Mid is 1. Range 0 to 1 holds 0.",
+					"say": "Mid is one. Range zero to one holds zero.",
+					"after": 0.05
+				},
+				{
+					"text": "Mid is 0. Return index 4.",
+					"say": "Mid is zero. Return index four.",
+					"after": 0.05
+				}
+			],
+			"tail": 0.2
+		},
+		{
+			"id": "trap",
+			"card": {
+				"numeral": "III",
+				"title": "Equal Counts",
+				"sub": "Rotated Sorted Search, idea three",
+				"color": "#d7a03a"
+			},
+			"lines": [
+				{
+					"text": "Try 3, 1 with target 1.",
+					"say": "Try three, one, with target one.",
+					"after": 0.05
+				},
+				{
+					"text": "Strict less-than calls that half unsorted.",
+					"after": 0.05
+				},
+				{
+					"text": "Use less-or-equal: one element is sorted.",
+					"after": 0.05
+				}
+			],
+			"tail": 0.2
+		},
+		{
+			"id": "recap",
+			"lines": [
+				{
+					"text": "One half is sorted.",
+					"caption": false,
+					"after": 0.05
+				},
+				{
+					"text": "Check its range.",
+					"caption": false,
+					"after": 0.05
+				},
+				{
+					"text": "Use less-or-equal.",
+					"caption": false,
+					"after": 0.05
+				},
+				{
+					"text": "O(log n) time, O(1) space.",
+					"say": "O of log n time, O of one space.",
+					"caption": false
+				}
+			]
+		}
+	]
+}

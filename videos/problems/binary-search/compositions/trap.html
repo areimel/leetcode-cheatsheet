@@ -1,0 +1,50 @@
+<!-- III · Check the Last Cell: with lo < hi a one-cell range is never checked; lo <= hi fixes it. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #trap-note { position: absolute; left: 0; top: 1060px; width: 1080px; text-align: center; font: 600 44px/1 var(--lc-serif); color: var(--lc-paper); }
+    #trap-bad { left: 700px; top: 1085px; }
+    #trap-ok { left: 360px; top: 1100px; }
+  </style>
+  <div id="root" data-composition-id="trap" data-width="1080" data-height="1920">
+    <div id="trap-ground" class="lc-ground">
+      <div id="trap-stage" class="lc-stage">
+        <div id="trap-note">0 &lt; 0 is false</div>
+        <div id="trap-bad" class="lc-stamp">returns -1</div>
+        <div id="trap-ok" class="lc-stamp">return 0</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('trap'), S = '#trap-stage';
+      LC.backdrop('#trap-ground', 'night');
+      LC.screen(tl, '#trap-ground', { from: 'top' });
+      const row = LC.cells(S, { id: 'trap-nums', values: [5], y: 620, size: 130 });
+      LC.bsp.target(S, 'trap', 5);
+      const { lo, hi } = LC.bsp.tags(S, 'trap', row, { lo: 0, hi: 0 }, 'up');
+      const bad = LC.bsp.code(S, 'trap-c0', 940, 'while lo <em>&lt;</em> hi:');
+      const good = LC.bsp.code(S, 'trap-c1', 940, 'while lo <em>&lt;=</em> hi:');
+      LC.hide(['#trap-target', '#trap-note', '#trap-bad', '#trap-ok', lo, hi, row.all()]);
+
+      // 1. "Try one cell": the cell, target and tags land.
+      LC.pop(tl, row.all(), c.t(0) + 0.4);
+      LC.pop(tl, '#trap-target', c.t(0) + 0.9);
+      LC.pop(tl, lo, c.t(0) + 1.3);
+      LC.pop(tl, hi, c.t(0) + 1.6);
+
+      // 2. "With lo less than hi, the loop never looks": the test is false, the loop is skipped, -1.
+      LC.pop(tl, bad, c.t(1) + 0.1);
+      LC.blurIn(tl, '#trap-note', c.t(1) + 0.7);
+      LC.strike(tl, LC.$(bad).firstChild, c.t(1) + 1.3, { angle: -2, dur: 0.35 });
+      LC.stamp(tl, '#trap-bad', c.t(1) + 1.9);
+
+      // 3. "Use lo less than or equal to hi": the fix replaces it, the cell is found.
+      LC.out(tl, [bad, '#trap-note', '#trap-bad'], c.t(2) - 0.05);
+      LC.pop(tl, good, c.t(2) + 0.1);
+      LC.ink(tl, row.cells[0], c.t(2) + 0.8, { bg: LC.C.green, fg: LC.C.ink });
+      LC.stamp(tl, '#trap-ok', c.t(2) + 1.3);
+      window.__timelines['trap'] = tl;
+    })();
+  </script>
+</template>

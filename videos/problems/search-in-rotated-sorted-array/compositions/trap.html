@@ -1,0 +1,45 @@
+<!-- III · Equal Counts: [3, 1], target 1. Strict < sends it the wrong way; <= keeps a single element as sorted. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #trap-wrong { position: absolute; left: 400px; top: 1100px; }
+  </style>
+  <div id="root" data-composition-id="trap" data-width="1080" data-height="1920">
+    <div id="trap-ground" class="lc-ground">
+      <div id="trap-stage" class="lc-stage">
+        <div id="trap-wrong" class="lc-plaque" style="padding: 6px 24px 10px; font-size: 44px; font-weight: 600; color: var(--lc-ink); background: var(--lc-paper-hi)">returns -1</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('trap'), S = '#trap-stage';
+      LC.backdrop('#trap-ground', 'night');
+      LC.screen(tl, '#trap-ground', { from: 'top' });
+      const row = LC.cells(S, { id: 'trap-nums', values: [3, 1], y: 620, size: 145 });
+      LC.rot.target(S, 'trap', 1);
+      const { lo, hi, mid } = LC.rot.tags(S, 'trap', row, { lo: 0, hi: 1, mid: 0 });
+      const W = LC.window(S, row, { id: 'trap-win', from: 0, to: 0, color: LC.C.teal });
+      const bad = LC.rot.code(S, 'trap-bad', 960, '3 <em>&lt;</em> 3');
+      const good = LC.rot.code(S, 'trap-good', 960, '3 <em>&le;</em> 3');
+      LC.hide(['#trap-target', lo, hi, mid, W.el, bad, good, '#trap-wrong']);
+      const span = LC.el('div', '', LC.$(S), '', { position: 'absolute', left: '440px', top: '950px', width: '200px', height: '90px' });
+
+      // 1. "Try 3, 1 with target 1": target and the three tags land.
+      LC.pop(tl, '#trap-target', c.t(0) + 0.1);
+      LC.pop(tl, [lo, hi, mid], c.t(0) + 0.7, { stagger: 0.12 });
+      // 2. "Strict less-than calls that half unsorted": 3 < 3 is false and struck; the wrong answer follows.
+      LC.pop(tl, bad, c.t(1) + 0.1);
+      LC.strike(tl, span, c.t(1) + 0.9, { angle: -3, dur: 0.3 });
+      LC.pop(tl, '#trap-wrong', c.t(1) + 1.6);
+      // 3. "Use less-or-equal": 3 <= 3 holds, the single cell is sorted, the search goes right and finds 1.
+      LC.out(tl, [bad, '#trap-wrong', span], c.t(2) - 0.05);
+      LC.pop(tl, good, c.t(2) + 0.1);
+      LC.show(tl, W.el, c.t(2) + 0.9);
+      LC.hop(tl, lo, row.tx(1), c.t(2) + 1.6, { height: -50 });
+      LC.hop(tl, mid, row.tx(1), c.t(2) + 1.8, { height: 60 });
+      LC.ink(tl, row.cells[1], c.t(2) + 2.3, { bg: LC.C.green, fg: LC.C.ink });
+      window.__timelines['trap'] = tl;
+    })();
+  </script>
+</template>

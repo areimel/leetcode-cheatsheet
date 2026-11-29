@@ -1,0 +1,57 @@
+<!-- II · Range Check: mid 7, left half sorted, 0 not in range, go right; mid 1, 0 in range, keep left; mid 0, found. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #walk-ret { left: 330px; top: 1080px; }
+  </style>
+  <div id="root" data-composition-id="walk" data-width="1080" data-height="1920">
+    <div id="walk-ground" class="lc-ground">
+      <div id="walk-stage" class="lc-stage">
+        <div id="walk-ret" class="lc-stamp">return 4</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('walk'), S = '#walk-stage';
+      LC.backdrop('#walk-ground', 'dusk');
+      LC.screen(tl, '#walk-ground', { from: 'right' });
+      const row = LC.rot.nums(S, 'walk');
+      LC.rot.target(S, 'walk');
+      const { lo, hi, mid } = LC.rot.tags(S, 'walk', row, { lo: 0, hi: 6, mid: 3 });
+      const W = LC.window(S, row, { id: 'walk-win', from: 0, to: 6, color: LC.C.sky });
+      const H = LC.window(S, row, { id: 'walk-half', from: 0, to: 3, color: LC.C.teal });
+      gsap.set(W.el, { opacity: 1 });
+      const p0 = LC.rot.code(S, 'walk-p0', 960, '4 &le; 0 &lt; 7');
+      const p1 = LC.rot.code(S, 'walk-p1', 960, '0 &le; 0 &lt; 1');
+      LC.hide([H.el, p0, p1, '#walk-ret']);
+      const span = LC.el('div', '', LC.$(S), '', { position: 'absolute', left: '400px', top: '950px', width: '280px', height: '90px' });
+
+      // 1. "Mid is 7. Left half, 4 to 7, is sorted": the left half [lo, mid] is framed.
+      LC.show(tl, H.el, c.t(0) + 1.6);
+      // 2. "0 is not in 4 to 7. Go right": range check fails, left half dims, lo hops to 4.
+      LC.pop(tl, p0, c.t(1) + 0.1);
+      LC.strike(tl, span, c.t(1) + 1.0, { angle: -3, dur: 0.3 });
+      tl.to(row.cells.slice(0, 4), { opacity: 0.35, duration: 0.3 }, c.t(1) + 1.4);
+      LC.hop(tl, lo, row.tx(4), c.t(1) + 1.5, { height: -50 });
+      LC.windowTo(tl, W, 4, 6, c.t(1) + 1.5, { dur: 0.5 });
+      LC.out(tl, H.el, c.t(1) + 1.5);
+      LC.out(tl, [p0, span], c.end(1) + 0.05);
+      // 3. "Mid is 1. Range 0 to 1 holds 0": mid hops to 5, left half 4-5 framed, check passes, hi comes in to 4.
+      LC.hop(tl, mid, row.tx(5), c.t(2) + 0.05, { height: 60 });
+      LC.windowTo(tl, H, 4, 5, c.t(2) + 0.5, { dur: 0.01 });
+      LC.show(tl, H.el, c.t(2) + 0.55);
+      LC.pop(tl, p1, c.t(2) + 1.1);
+      LC.hop(tl, hi, row.tx(4), c.t(2) + 2.1, { height: -50 });
+      LC.windowTo(tl, W, 4, 4, c.t(2) + 2.1, { dur: 0.5 });
+      tl.to(row.cells.slice(5, 7), { opacity: 0.35, duration: 0.3 }, c.t(2) + 2.1);
+      LC.out(tl, [H.el, lo], c.t(2) + 2.1);
+      // 4. "Mid is 0. Return index 4": mid hops to 4, cell 4 inks green, the answer is stamped.
+      LC.out(tl, p1, c.t(3) - 0.05);
+      LC.hop(tl, mid, row.tx(4), c.t(3) + 0.05, { height: 60 });
+      LC.ink(tl, row.cells[4], c.t(3) + 0.6, { bg: LC.C.green, fg: LC.C.ink });
+      LC.stamp(tl, '#walk-ret', c.end(3) - 0.5);
+      window.__timelines['walk'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,127 @@
+{
+	"slug": "binary-search",
+	"title": "Binary Search",
+	"seal": "中",
+	"poster": 30.4,
+	"scenes": [
+		{
+			"id": "hook",
+			"lead": 0.5,
+			"lines": [
+				{
+					"text": "Find 9 in a sorted row, in O(log n).",
+					"say": "Find nine in a sorted row, in O of log n.",
+					"after": 0.1
+				},
+				{
+					"text": "A scan checks every cell, ignoring the sorting.",
+					"after": 0.1
+				},
+				{
+					"text": "One look at the middle can drop half.",
+					"after": 0.2
+				}
+			]
+		},
+		{
+			"id": "range",
+			"card": {
+				"numeral": "I",
+				"title": "Half Is Ruled Out",
+				"sub": "Binary Search, idea one",
+				"color": "#d9776a"
+			},
+			"lines": [
+				{
+					"text": "Keep a range, lo to hi, where 9 could be.",
+					"say": "Keep a range, low to high, where nine could be.",
+					"after": 0.1
+				},
+				{
+					"text": "The middle rules out a whole side.",
+					"after": 0.2
+				}
+			],
+			"tail": 0.4
+		},
+		{
+			"id": "walk",
+			"card": {
+				"numeral": "II",
+				"title": "Two Looks",
+				"sub": "Binary Search, idea two",
+				"color": "#6fb0a2"
+			},
+			"lines": [
+				{
+					"text": "The middle is index 2. It holds 3.",
+					"say": "The middle is index two. It holds three.",
+					"after": 0.1
+				},
+				{
+					"text": "3 is less than 9, so lo becomes mid plus 1.",
+					"say": "Three is less than nine, so low becomes mid plus one.",
+					"after": 0.1
+				},
+				{
+					"text": "New middle, index 4, holds 9. Return 4.",
+					"say": "New middle, index four, holds nine. Return four.",
+					"after": 0.2
+				}
+			],
+			"tail": 0.4
+		},
+		{
+			"id": "trap",
+			"card": {
+				"numeral": "III",
+				"title": "Check the Last Cell",
+				"sub": "Binary Search, idea three",
+				"color": "#d7a03a"
+			},
+			"lines": [
+				{
+					"text": "Try one cell: 5, target 5.",
+					"say": "Try one cell: five, target five.",
+					"after": 0.1
+				},
+				{
+					"text": "With lo less than hi, the loop never looks.",
+					"say": "With low less than high, the loop never looks.",
+					"after": 0.2
+				},
+				{
+					"text": "Use lo less than or equal to hi.",
+					"say": "Use low less than or equal to high.",
+					"after": 0.3
+				}
+			],
+			"tail": 0.4
+		},
+		{
+			"id": "recap",
+			"lines": [
+				{
+					"text": "Keep a range, drop half.",
+					"caption": false,
+					"after": 0.1
+				},
+				{
+					"text": "Check the middle.",
+					"caption": false,
+					"after": 0.1
+				},
+				{
+					"text": "Include the last cell.",
+					"caption": false,
+					"after": 0.1
+				},
+				{
+					"text": "O(log n) time, O(1) space.",
+					"say": "O of log n time, O of 1 space.",
+					"caption": false
+				}
+			]
+		}
+	]
+}

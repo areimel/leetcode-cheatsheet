@@ -1,0 +1,43 @@
+<!-- I · One Half Is Sorted: the rotation point is in one half only, so the other half around mid is sorted. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #half-rule { position: absolute; left: 0; top: 600px; width: 8px; height: 300px; background: var(--lc-ink); border-radius: 4px; }
+  </style>
+  <div id="root" data-composition-id="half" data-width="1080" data-height="1920">
+    <div id="half-ground" class="lc-ground">
+      <div id="half-stage" class="lc-stage">
+        <div id="half-rule"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('half'), S = '#half-stage';
+      LC.backdrop('#half-ground', 'dawn');
+      LC.screen(tl, '#half-ground', { from: 'left' });
+      const row = LC.rot.nums(S, 'half');
+      LC.rot.target(S, 'half');
+      const { lo, hi, mid } = LC.rot.tags(S, 'half', row, { lo: 0, hi: 6, mid: 3 });
+      const W = LC.window(S, row, { id: 'half-win', from: 0, to: 6, color: LC.C.sky });
+      const S0 = LC.window(S, row, { id: 'half-sorted', from: 0, to: 3, color: LC.C.teal });
+      const gap = (row.lx(3) + row.size + row.lx(4)) / 2;
+      gsap.set('#half-rule', { x: gap - 4 });
+      const rl = LC.label(S, { id: 'half-rl', text: 'rotation point', x: gap, y: 920 });
+      const sl = LC.label(S, { id: 'half-sl', text: 'sorted', x: row.cx(1.5), y: 840 });
+      LC.hide(['#half-rule', rl, sl, S0.el, lo, hi, mid]);
+      gsap.set(W.el, { opacity: 0 });
+
+      // 1. "rotation point sits in only one half": range frame, then the rule between 7 and 0.
+      LC.show(tl, W.el, c.t(0) + 0.2);
+      LC.pop(tl, [lo, hi], c.t(0) + 0.4);
+      tl.fromTo('#half-rule', { opacity: 1, scaleY: 0, transformOrigin: '50% 0%' }, { scaleY: 1, duration: 0.4, ease: 'power2.out' }, c.t(0) + 1.4);
+      LC.blurIn(tl, rl, c.t(0) + 1.9);
+      // 2. "one half around mid is sorted": mid drops, the left half is framed and named.
+      LC.pop(tl, mid, c.t(1) + 0.1);
+      LC.show(tl, S0.el, c.t(1) + 1.0);
+      LC.blurIn(tl, sl, c.t(1) + 1.4);
+      window.__timelines['half'] = tl;
+    })();
+  </script>
+</template>
