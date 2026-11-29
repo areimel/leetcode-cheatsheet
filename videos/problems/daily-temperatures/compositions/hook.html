@@ -1,0 +1,64 @@
+<!-- Hook: eight temperatures and an empty tray; brute force rescans; many days wait on one warmer day. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #hook-seal { position: absolute; right: 96px; top: 118px; }
+    #hook-stamp { left: 790px; top: 1010px; font-size: 52px; }
+    .hook-trail { position: absolute; height: 9px; border-radius: 5px; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-ground" class="lc-ground">
+      <div id="hook-stage" class="lc-stage">
+        <div id="hook-seal" class="lc-seal">暖</div>
+        <div id="hook-stamp" class="lc-stamp">O(n²)</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('hook'), S = '#hook-stage';
+      LC.backdrop('#hook-ground', 'paper');
+      const V = LC.dailyTemps, { temps, wait, tray } = V.setup(S, 'hook', { trayLabel: false });
+      const py = temps.y + temps.size / 2;
+      const ring = LC.token(S, { id: 'hook-ring', color: LC.C.red, size: 92 });
+      gsap.set(ring, { x: temps.cx(2) - ring._half, y: py - ring._half });
+      const trail = (id, a, b, y, color) => {
+        const t = LC.el('div', 'hook-trail', LC.$(S), '', { left: temps.cx(a) + 'px', width: temps.cx(b) - temps.cx(a) + 'px', top: y + 'px', background: color });
+        t.id = id; return t;
+      };
+      const t1 = trail('hook-t1', 2, 6, temps.y + 104, LC.C.indigo), t2 = trail('hook-t2', 3, 5, temps.y + 116, LC.C.coral);
+      gsap.set([t1, t2], { opacity: 0 });
+
+      // Line 0: the wait row lands left to right, a "?" under every day.
+      const w0 = c.t(0) + 0.5;
+      LC.hide(wait.all()[0]); LC.hide(wait.label);
+      LC.pop(tl, wait.cells, w0, { stagger: 0.08 });
+      LC.pop(tl, wait.all()[0], w0 + 0.3, { dur: 0.3 });
+      LC.blurIn(tl, wait.label, w0 + 0.1);
+
+      // Line 1: the ring scans from day 2 to 76, jumps back to day 3 and rescans to 72.
+      const h = 0.3, a = c.t(1) + 0.1;
+      LC.pop(tl, ring, a - 0.05, { dur: 0.25 });
+      for (let i = 3; i <= 6; i++) LC.tokenTo(tl, ring, { x: temps.cx(i), y: py }, a + (i - 3) * h, { dur: h });
+      tl.set(t1, { opacity: 1 }, a);
+      tl.fromTo(t1, { clipPath: 'inset(-50% 100% -50% 0%)' }, { clipPath: 'inset(-50% 0% -50% 0%)', duration: 4 * h, ease: 'none' }, a);
+      const b = a + 4 * h + 0.15;
+      LC.tokenTo(tl, ring, { x: temps.cx(3), y: py }, b, { dur: 0.35 });
+      for (let i = 4; i <= 5; i++) LC.tokenTo(tl, ring, { x: temps.cx(i), y: py }, b + 0.4 + (i - 4) * h, { dur: h });
+      tl.set(t2, { opacity: 1 }, b + 0.4);
+      tl.fromTo(t2, { clipPath: 'inset(-50% 100% -50% 0%)' }, { clipPath: 'inset(-50% 0% -50% 0%)', duration: 2 * h, ease: 'none' }, b + 0.4);
+
+      LC.stamp(tl, '#hook-stamp', c.end(1) - 0.1);
+
+      // Line 2: the rescans clear; days 3 and 4 both point at day 5; three chapter chips drop into the tray.
+      LC.out(tl, [ring, t1, t2], c.t(2) + 0.05);
+      const top = temps.y - 8;
+      const a1 = LC.arc(S, { id: 'hook-a1', from: { x: temps.cx(3), y: top }, to: { x: temps.cx(5) - 14, y: top }, height: 95, color: LC.C.coral, width: 6 });
+      const a2 = LC.arc(S, { id: 'hook-a2', from: { x: temps.cx(4), y: top }, to: { x: temps.cx(5) - 6, y: top }, height: 50, color: LC.C.coral, width: 6 });
+      LC.arcDraw(tl, a1, c.t(2) + 0.45, { dur: 0.4 });
+      LC.arcDraw(tl, a2, c.t(2) + 0.85, { dur: 0.35 });
+      [['I', '#d9776a'], ['II', '#6fb0a2'], ['III', '#d7a03a']].forEach(([v, col], i) => tray.push(tl, v, c.t(2) + 2.2 + i * 0.35, { color: col }));
+      window.__timelines['hook'] = tl;
+    })();
+  </script>
+</template>

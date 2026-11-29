@@ -1,0 +1,42 @@
+<!-- III - One variable fails: a single min variable cannot roll back on pop; the pair below can. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="trap" data-width="1080" data-height="1920">
+    <div id="trap-ground" class="lc-ground">
+      <div id="trap-stage" class="lc-stage"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('trap'), S = '#trap-stage', M = LC.minStack;
+      LC.backdrop('#trap-ground', 'night');
+      LC.screen(tl, '#trap-ground', { from: 'left' });
+      const tray = M.tray(S, 'trap', { label: 'stack', initial: [-2, 0, -3] });
+      const cells = [1, 2, 3].map((n) => M.cell('trap', n));
+      const X = 470;
+      const mn = M.plaque(S, 'trap-min', 'min = -3', { x: X, cy: M.slotY(2), w: 340 });
+      const bad = M.plaque(S, 'trap-bad', 'real min: -2', { x: X, cy: M.slotY(1) - 10, w: 340 });
+      const ok = M.plaque(S, 'trap-ok', 'getMin() = -2', { x: X, cy: M.slotY(1) - 10, w: 440 });
+      bad.style.borderColor = LC.C.teal; ok.style.background = LC.C.teal;
+      LC.hide([mn, bad, ok]);
+      // Line 0: one global variable holds the minimum, -3.
+      LC.pop(tl, mn, c.t(0) + 0.4);
+      // Line 1: pop removes -3; the variable cannot roll back, so it is struck out and wrong.
+      tray.pop(tl, c.t(1) + 0.1);
+      LC.strike(tl, mn, c.t(1) + 1.1);
+      LC.blurIn(tl, bad, c.t(1) + 1.6);
+      // Line 2: the pairs roll back; the pair below says -2.
+      LC.out(tl, [mn, bad], c.t(2) - 0.1);
+      const pairs = [M.pair(-2, -2), M.pair(0, -2)];
+      pairs.forEach((txt, i) => {
+        LC.swap(tl, cells[i], txt, c.t(2) + 0.1 + i * 0.35, { style: M.FONT });
+        LC.ink(tl, cells[i], c.t(2) + 0.1 + i * 0.35, M.ink.teal);
+      });
+      LC.ink(tl, cells[1], c.t(2) + 1.0, M.ink.ochre);
+      LC.pop(tl, ok, c.t(2) + 1.1);
+      window.__timelines['trap'] = tl;
+    })();
+  </script>
+</template>

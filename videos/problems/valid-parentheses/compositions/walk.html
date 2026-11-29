@@ -1,0 +1,44 @@
+<!-- II - Push, pop, compare: "([)]" fails at the closing paren. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #walk-pop { left: 640px; top: 900px; }
+    #walk-need { left: 640px; top: 1010px; }
+    #walk-stamp { left: 640px; top: 1110px; font-size: 52px; }
+  </style>
+  <div id="root" data-composition-id="walk" data-width="1080" data-height="1920">
+    <div id="walk-ground" class="lc-ground">
+      <div id="walk-stage" class="lc-stage">
+        <div id="walk-pop" class="lc-plaque vp-plaque">pop &rarr; [</div>
+        <div id="walk-need" class="lc-plaque vp-plaque">) needs (</div>
+        <div id="walk-stamp" class="lc-stamp">false</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('walk'), S = '#walk-stage';
+      LC.backdrop('#walk-ground', 'dusk');
+      LC.screen(tl, '#walk-ground', { from: 'bottom' });
+      const { row, tray, tag } = LC.vp.setup(S, 'walk', { values: ['(', '[', ')', ']'], tag: 0 });
+      // Line 0: push "(" then "[", inking each cell as it is read.
+      const a = c.t(0);
+      LC.pop(tl, tag, a + 0.1);
+      LC.ink(tl, row.cells[0], a + 0.5, LC.vp.ink.ochre); tray.push(tl, '(', a + 0.6);
+      LC.hop(tl, tag, row.tx(1), a + 1.5, { dur: 0.35 });
+      LC.ink(tl, row.cells[1], a + 1.9, LC.vp.ink.ochre); tray.push(tl, '[', a + 2.0);
+      // Line 1: the tag moves to the closing paren.
+      LC.hop(tl, tag, row.tx(2), c.t(1) + 0.2, { dur: 0.4 });
+      LC.ink(tl, row.cells[2], c.t(1) + 0.7, LC.vp.ink.teal);
+      // Line 2: pop the top; it is "[", and ")" needs "(".
+      const b = c.t(2);
+      tray.pop(tl, b + 0.3); LC.pop(tl, '#walk-pop', b + 0.4);
+      LC.pop(tl, '#walk-need', b + 1.2);
+      // Line 3: they differ: strike the pair, stamp false.
+      const d = c.t(3);
+      LC.strike(tl, '#walk-pop', d + 0.1);
+      LC.stamp(tl, '#walk-stamp', d + 0.9);
+      window.__timelines['walk'] = tl;
+    })();
+  </script>
+</template>

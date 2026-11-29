@@ -1,0 +1,217 @@
+{
+	"total": 52.675,
+	"scenes": {
+		"hook": {
+			"start": 0,
+			"duration": 9.45,
+			"lines": [
+				{
+					"text": "Is this bracket string valid?",
+					"start": 0.5,
+					"end": 2.51
+				},
+				{
+					"text": "The counts match, yet it is invalid.",
+					"start": 3.06,
+					"end": 5.534
+				},
+				{
+					"text": "Counting fails; a stack keeps the order.",
+					"start": 6.084,
+					"end": 8.75
+				}
+			]
+		},
+		"newest": {
+			"start": 9.45,
+			"duration": 8.655,
+			"lines": [
+				{
+					"text": "A closer must match the most recently opened bracket.",
+					"start": 0.9,
+					"end": 4.655
+				},
+				{
+					"text": "The newest unfinished thing is a stack's top.",
+					"start": 5.205,
+					"end": 8.055
+				}
+			]
+		},
+		"walk": {
+			"start": 18.105,
+			"duration": 13.037,
+			"lines": [
+				{
+					"text": "Push each opener: ( then [.",
+					"start": 0.9,
+					"end": 4.459
+				},
+				{
+					"text": "A closing paren arrives.",
+					"start": 5.009,
+					"end": 6.98
+				},
+				{
+					"text": "Pop the top: it is a square bracket.",
+					"start": 7.529,
+					"end": 9.868
+				},
+				{
+					"text": "No match, so return false.",
+					"start": 10.418,
+					"end": 12.337
+				}
+			]
+		},
+		"end": {
+			"start": 31.142,
+			"duration": 10.374,
+			"lines": [
+				{
+					"text": "Try two open parens. The loop never fails.",
+					"start": 0.9,
+					"end": 4.034
+				},
+				{
+					"text": "Returning true here is wrong.",
+					"start": 4.584,
+					"end": 6.689
+				},
+				{
+					"text": "Return whether the stack is empty.",
+					"start": 7.239,
+					"end": 9.674
+				}
+			]
+		},
+		"recap": {
+			"start": 41.516,
+			"duration": 9.559,
+			"lines": [
+				{
+					"text": "Newest open first.",
+					"start": 0.9,
+					"end": 2.474
+				},
+				{
+					"text": "Pop and compare.",
+					"start": 2.924,
+					"end": 4.241
+				},
+				{
+					"text": "Empty at the end.",
+					"start": 4.691,
+					"end": 6.003
+				},
+				{
+					"text": "O(n) time, O(n) space.",
+					"start": 6.453,
+					"end": 8.859
+				}
+			]
+		}
+	},
+	"lines": [
+		{
+			"text": "Is this bracket string valid?",
+			"start": 0.5,
+			"end": 2.51,
+			"scene": "hook"
+		},
+		{
+			"text": "The counts match, yet it is invalid.",
+			"start": 3.06,
+			"end": 5.534,
+			"scene": "hook"
+		},
+		{
+			"text": "Counting fails; a stack keeps the order.",
+			"start": 6.084,
+			"end": 8.75,
+			"scene": "hook"
+		},
+		{
+			"text": "A closer must match the most recently opened bracket.",
+			"start": 10.35,
+			"end": 14.105,
+			"scene": "newest"
+		},
+		{
+			"text": "The newest unfinished thing is a stack's top.",
+			"start": 14.655,
+			"end": 17.505,
+			"scene": "newest"
+		},
+		{
+			"text": "Push each opener: ( then [.",
+			"start": 19.005,
+			"end": 22.564,
+			"scene": "walk"
+		},
+		{
+			"text": "A closing paren arrives.",
+			"start": 23.114,
+			"end": 25.084,
+			"scene": "walk"
+		},
+		{
+			"text": "Pop the top: it is a square bracket.",
+			"start": 25.634,
+			"end": 27.973,
+			"scene": "walk"
+		},
+		{
+			"text": "No match, so return false.",
+			"start": 28.523,
+			"end": 30.442,
+			"scene": "walk"
+		},
+		{
+			"text": "Try two open parens. The loop never fails.",
+			"start": 32.042,
+			"end": 35.176,
+			"scene": "end"
+		},
+		{
+			"text": "Returning true here is wrong.",
+			"start": 35.726,
+			"end": 37.831,
+			"scene": "end"
+		},
+		{
+			"text": "Return whether the stack is empty.",
+			"start": 38.381,
+			"end": 40.816,
+			"scene": "end"
+		},
+		{
+			"text": "Newest open first.",
+			"start": 42.416,
+			"end": 43.99,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Pop and compare.",
+			"start": 44.44,
+			"end": 45.757,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Empty at the end.",
+			"start": 46.207,
+			"end": 47.519,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "O(n) time, O(n) space.",
+			"start": 47.969,
+			"end": 50.375,
+			"scene": "recap",
+			"caption": false
+		}
+	]
+}

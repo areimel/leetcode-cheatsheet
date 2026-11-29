@@ -1,0 +1,34 @@
+<!-- Hook: "([)]" has matching counts but is invalid; a stack keeps the order. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #hook-seal { position: absolute; right: 96px; top: 118px; }
+    #hook-count { left: 640px; top: 780px; line-height: 1.5; }
+    #hook-stamp { left: 700px; top: 1050px; font-size: 52px; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-ground" class="lc-ground">
+      <div id="hook-stage" class="lc-stage">
+        <div id="hook-seal" class="lc-seal">対</div>
+        <div id="hook-count" class="lc-plaque vp-plaque">1 ( &nbsp;1 )<br>1 [ &nbsp;1 ]</div>
+        <div id="hook-stamp" class="lc-stamp">invalid</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('hook'), S = '#hook-stage';
+      LC.backdrop('#hook-ground', 'paper');
+      const { row, tray } = LC.vp.setup(S, 'hook', { values: ['(', '[', ')', ']'], trayLabel: false });
+      // Line 0: the string is the subject; a bracket ring walks it once.
+      // Line 1: counts match (all four cells teal), then the verdict.
+      row.cells.forEach((cell, i) => LC.ink(tl, cell, c.t(1) + 0.2 + i * 0.15, LC.vp.ink.teal));
+      LC.pop(tl, '#hook-count', c.t(1) + 0.3);
+      LC.stamp(tl, '#hook-stamp', c.end(1) - 0.2);
+      // Line 2: counting is crossed out; three chips drop into the tray.
+      LC.strike(tl, '#hook-count', c.t(2) + 0.1);
+      [['I', '#d9776a'], ['II', '#6fb0a2'], ['III', '#d7a03a']].forEach(([v, col], i) => tray.push(tl, v, c.t(2) + 0.6 + i * 0.4, { color: col }));
+      window.__timelines['hook'] = tl;
+    })();
+  </script>
+</template>

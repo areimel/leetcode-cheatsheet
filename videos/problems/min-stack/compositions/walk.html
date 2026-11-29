@@ -1,0 +1,48 @@
+<!-- II - Pairs on the stack: the article's operations, push -2, 0, -3, getMin, pop, top, getMin. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="walk" data-width="1080" data-height="1920">
+    <div id="walk-ground" class="lc-ground">
+      <div id="walk-stage" class="lc-stage"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('walk'), S = '#walk-stage', M = LC.minStack, P = LC.C.paper;
+      LC.backdrop('#walk-ground', 'dusk');
+      LC.screen(tl, '#walk-ground', { from: 'down' });
+      const tray = M.tray(S, 'walk', { label: 'stack' });
+      const X = 440;
+      const calc = M.plaque(S, 'walk-calc', 'first one: min -2', { x: X, cy: M.slotY(2), w: 520 });
+      const r1 = M.plaque(S, 'walk-r1', 'getMin() = -3', { x: X, cy: M.slotY(2), w: 520 });
+      const r2 = M.plaque(S, 'walk-r2', 'top() = 0', { x: X, cy: M.slotY(1) - 42, w: 520 });
+      const r3 = M.plaque(S, 'walk-r3', 'getMin() = -2', { x: X, cy: M.slotY(1) + 42, w: 520 });
+      LC.hide([calc, r1, r2, r3]);
+      // Line 0: three pushes; each pair keeps the lowest value so far.
+      const a = c.t(0), p = Math.min(1.1, (c.end(0) - a - 0.6) / 2);
+      const pushes = [[-2, -2, 'first one: min -2'], [0, -2, 'min(0, -2) = -2'], [-3, -3, 'min(-3, -2) = -3']];
+      const cells = pushes.map(([v, m], i) => {
+        const t = a + 0.1 + i * p;
+        const cell = tray.push(tl, M.pair(v, m), t, { color: LC.C.teal });
+        if (i === 0) LC.pop(tl, calc, t + 0.5, { dur: 0.3 });
+        else LC.swap(tl, calc, pushes[i][2], t + 0.5);
+        return cell;
+      });
+      // Line 1: getMin reads the top pair.
+      LC.out(tl, calc, c.t(1));
+      LC.ink(tl, cells[2], c.t(1) + 0.1, M.ink.ochre);
+      LC.pop(tl, r1, c.t(1) + 0.3);
+      // Line 2: pop drops the pair; top is 0.
+      LC.out(tl, r1, c.t(2) - 0.1);
+      LC.ink(tl, cells[2], c.t(2) - 0.1, M.ink.teal);
+      tray.pop(tl, c.t(2) + 0.1);
+      LC.ink(tl, cells[1], c.t(2) + 0.7, M.ink.ochre);
+      LC.pop(tl, r2, c.t(2) + 0.8);
+      // Line 3: the pair below still holds -2.
+      LC.pop(tl, r3, c.t(3) + 0.2);
+      window.__timelines['walk'] = tl;
+    })();
+  </script>
+</template>

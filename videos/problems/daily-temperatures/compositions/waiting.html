@@ -1,0 +1,40 @@
+<!-- I - The waiting stack: after day 4, indices 2, 3, 4 wait; temperatures never rise bottom to top. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #waiting-arrow { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; pointer-events: none; }
+    #waiting-arrow path { stroke: var(--lc-ink); stroke-width: 6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <div id="root" data-composition-id="waiting" data-width="1080" data-height="1920">
+    <div id="waiting-ground" class="lc-ground">
+      <div id="waiting-stage" class="lc-stage">
+        <svg id="waiting-arrow" viewBox="0 0 1080 1920"><path id="waiting-arrow-p" d="M 770 1106 L 770 866 M 748 894 L 770 862 L 792 894" pathLength="1" /></svg>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('waiting'), S = '#waiting-stage';
+      LC.backdrop('#waiting-ground', 'dawn');
+      LC.screen(tl, '#waiting-ground', { from: 'right' });
+      const V = LC.dailyTemps, { temps, wait, tray, today } = V.setup(S, 'waiting', { today: 2, waits: [1, 1, '?', '?', '?', '?', '?', '?'] });
+      V.carry(temps, wait);                                     // days 0 and 1 already answered
+      // Line 0: the label, then days 2, 3, 4 one at a time: tag lands, cell inked ochre, index pushed.
+      LC.hide(tray.label); LC.pop(tl, tray.label, c.t(0) + 0.05);
+      const t0 = c.t(0) + 0.3, p = 0.6;
+      LC.pop(tl, today, t0);
+      for (let i = 0; i < 3; i++) {
+        const t = t0 + 0.3 + i * p;
+        if (i > 0) LC.hop(tl, today, temps.tx(i + 2), t - 0.3, { dur: 0.35 });
+        LC.ink(tl, temps.cells[i + 2], t, V.ink.ochre);
+        tray.push(tl, i + 2, t + 0.1);
+      }
+
+      // Line 1: the temperatures beside their cells, then an arrow up the stack: never higher.
+      const labs = ['75', '71', '69'].map((v, i) => V.tlabel(S, 'waiting-tl' + i, v, i));
+      labs.forEach((l, i) => LC.blurIn(tl, l, c.t(1) + 0.1 + i * 0.3, { dur: 0.25 }));
+      tl.fromTo('#waiting-arrow-p', { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, ease: 'power2.out' }, c.t(1) + 1.2);
+      window.__timelines['waiting'] = tl;
+    })();
+  </script>
+</template>

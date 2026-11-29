@@ -1,0 +1,47 @@
+<!-- Recap: three ideas named with a mini picture each, then time and space. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .recap-row { position: absolute; left: 100px; display: flex; align-items: center; gap: 28px; }
+    .recap-row p { font: 500 64px/1 var(--lc-serif); letter-spacing: 0.02em; white-space: nowrap; }
+    #recap-line { position: absolute; left: 100px; top: 1170px; width: 740px; font: 500 56px/1.15 var(--lc-serif); color: var(--lc-ink); }
+    #recap-seal { position: absolute; left: 860px; top: 1180px; width: 110px; height: 110px; font-size: 72px; }
+    #recap-two { position: absolute; left: 905px; top: 830px; background: var(--lc-teal); }
+    #recap-code { left: 670px; top: 985px; font-size: 32px; padding: 12px 20px 14px; }
+  </style>
+  <div id="root" data-composition-id="recap" data-width="1080" data-height="1920">
+    <div id="recap-ground" class="lc-ground">
+      <div id="recap-stage" class="lc-stage">
+        <div id="recap-r0" class="recap-row" style="top: 545px"><div class="lc-chip" style="--c: #d9776a">I</div><p>Stack waiting days</p></div>
+        <div id="recap-r1" class="recap-row" style="top: 800px"><div class="lc-chip" style="--c: #6fb0a2">II</div><p>Pop when beaten</p></div>
+        <div id="recap-r2" class="recap-row" style="top: 1000px"><div class="lc-chip" style="--c: #d7a03a">III</div><p>Strictly warmer</p></div>
+        <div id="recap-two" class="lc-cell lc-cell--solo" style="--s: 70px; font-size: 40px">1</div>
+        <div id="recap-code" class="lc-code">top <em>&lt;</em> today</div>
+        <div id="recap-line">O(n) time, O(n) space.</div>
+        <div id="recap-seal" class="lc-seal">暖</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('recap'), S = '#recap-stage';
+      LC.backdrop('#recap-ground', 'paper');
+      LC.screen(tl, '#recap-ground', { from: 'down' });
+      const t0 = LC.stack(S, { id: 'recap-t0', x: 780, y: 450, size: 80, capacity: 3 });
+      const t1 = LC.stack(S, { id: 'recap-t1', x: 780, y: 740, size: 80, capacity: 2 });
+      ['#recap-r0', '#recap-r1', '#recap-r2'].forEach((r, i) =>
+        tl.fromTo(r, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: 'expo.out' }, c.t(i)));
+
+      LC.pop(tl, t0.el, c.t(0) + 0.1);
+      [0, 1, 2].forEach((v, i) => t0.push(tl, v, c.t(0) + 0.3 + i * 0.2));
+      LC.pop(tl, t1.el, c.t(1) + 0.1);
+      [0, 1].forEach((v, i) => t1.push(tl, v, c.t(1) + 0.2 + i * 0.2));
+      t1.pop(tl, c.t(1) + 0.6);
+      LC.pop(tl, '#recap-two', c.t(1) + 0.75);
+      LC.pop(tl, '#recap-code', c.t(2) + 0.1);
+      LC.blurIn(tl, '#recap-line', c.t(3), { dur: 0.3 });
+      LC.stamp(tl, '#recap-seal', c.end(3) - 0.25, { from: 16, to: 5 });
+      window.__timelines['recap'] = tl;
+    })();
+  </script>
+</template>

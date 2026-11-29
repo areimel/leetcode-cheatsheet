@@ -1,0 +1,206 @@
+{
+	"total": 54.864,
+	"scenes": {
+		"hook": {
+			"start": 0,
+			"duration": 12.148,
+			"lines": [
+				{
+					"text": "How long until each day gets warmer?",
+					"start": 0.5,
+					"end": 2.886
+				},
+				{
+					"text": "Brute force rescans from every day: n squared when temps fall.",
+					"start": 3.336,
+					"end": 7.627
+				},
+				{
+					"text": "Many days wait on one warmer day. Use a stack.",
+					"start": 8.077,
+					"end": 11.448
+				}
+			]
+		},
+		"waiting": {
+			"start": 12.148,
+			"duration": 7.529,
+			"lines": [
+				{
+					"text": "Days 2, 3, 4 still wait.",
+					"start": 0.9,
+					"end": 3.206
+				},
+				{
+					"text": "Temperatures never rise, bottom to top.",
+					"start": 4.156,
+					"end": 7.029
+				}
+			]
+		},
+		"walk": {
+			"start": 19.677,
+			"duration": 16.894,
+			"lines": [
+				{
+					"text": "Day 5 is 72. It beats 69 and 71.",
+					"start": 0.9,
+					"end": 5.121
+				},
+				{
+					"text": "Pop both, writing i minus j.",
+					"start": 5.571,
+					"end": 8.059
+				},
+				{
+					"text": "72 stops at 75. Push it.",
+					"start": 8.809,
+					"end": 11.974
+				},
+				{
+					"text": "Day 6 pops 5, then 2. Leftovers stay zero.",
+					"start": 12.424,
+					"end": 16.094
+				}
+			]
+		},
+		"trap": {
+			"start": 36.571,
+			"duration": 7.487,
+			"lines": [
+				{
+					"text": "Try 70, 70. Popping on equal is wrong.",
+					"start": 0.9,
+					"end": 4.272
+				},
+				{
+					"text": "Pop only when strictly warmer.",
+					"start": 4.822,
+					"end": 6.987
+				}
+			]
+		},
+		"recap": {
+			"start": 44.059,
+			"duration": 9.205,
+			"lines": [
+				{
+					"text": "Stack waiting days.",
+					"start": 0.9,
+					"end": 2.331
+				},
+				{
+					"text": "Pop when beaten.",
+					"start": 2.781,
+					"end": 4.038
+				},
+				{
+					"text": "Strictly warmer.",
+					"start": 4.488,
+					"end": 5.65
+				},
+				{
+					"text": "O(n) time, O(n) space.",
+					"start": 6.1,
+					"end": 8.505
+				}
+			]
+		}
+	},
+	"lines": [
+		{
+			"text": "How long until each day gets warmer?",
+			"start": 0.5,
+			"end": 2.886,
+			"scene": "hook"
+		},
+		{
+			"text": "Brute force rescans from every day: n squared when temps fall.",
+			"start": 3.336,
+			"end": 7.627,
+			"scene": "hook"
+		},
+		{
+			"text": "Many days wait on one warmer day. Use a stack.",
+			"start": 8.077,
+			"end": 11.448,
+			"scene": "hook"
+		},
+		{
+			"text": "Days 2, 3, 4 still wait.",
+			"start": 13.048,
+			"end": 15.354,
+			"scene": "waiting"
+		},
+		{
+			"text": "Temperatures never rise, bottom to top.",
+			"start": 16.304,
+			"end": 19.177,
+			"scene": "waiting"
+		},
+		{
+			"text": "Day 5 is 72. It beats 69 and 71.",
+			"start": 20.577,
+			"end": 24.798,
+			"scene": "walk"
+		},
+		{
+			"text": "Pop both, writing i minus j.",
+			"start": 25.248,
+			"end": 27.736,
+			"scene": "walk"
+		},
+		{
+			"text": "72 stops at 75. Push it.",
+			"start": 28.486,
+			"end": 31.651,
+			"scene": "walk"
+		},
+		{
+			"text": "Day 6 pops 5, then 2. Leftovers stay zero.",
+			"start": 32.101,
+			"end": 35.771,
+			"scene": "walk"
+		},
+		{
+			"text": "Try 70, 70. Popping on equal is wrong.",
+			"start": 37.471,
+			"end": 40.843,
+			"scene": "trap"
+		},
+		{
+			"text": "Pop only when strictly warmer.",
+			"start": 41.393,
+			"end": 43.559,
+			"scene": "trap"
+		},
+		{
+			"text": "Stack waiting days.",
+			"start": 44.959,
+			"end": 46.389,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Pop when beaten.",
+			"start": 46.839,
+			"end": 48.096,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Strictly warmer.",
+			"start": 48.546,
+			"end": 49.709,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "O(n) time, O(n) space.",
+			"start": 50.159,
+			"end": 52.564,
+			"scene": "recap",
+			"caption": false
+		}
+	]
+}

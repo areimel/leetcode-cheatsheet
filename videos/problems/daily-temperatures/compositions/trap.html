@@ -1,0 +1,51 @@
+<!-- III - Strictly warmer: on [70, 70], popping on equal gives day 0 a wrong wait. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #trap-p { left: 748px; top: 1003px; }
+    #trap-code { left: 640px; top: 1060px; font-size: 32px; padding: 14px 22px 16px; }
+  </style>
+  <div id="root" data-composition-id="trap" data-width="1080" data-height="1920">
+    <div id="trap-ground" class="lc-ground">
+      <div id="trap-stage" class="lc-stage">
+        <div id="trap-p" class="lc-plaque dt-plaque">70 &le; 70</div>
+        <div id="trap-code" class="lc-code">top <em>&lt;</em> today</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('trap'), S = '#trap-stage', V = LC.dailyTemps, ok = V.ink;
+      LC.backdrop('#trap-ground', 'night');
+      LC.screen(tl, '#trap-ground', { from: 'right' });
+      const { temps, wait, tray, today } = V.setup(S, 'trap', { values: [70, 70], size: 140, x: 402, y: { temps: 450, wait: 650 }, tray: { x: 490, y: 960, capacity: 2 }, today: 1, trayLabel: false });
+
+      // Line 0: both days land; day 0 waits; day 1 is equal, and the wrong rule pops it anyway.
+      const a = c.t(0);
+      LC.pop(tl, temps.all(), a + 0.1, { stagger: 0.06 });
+      LC.pop(tl, wait.all(), a + 0.35, { stagger: 0.06 });
+      LC.ink(tl, temps.cells[0], a + 1.1, ok.ochre);
+      tray.push(tl, 0, a + 1.15);
+      LC.pop(tl, today, a + 1.6);
+      LC.pop(tl, '#trap-p', a + 2.0);
+      tray.pop(tl, a + 2.4);
+      LC.ink(tl, temps.cells[0], a + 2.5, ok.paper);
+      LC.setCell(tl, wait, 0, 1, a + 2.6); LC.ink(tl, wait.cells[0], a + 2.6, ok.wrong);
+      LC.strike(tl, wait.cells[0], a + 2.95);
+      const bar = wait.cells[0].querySelector('.lc-strike');
+
+      // Line 1: the right rule: strictly less. Day 0 stays on the stack and keeps its zero.
+      const b = c.t(1);
+      LC.out(tl, '#trap-p', b);
+      LC.pop(tl, '#trap-code', b + 0.1);
+      LC.out(tl, bar, b + 0.5);
+      LC.setCell(tl, wait, 0, 0, b + 0.55); LC.ink(tl, wait.cells[0], b + 0.55, ok.paper);
+      LC.ink(tl, temps.cells[0], b + 0.8, ok.ochre);
+      tray.push(tl, 0, b + 0.85);
+      LC.ink(tl, temps.cells[1], b + 1.3, ok.ochre);
+      tray.push(tl, 1, b + 1.35);
+      LC.setCell(tl, wait, 1, 0, b + 1.5);
+      window.__timelines['trap'] = tl;
+    })();
+  </script>
+</template>

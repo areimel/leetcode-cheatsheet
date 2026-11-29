@@ -1,0 +1,43 @@
+<!-- III - Check the end: "((" never fails in the loop; return "stack is empty", not true. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #end-note { left: 640px; top: 820px; }
+    #end-bad { left: 54px; top: 1020px; line-height: 1.5; font-size: 32px; padding: 14px 22px 16px; }
+    #end-good { left: 54px; top: 1120px; font-size: 32px; padding: 14px 22px 16px; }
+    #end-stamp { left: 700px; top: 1100px; font-size: 52px; }
+  </style>
+  <div id="root" data-composition-id="end" data-width="1080" data-height="1920">
+    <div id="end-ground" class="lc-ground">
+      <div id="end-stage" class="lc-stage">
+        <div id="end-note" class="lc-plaque vp-plaque">loop ends</div>
+        <div id="end-bad" class="lc-code">return <em>True</em></div>
+        <div id="end-good" class="lc-code">return <em>not stack</em></div>
+        <div id="end-stamp" class="lc-stamp">false</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('end'), S = '#end-stage';
+      LC.backdrop('#end-ground', 'night');
+      LC.screen(tl, '#end-ground', { from: 'left' });
+      const { row, tray, tag } = LC.vp.setup(S, 'end', { values: ['(', '('], tag: 0 });
+      // Line 0: both openers pushed; every step passes; the loop just ends.
+      const a = c.t(0);
+      LC.pop(tl, tag, a + 0.1);
+      LC.ink(tl, row.cells[0], a + 0.5, LC.vp.ink.ochre); tray.push(tl, '(', a + 0.6);
+      LC.hop(tl, tag, row.tx(1), a + 1.4, { dur: 0.35 });
+      LC.ink(tl, row.cells[1], a + 1.8, LC.vp.ink.ochre); tray.push(tl, '(', a + 1.9);
+      LC.out(tl, tag, a + 2.6); LC.pop(tl, '#end-note', a + 2.6);
+      // Line 1: "return True" is wrong.
+      LC.pop(tl, '#end-bad', c.t(1) + 0.1);
+      LC.strike(tl, '#end-bad', c.t(1) + 1.0, { angle: 0 });
+      Object.assign(document.querySelector('#end-bad .lc-strike').style, { left: '0', width: '100%', height: '6px', top: '50%' });
+      // Line 2: the fix, and what it returns here.
+      LC.pop(tl, '#end-good', c.t(2) + 0.1);
+      LC.stamp(tl, '#end-stamp', c.end(2) - 0.2);
+      window.__timelines['end'] = tl;
+    })();
+  </script>
+</template>

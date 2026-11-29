@@ -1,0 +1,44 @@
+<!-- Hook: a stack that must know its minimum; scanning is O(n); one extra number per item makes it O(1). -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #hook-o1, #hook-on { left: 560px; top: 560px; font-size: 56px; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-ground" class="lc-ground">
+      <div id="hook-stage" class="lc-stage">
+        <div id="hook-seal" class="lc-seal mn-seal">低</div>
+        <div id="hook-on" class="lc-stamp">O(n)</div>
+        <div id="hook-o1" class="lc-stamp" style="border-color: var(--lc-teal); color: var(--lc-ink)">O(1)</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('hook'), S = '#hook-stage', M = LC.minStack;
+      LC.backdrop('#hook-ground', 'paper');
+      const tray = M.tray(S, 'hook', { label: 'stack', initial: [-2, 0, -3] });
+      const cells = [1, 2, 3].map((n) => M.cell('hook', n));
+      const ring = LC.token(S, { id: 'hook-ring', color: LC.C.red, size: 150 });
+      gsap.set(ring, { x: M.X + M.SIZE / 2 - ring._half, y: M.slotY(2) - ring._half });
+
+      // Line 1: the ring scans down through every item looking for the minimum; O(n).
+      const a = c.t(1) + 0.1, k = Math.min(1, (c.end(1) - c.t(1) - 0.5) / 1.8);
+      LC.pop(tl, ring, a - 0.05, { dur: 0.25 });
+      LC.tokenTo(tl, ring, { x: M.X + M.SIZE / 2, y: M.slotY(1) }, a + 0.6 * k, { dur: 0.5 * k });
+      LC.tokenTo(tl, ring, { x: M.X + M.SIZE / 2, y: M.slotY(0) }, a + 1.3 * k, { dur: 0.5 * k });
+      LC.stamp(tl, '#hook-on', c.end(1) - 0.15);
+
+      // Line 2: ring clears; every item gets its minimum so far beside its value; O(1).
+      LC.out(tl, ring, c.t(2) + 0.05);
+      LC.out(tl, '#hook-on', c.t(2) + 0.1);
+      const pairs = [M.pair(-2, -2), M.pair(0, -2), M.pair(-3, -3)];
+      cells.forEach((cell, i) => {
+        LC.swap(tl, cell, pairs[i], c.t(2) + 0.2 + i * 0.4, { style: M.FONT });
+        LC.ink(tl, cell, c.t(2) + 0.2 + i * 0.4, M.ink.teal);
+      });
+      LC.stamp(tl, '#hook-o1', c.t(2) + 1.5);
+      window.__timelines['hook'] = tl;
+    })();
+  </script>
+</template>

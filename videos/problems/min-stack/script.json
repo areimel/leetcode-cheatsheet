@@ -1,0 +1,130 @@
+{
+	"slug": "min-stack",
+	"title": "Min Stack",
+	"seal": "低",
+	"poster": 21.6,
+	"scenes": [
+		{
+			"id": "hook",
+			"lead": 0.5,
+			"lines": [
+				{
+					"text": "Design a stack that knows its minimum.",
+					"after": 0.1
+				},
+				{
+					"text": "Scanning for it on every call is O(n).",
+					"after": 0.1,
+					"say": "Scanning for it on every call is O of n."
+				},
+				{
+					"text": "One extra number makes it O(1).",
+					"say": "One extra number makes it O of one."
+				}
+			]
+		},
+		{
+			"id": "below",
+			"card": {
+				"numeral": "I",
+				"title": "Minimum So Far",
+				"sub": "Min Stack, idea one",
+				"color": "#d9776a"
+			},
+			"lines": [
+				{
+					"text": "A minimum depends only on what is below.",
+					"after": 0.1
+				},
+				{
+					"text": "Store it with each value.",
+					"after": 0.2
+				}
+			],
+			"tail": 0.4
+		},
+		{
+			"id": "walk",
+			"card": {
+				"numeral": "II",
+				"title": "Pairs On The Stack",
+				"sub": "Min Stack, idea two",
+				"color": "#6fb0a2"
+			},
+			"lines": [
+				{
+					"text": "Push -2, 0, -3, each with its minimum.",
+					"after": 0.2,
+					"say": "Push minus two, zero, minus three, each with its minimum."
+				},
+				{
+					"text": "getMin: the top pair says -3.",
+					"after": 0.2,
+					"say": "get min: the top pair says minus three."
+				},
+				{
+					"text": "Pop. Top is 0.",
+					"after": 0.1,
+					"say": "Pop. Top is zero."
+				},
+				{
+					"text": "getMin now says -2.",
+					"after": 0.2,
+					"say": "get min now says minus two."
+				}
+			],
+			"tail": 0.4
+		},
+		{
+			"id": "trap",
+			"card": {
+				"numeral": "III",
+				"title": "One Variable Fails",
+				"sub": "Min Stack, idea three",
+				"color": "#d7a03a"
+			},
+			"lines": [
+				{
+					"text": "One min variable holds -3.",
+					"after": 0.1,
+					"say": "One min variable holds minus three."
+				},
+				{
+					"text": "Pop removes it, and cannot roll back.",
+					"after": 0.2
+				},
+				{
+					"text": "Pairs roll back. The pair below says -2.",
+					"after": 0.3,
+					"say": "Pairs roll back. The pair below says minus two."
+				}
+			],
+			"tail": 0.4
+		},
+		{
+			"id": "recap",
+			"lines": [
+				{
+					"text": "Pair each value with its minimum.",
+					"caption": false,
+					"after": 0.1
+				},
+				{
+					"text": "Pop rolls it back.",
+					"caption": false,
+					"after": 0.1
+				},
+				{
+					"text": "No single global min.",
+					"caption": false,
+					"after": 0.1
+				},
+				{
+					"text": "O(1) time, O(n) space.",
+					"caption": false,
+					"say": "O of one time, O of n space."
+				}
+			]
+		}
+	]
+}

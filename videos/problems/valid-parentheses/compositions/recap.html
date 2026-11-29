@@ -1,0 +1,47 @@
+<!-- Recap: three ideas with a mini picture each, then time and space. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .recap-row { position: absolute; left: 120px; display: flex; align-items: center; gap: 28px; }
+    .recap-row p { font: 500 64px/1 var(--lc-serif); letter-spacing: 0.02em; white-space: nowrap; }
+    #recap-line { position: absolute; left: 100px; top: 1130px; width: 740px; font: 500 56px/1.15 var(--lc-serif); color: var(--lc-ink); }
+    #recap-seal { position: absolute; left: 880px; top: 1160px; width: 110px; height: 110px; font-size: 72px; }
+    #recap-a { position: absolute; left: 770px; top: 760px; }
+    #recap-b { position: absolute; left: 890px; top: 760px; }
+  </style>
+  <div id="root" data-composition-id="recap" data-width="1080" data-height="1920">
+    <div id="recap-ground" class="lc-ground">
+      <div id="recap-stage" class="lc-stage">
+        <div id="recap-r0" class="recap-row" style="top: 545px"><div class="lc-chip" style="--c: #d9776a">I</div><p>Newest open first</p></div>
+        <div id="recap-r1" class="recap-row" style="top: 800px"><div class="lc-chip" style="--c: #6fb0a2">II</div><p>Pop and compare</p></div>
+        <div id="recap-r2" class="recap-row" style="top: 950px"><div class="lc-chip" style="--c: #d7a03a">III</div><p>Empty at the end</p></div>
+        <div id="recap-a" class="lc-cell lc-cell--solo" style="--s: 96px; font-size: 54px">(</div>
+        <div id="recap-b" class="lc-cell lc-cell--solo" style="--s: 96px; font-size: 54px">)</div>
+        <div id="recap-line">O(n) time, O(n) space.</div>
+        <div id="recap-seal" class="lc-seal">対</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('recap'), S = '#recap-stage';
+      LC.backdrop('#recap-ground', 'paper');
+      LC.screen(tl, '#recap-ground', { from: 'down' });
+      const t0 = LC.stack(S, { id: 'recap-t0', x: 780, y: 440, size: 96, capacity: 2 });
+      const t2 = LC.stack(S, { id: 'recap-t2', x: 880, y: 915, size: 96, capacity: 1 });
+      ['#recap-r0', '#recap-r1', '#recap-r2'].forEach((r, i) =>
+        tl.fromTo(r, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: 'expo.out' }, c.t(i)));
+      // Row 1: openers rest in the tray.
+      LC.pop(tl, t0.el, c.t(0) + 0.1);
+      ['(', '['].forEach((v, i) => t0.push(tl, v, c.t(0) + 0.3 + i * 0.2));
+      // Row 2: a closer meets an opener.
+      LC.pop(tl, '#recap-a', c.t(1) + 0.2); LC.pop(tl, '#recap-b', c.t(1) + 0.5);
+      // Row 3: an empty tray.
+      LC.pop(tl, t2.el, c.t(2) + 0.2);
+      // Last line: complexity and the seal.
+      LC.blurIn(tl, '#recap-line', c.t(3) + 0.2, { dur: 0.3 });
+      LC.stamp(tl, '#recap-seal', c.end(3) - 0.25, { from: 16, to: 5 });
+      window.__timelines['recap'] = tl;
+    })();
+  </script>
+</template>

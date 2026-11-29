@@ -1,0 +1,55 @@
+{
+	"slug": "daily-temperatures",
+	"title": "Daily Temperatures",
+	"seal": "暖",
+	"poster": 36,
+	"scenes": [
+		{
+			"id": "hook",
+			"lead": 0.5,
+			"lines": [
+				{ "text": "How long until each day gets warmer?", "after": 0.1 },
+				{ "text": "Brute force rescans from every day: n squared when temps fall.", "after": 0.1 },
+				{ "text": "Many days wait on one warmer day. Use a stack." }
+			]
+		},
+		{
+			"id": "waiting",
+			"card": { "numeral": "I", "title": "The Waiting Stack", "sub": "Daily Temperatures, idea one", "color": "#d9776a" },
+			"lines": [
+				{ "text": "Days 2, 3, 4 still wait.", "say": "Days two, three, four still wait.", "after": 0.6 },
+				{ "text": "Temperatures never rise, bottom to top.", "after": 0.2 }
+			],
+			"tail": 0.3
+		},
+		{
+			"id": "walk",
+			"card": { "numeral": "II", "title": "Pop When Beaten", "sub": "Daily Temperatures, idea two", "color": "#6fb0a2" },
+			"lines": [
+				{ "text": "Day 5 is 72. It beats 69 and 71.", "say": "Day five is seventy-two. It beats sixty-nine and seventy-one.", "after": 0.1 },
+				{ "text": "Pop both, writing i minus j.", "after": 0.4 },
+				{ "text": "72 stops at 75. Push it.", "say": "Seventy-two stops at seventy-five. Push it.", "after": 0.1 },
+				{ "text": "Day 6 pops 5, then 2. Leftovers stay zero.", "say": "Day six pops five, then two. Leftovers stay zero.", "after": 0.5 }
+			],
+			"tail": 0.3
+		},
+		{
+			"id": "trap",
+			"card": { "numeral": "III", "title": "Strictly Warmer", "sub": "Daily Temperatures, idea three", "color": "#d7a03a" },
+			"lines": [
+				{ "text": "Try 70, 70. Popping on equal is wrong.", "say": "Try seventy, seventy. Popping on equal is wrong.", "after": 0.2 },
+				{ "text": "Pop only when strictly warmer.", "after": 0.2 }
+			],
+			"tail": 0.3
+		},
+		{
+			"id": "recap",
+			"lines": [
+				{ "text": "Stack waiting days.", "caption": false, "after": 0.1 },
+				{ "text": "Pop when beaten.", "caption": false, "after": 0.1 },
+				{ "text": "Strictly warmer.", "caption": false, "after": 0.1 },
+				{ "text": "O(n) time, O(n) space.", "say": "O of n time, O of n space.", "caption": false }
+			]
+		}
+	]
+}

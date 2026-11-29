@@ -1,0 +1,33 @@
+<!-- I - Newest open bracket: a closer must match the top of the stack. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #newest-note { left: 700px; }
+  </style>
+  <div id="root" data-composition-id="newest" data-width="1080" data-height="1920">
+    <div id="newest-ground" class="lc-ground">
+      <div id="newest-stage" class="lc-stage">
+        <div id="newest-note" class="lc-plaque vp-plaque" style="top: 860px">newest</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('newest'), S = '#newest-stage';
+      LC.backdrop('#newest-ground', 'dawn');
+      LC.screen(tl, '#newest-ground', { from: 'right' });
+      const { row, tray, tag } = LC.vp.setup(S, 'newest', { values: ['(', '[', ')', ']'], initial: ['(', '['], tag: 2 });
+      gsap.set(row.cells.slice(0, 2), LC.vp.ochre);   // openers already pushed
+      LC.hide(tag);
+      // Line 0: the closer arrives; an arc runs from it to the newest opener, the top of the stack.
+      const topY = LC.vp.slotY(1);
+      const arc = LC.arc(S, { id: 'newest-arc', from: { x: row.cx(2), y: row.y + row.size + 60 }, to: { x: tray.cx - 80, y: topY }, height: -120, color: 'var(--lc-ink)', width: 6 });
+      LC.pop(tl, tag, c.t(0) + 0.1);
+      LC.arcDraw(tl, arc, c.t(0) + 1.2, { dur: 0.6 });
+      LC.ink(tl, row.cells[1], c.t(0) + 1.9, LC.vp.ink.teal);
+      // Line 1: the newest unfinished thing is the top.
+      LC.pop(tl, '#newest-note', c.t(1) + 0.2);
+      window.__timelines['newest'] = tl;
+    })();
+  </script>
+</template>

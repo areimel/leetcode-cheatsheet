@@ -1,0 +1,56 @@
+{
+	"slug": "valid-parentheses",
+	"title": "Valid Parentheses",
+	"seal": "対",
+	"poster": 31,
+	"scenes": [
+		{
+			"id": "hook",
+			"lead": 0.5,
+			"lines": [
+				{ "text": "Is this bracket string valid?", "after": 0.2 },
+				{ "text": "The counts match, yet it is invalid.", "after": 0.2 },
+				{ "text": "Counting fails; a stack keeps the order." }
+			]
+		},
+		{
+			"id": "newest",
+			"card": { "numeral": "I", "title": "Newest Open Bracket", "sub": "Valid Parentheses, idea one", "color": "#d9776a" },
+			"lines": [
+				{ "text": "A closer must match the most recently opened bracket.", "after": 0.2 },
+				{ "text": "The newest unfinished thing is a stack's top.", "after": 0.2 }
+			],
+			"tail": 0.4
+		},
+		{
+			"id": "walk",
+			"card": { "numeral": "II", "title": "Push, Pop, Compare", "sub": "Valid Parentheses, idea two", "color": "#6fb0a2" },
+			"lines": [
+				{ "text": "Push each opener: ( then [.", "say": "Push each opener: open paren, then open bracket.", "after": 0.2 },
+				{ "text": "A closing paren arrives.", "say": "A closing paren arrives.", "after": 0.2 },
+				{ "text": "Pop the top: it is a square bracket.", "after": 0.2 },
+				{ "text": "No match, so return false.", "after": 0.3 }
+			],
+			"tail": 0.4
+		},
+		{
+			"id": "end",
+			"card": { "numeral": "III", "title": "Check the End", "sub": "Valid Parentheses, idea three", "color": "#d7a03a" },
+			"lines": [
+				{ "text": "Try two open parens. The loop never fails.", "after": 0.2 },
+				{ "text": "Returning true here is wrong.", "after": 0.2 },
+				{ "text": "Return whether the stack is empty.", "after": 0.3 }
+			],
+			"tail": 0.4
+		},
+		{
+			"id": "recap",
+			"lines": [
+				{ "text": "Newest open first.", "caption": false, "after": 0.1 },
+				{ "text": "Pop and compare.", "caption": false, "after": 0.1 },
+				{ "text": "Empty at the end.", "caption": false, "after": 0.1 },
+				{ "text": "O(n) time, O(n) space.", "say": "O of n time, O of n space.", "caption": false }
+			]
+		}
+	]
+}
