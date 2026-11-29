@@ -1,0 +1,54 @@
+<!-- Recap: the three ideas named in a column with a mini picture each, then the one line to remember. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .recap-row { position: absolute; left: 108px; display: flex; align-items: center; gap: 30px; }
+    .recap-row p { font: 600 64px/1 var(--lc-serif); letter-spacing: 0.02em; white-space: nowrap; }
+    #recap-line { position: absolute; left: 0; top: 1150px; width: 1080px; text-align: center; font: 600 56px/1.1 var(--lc-serif); }
+    #recap-seal { position: absolute; left: 480px; top: 1292px; width: 120px; height: 120px; font-size: 80px; }
+  </style>
+  <div id="root" data-composition-id="recap" data-width="1080" data-height="1920">
+    <div id="recap-ground" class="lc-ground">
+      <div id="recap-stage" class="lc-stage">
+        <div id="recap-r0" class="recap-row" style="top: 446px"><div class="lc-chip" style="--c: #d9776a">I</div><p>Smallest on top</p></div>
+        <div id="recap-r1" class="recap-row" style="top: 626px"><div class="lc-chip" style="--c: #6fb0a2">II</div><p>Cap it at k</p></div>
+        <div id="recap-r2" class="recap-row" style="top: 806px"><div class="lc-chip" style="--c: #d7a03a">III</div><p>Read the root</p></div>
+        <div id="recap-line">The weakest of the best<br />sits on top.</div>
+        <div id="recap-seal" class="lc-seal">山</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('recap'), S = '#recap-stage';
+      LC.backdrop('#recap-ground', 'paper');
+      LC.screen(tl, '#recap-ground', { from: 'down' });
+      const mini = (id, y, vals, root) => {
+        const T = LC.tree(S, { id, values: vals, x: 860, y, width: 130, levelGap: 78, size: 58 });
+        gsap.set(T.nodes[0], { backgroundColor: root, color: LC.C.ink });
+        return T;
+      };
+      const a = mini('recap-m0', 450, [1, 2, 3], LC.C.coral);
+      const b = mini('recap-m1', 630, [2, 3, 3], LC.C.coral);
+      const d = mini('recap-m2', 810, [4, 5, 5], LC.C.ochre);
+      const gone = LC.cells(S, { id: 'recap-gone', values: [1], x: 960, y: 640, size: 56, gap: 1, index: false }).cells[0];
+      const ring = LC.token(S, { id: 'recap-ring', color: LC.C.red, size: 58 });
+      const p = d.pos(0);
+      gsap.set(ring, { x: p.x - ring._half, y: p.y - ring._half });
+      [a, b, d].forEach((m, i) => {
+        tl.fromTo(`#recap-r${i}`, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: 'expo.out' }, c.t(i));
+        m.nodes.forEach((n, k) => { if (k) LC.draw(tl, m.edges[k], c.t(i) + 0.2); LC.pop(tl, n, c.t(i) + 0.12 + k * 0.08); });
+      });
+      LC.pop(tl, gone, c.t(1) + 0.5); LC.strike(tl, gone, c.t(1) + 0.9);
+      LC.pop(tl, ring, c.t(2) + 0.5);
+
+      // The final line: the heap [4, 5, 5, 6] lands, the line prints under it, the seal is pressed.
+      const h = LC.tree(S, { id: 'recap-h', values: [4, 5, 5, 6], x: 540, y: 910, width: 190, levelGap: 66, size: 64 });
+      gsap.set(h.nodes[0], { backgroundColor: LC.C.ochre, color: LC.C.ink });
+      h.nodes.forEach((n, k) => { if (k) LC.draw(tl, h.edges[k], c.t(3) + 0.1); LC.pop(tl, n, c.t(3) + k * 0.1); });
+      LC.blurIn(tl, '#recap-line', c.t(3) + 0.6, { dur: 0.3 });
+      LC.stamp(tl, '#recap-seal', c.end(3) - 0.3, { from: 16, to: 5 });
+      window.__timelines['recap'] = tl;
+    })();
+  </script>
+</template>

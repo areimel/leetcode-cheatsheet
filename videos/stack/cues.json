@@ -1,0 +1,206 @@
+{
+	"total": 55.857,
+	"scenes": {
+		"hook": {
+			"start": 0,
+			"duration": 10.765,
+			"lines": [
+				{
+					"text": "For each day, how long until it gets warmer?",
+					"start": 0.5,
+					"end": 3.336
+				},
+				{
+					"text": "Brute force rescans right from every day.",
+					"start": 3.886,
+					"end": 6.847
+				},
+				{
+					"text": "Three stack steps do it in one pass.",
+					"start": 7.697,
+					"end": 10.065
+				}
+			]
+		},
+		"waiting": {
+			"start": 10.765,
+			"duration": 9.009,
+			"lines": [
+				{
+					"text": "One: push each day's index while it waits.",
+					"start": 0.9,
+					"end": 3.504
+				},
+				{
+					"text": "Bottom to top, the temperatures never go up.",
+					"start": 5.054,
+					"end": 7.909
+				}
+			]
+		},
+		"beaten": {
+			"start": 19.773,
+			"duration": 12.375,
+			"lines": [
+				{
+					"text": "Two: a warmer day pops what it beats.",
+					"start": 0.9,
+					"end": 3.268
+				},
+				{
+					"text": "Each pop writes its wait: i − j.",
+					"start": 3.918,
+					"end": 6.647
+				},
+				{
+					"text": "72 stops at 75 and waits.",
+					"start": 7.897,
+					"end": 11.075
+				}
+			]
+		},
+		"once": {
+			"start": 32.148,
+			"duration": 12.353,
+			"lines": [
+				{
+					"text": "Three: 76 clears the rest of the stack.",
+					"start": 0.9,
+					"end": 3.724
+				},
+				{
+					"text": "Day 4 is left over: zero.",
+					"start": 5.074,
+					"end": 7.543
+				},
+				{
+					"text": "Pushed once, popped at most once: O(n).",
+					"start": 8.193,
+					"end": 11.053
+				}
+			]
+		},
+		"recap": {
+			"start": 44.502,
+			"duration": 9.755,
+			"lines": [
+				{
+					"text": "The waiting stack.",
+					"start": 0.9,
+					"end": 2.167
+				},
+				{
+					"text": "Pop when beaten.",
+					"start": 2.517,
+					"end": 3.773
+				},
+				{
+					"text": "Once in, once out.",
+					"start": 4.124,
+					"end": 5.491
+				},
+				{
+					"text": "The newest unfinished thing is always on top.",
+					"start": 6.041,
+					"end": 9.055
+				}
+			]
+		}
+	},
+	"lines": [
+		{
+			"text": "For each day, how long until it gets warmer?",
+			"start": 0.5,
+			"end": 3.336,
+			"scene": "hook"
+		},
+		{
+			"text": "Brute force rescans right from every day.",
+			"start": 3.886,
+			"end": 6.847,
+			"scene": "hook"
+		},
+		{
+			"text": "Three stack steps do it in one pass.",
+			"start": 7.697,
+			"end": 10.065,
+			"scene": "hook"
+		},
+		{
+			"text": "One: push each day's index while it waits.",
+			"start": 11.665,
+			"end": 14.269,
+			"scene": "waiting"
+		},
+		{
+			"text": "Bottom to top, the temperatures never go up.",
+			"start": 15.819,
+			"end": 18.673,
+			"scene": "waiting"
+		},
+		{
+			"text": "Two: a warmer day pops what it beats.",
+			"start": 20.673,
+			"end": 23.041,
+			"scene": "beaten"
+		},
+		{
+			"text": "Each pop writes its wait: i − j.",
+			"start": 23.691,
+			"end": 26.421,
+			"scene": "beaten"
+		},
+		{
+			"text": "72 stops at 75 and waits.",
+			"start": 27.671,
+			"end": 30.848,
+			"scene": "beaten"
+		},
+		{
+			"text": "Three: 76 clears the rest of the stack.",
+			"start": 33.048,
+			"end": 35.872,
+			"scene": "once"
+		},
+		{
+			"text": "Day 4 is left over: zero.",
+			"start": 37.222,
+			"end": 39.691,
+			"scene": "once"
+		},
+		{
+			"text": "Pushed once, popped at most once: O(n).",
+			"start": 40.341,
+			"end": 43.202,
+			"scene": "once"
+		},
+		{
+			"text": "The waiting stack.",
+			"start": 45.402,
+			"end": 46.668,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Pop when beaten.",
+			"start": 47.018,
+			"end": 48.275,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Once in, once out.",
+			"start": 48.625,
+			"end": 49.992,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "The newest unfinished thing is always on top.",
+			"start": 50.542,
+			"end": 53.557,
+			"scene": "recap",
+			"caption": false
+		}
+	]
+}

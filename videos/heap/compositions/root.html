@@ -1,0 +1,110 @@
+<!-- III · Read the Root: the root of the size-k min-heap is the answer; cost; flip for k smallest. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .rt-pl { position: absolute; padding: 8px 22px 12px; font-size: 40px; font-weight: 600; white-space: nowrap; }
+    #root-label, #root-label2 { left: 54px; top: 676px; }
+    #root-small { left: 54px; top: 772px; font-size: 32px; }
+    #root-k { left: 790px; top: 578px; }
+    #root-loop { position: absolute; left: 266px; top: 622px; width: 494px; height: 464px; border: 7px solid var(--lc-ochre); border-radius: 80px; }
+    #root-top4 { position: absolute; left: 772px; top: 850px; font: italic 600 38px/1 var(--lc-serif); color: var(--lc-ink); }
+    #root-row { position: absolute; left: 60px; top: 1112px; display: flex; gap: 18px; align-items: center; }
+    #root-row > * { position: relative; font-size: 34px; padding: 12px 22px 14px; }
+    #root-row .lc-stamp { font-size: 34px; padding: 6px 16px 9px; }
+  </style>
+  <div id="root" data-composition-id="root" data-width="1080" data-height="1920">
+    <div id="root-ground" class="lc-ground">
+      <div id="root-stage" class="lc-stage">
+        <div id="root-label" class="lc-plaque rt-pl">min-heap</div>
+        <div id="root-label2" class="lc-plaque rt-pl">max-heap</div>
+        <div id="root-small" class="lc-plaque rt-pl">k smallest</div>
+        <div id="root-k" class="lc-plaque rt-pl">k = 4</div>
+        <div id="root-loop"></div>
+        <div id="root-top4">top four</div>
+        <div id="root-row">
+          <div id="root-stamp" class="lc-stamp">4th largest = 4</div>
+          <div id="root-fast" class="lc-code">O(n log k)</div>
+          <div id="root-slow" class="lc-code" style="position: relative">O(n log n)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('root');
+      LC.backdrop('#root-ground', 'dawn');
+      LC.screen(tl, '#root-ground', { from: 'right' });
+      // Heap slots (local helper, a kit need): LC.tree at 5 slots; nodes never move, numbers cross-fade inside them.
+      const S = '#root-stage', T = LC.tree(S, { id: 'root-t', values: [0, 0, 0, 0, 0], y: 652, width: 440, levelGap: 160, size: 96 });
+      const cur = [null, null, null, null, null], base = cur.map(() => LC.C.paper), at = (i) => T.pos(i);
+      T.nodes.forEach((n) => { n.innerHTML = ''; });
+      gsap.set(T.all(), { opacity: 0 });
+      const span = (i, v, on) => {
+        const s = LC.el('span', '', T.nodes[i], String(v), { position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' });
+        gsap.set(s, { autoAlpha: on ? 1 : 0 });
+        return s;
+      };
+      const heap = {
+        init(vals, root) {
+          vals.forEach((v, i) => { cur[i] = v; T.nodes[i]._s = span(i, v, 1); gsap.set([T.nodes[i], T.edges[i]].filter(Boolean), { opacity: 1 }); });
+          base[0] = root; gsap.set(T.nodes[0], { backgroundColor: root });
+        },
+        ink(tl, color, t) { base[0] = color; tl.to(T.nodes[0], { backgroundColor: color, duration: 0.25 }, t); },
+        set(tl, vals, t, flash = []) {
+          cur.forEach((a, i) => {
+            const b = vals[i] ?? null, n = T.nodes[i], e = T.edges[i];
+            if (a === b) return;
+            if (a == null) { // slot fills
+              n._s = span(i, b, 1);
+              tl.fromTo(n, { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.3, ease: 'back.out(1.7)', immediateRender: false }, t);
+              if (e) tl.fromTo(e, { opacity: 0 }, { opacity: 1, duration: 0.25, immediateRender: false }, t);
+            } else if (b == null) { // slot empties
+              tl.to([n, e].filter(Boolean), { opacity: 0, duration: 0.25 }, t).set(n._s, { autoAlpha: 0 }, t + 0.26);
+            } else { // value changes: cross-fade
+              const nu = span(i, b, 0), old = n._s;
+              n._s = nu;
+              tl.fromTo(old, { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: 14, duration: 0.22, ease: 'power1.in', immediateRender: false }, t);
+              tl.fromTo(nu, { autoAlpha: 0, y: -14 }, { autoAlpha: 1, y: 0, duration: 0.22, ease: 'power2.out', immediateRender: false }, t + 0.12);
+            }
+            cur[i] = b;
+          });
+          flash.forEach((i) => { tl.to(T.nodes[i], { backgroundColor: LC.C.sky, duration: 0.12 }, t); tl.to(T.nodes[i], { backgroundColor: base[i], duration: 0.25 }, t + 0.4); });
+        },
+      };
+      // A copy of a number travels from a to b (centres): sideways first, then down, so it arcs.
+      const fly = (tl, v, a, b, t, d = 0.42) => {
+        const f = LC.el('div', 'lc-node lc-node--round', LC.$(S), String(v), { left: a.x - 48 + 'px', top: a.y - 48 + 'px' });
+        f.style.setProperty('--s', '96px');
+        gsap.set(f, { opacity: 0 });
+        tl.set(f, { opacity: 1 }, t).to(f, { x: b.x - a.x, duration: d, ease: 'power2.out' }, t).to(f, { y: b.y - a.y, duration: d, ease: 'power2.in' }, t).set(f, { opacity: 0 }, t + d);
+      };
+      const nums = LC.cells(S, { id: 'root-nums', values: [3, 2, 3, 1, 2, 4, 5, 5, 6], y: 450, size: 96, index: false });
+      const feed = (tl, i, slot, t) => { tl.to(nums.cells[i], { opacity: 0.4, duration: 0.2 }, t); fly(tl, nums.cells[i]._cur.textContent, { x: nums.cx(i), y: 498 }, at(slot), t); };
+      const rootTag = LC.tag(S, { y: 652, size: 96, tx: () => 470 }, { id: 'root-root', text: 'root', color: LC.C.red });
+      heap.init([4, 5, 5, 6], LC.C.coral);
+      gsap.set(nums.cells, { opacity: 0.4 });
+      LC.label(S, { id: 'root-outl', text: 'out', x: 960, y: 664 });
+      [1, 2, 2, 3, 3].forEach((v, k) => { const o = LC.cells(S, { id: 'root-out' + k, values: [v], x: 925, y: 700 + k * 90, size: 70, gap: 1, index: false }).cells[0]; LC.strike(tl, o, 0, { dur: 0.01 }); });
+      gsap.set('#root-fast, #root-slow', { fontSize: 34, padding: '12px 22px 14px' });
+      gsap.set('#root-label2', { opacity: 0, transformPerspective: 700 });
+      gsap.set('#root-label', { transformPerspective: 700 });
+      LC.hide(['#root-loop', '#root-top4', '#root-small', '#root-stamp', '#root-fast', '#root-slow']);
+      LC.strike(tl, '#root-slow', c.t(2) + 1.3);
+
+      // "the root is the weakest of the four": a loop round all four nodes, root turns ochre.
+      LC.draw(tl, '#root-loop', c.t(0) + 0.5, { dur: 0.7 });
+      LC.blurIn(tl, '#root-top4', c.t(0) + 1.1);
+      heap.ink(tl, LC.C.ochre, c.t(0) + 1.5);
+      // "So it's the 4th largest: 4."
+      LC.stamp(tl, '#root-stamp', c.t(1) + 0.6);
+      // "Cost": the cheap bound lands, the dear one beside it is struck.
+      LC.pop(tl, '#root-fast', c.t(2) + 0.3);
+      LC.pop(tl, '#root-slow', c.t(2) + 0.9);
+      // "For k smallest, use a max-heap": the label flips over.
+      tl.to('#root-label', { rotationX: 90, opacity: 0, duration: 0.2, ease: 'power2.in' }, c.t(3) + 0.2);
+      tl.fromTo('#root-label2', { rotationX: -90, opacity: 0 }, { rotationX: 0, opacity: 1, duration: 0.25, ease: 'power2.out', immediateRender: false }, c.t(3) + 0.4);
+      LC.pop(tl, '#root-small', c.t(3) + 1.0);
+      window.__timelines['root'] = tl;
+    })();
+  </script>
+</template>

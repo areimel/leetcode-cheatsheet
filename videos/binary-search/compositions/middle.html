@@ -1,0 +1,44 @@
+<!-- I · Look in the Middle: lo and hi bound the range, mid = lo + half the gap. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #middle-target { position: absolute; left: 90px; top: 440px; padding: 8px 26px 12px; font-size: 46px; font-weight: 600; }
+    #middle-codewrap { position: absolute; left: 0; top: 1010px; width: 1080px; display: flex; justify-content: center; }
+    #middle-code { position: relative; }
+    #middle-sum { display: inline-block; }
+  </style>
+  <div id="root" data-composition-id="middle" data-width="1080" data-height="1920">
+    <div id="middle-ground" class="lc-ground">
+      <div id="middle-stage" class="lc-stage">
+        <div id="middle-target" class="lc-plaque">target 9</div>
+        <div id="middle-codewrap"><div id="middle-code" class="lc-code">mid = lo + (hi - lo) // 2
+<span id="middle-sum">0 + 5 // 2 = <em>2</em></span></div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('middle'), S = '#middle-stage';
+      LC.backdrop('#middle-ground', 'night');
+      LC.screen(tl, '#middle-ground', { from: 'left' });
+      const row = LC.cells(S, { id: 'middle-nums', values: [-1, 0, 3, 5, 9, 12], y: 620, size: 145 });
+      const lo = LC.tag(S, row, { id: 'middle-lo', text: 'lo', color: LC.C.teal, dir: 'down', at: 0, light: true });
+      const hi = LC.tag(S, row, { id: 'middle-hi', text: 'hi', color: LC.C.ochre, dir: 'down', at: 5, light: true });
+      const mid = LC.tag(S, row, { id: 'middle-mid', text: 'mid', color: LC.C.red, at: 2 });
+      const W = LC.window(S, row, { id: 'middle-win', from: 0, to: 0, color: LC.C.sky });
+      const drop = (el, t, dy) => tl.fromTo(el, { opacity: 0, y: dy }, { opacity: 1, y: 0, duration: 0.42, ease: 'back.out(1.7)' }, t);
+
+      // "lo and hi mark where 9 could be": two tags drop on the ends, then the frame opens over the whole row.
+      drop(lo, c.t(0) + 0.9, 70);
+      drop(hi, c.t(0) + 1.4, 70);
+      LC.show(tl, W.el, c.end(0) - 0.5);
+      LC.windowTo(tl, W, 0, 5, c.end(0) - 0.4, { dur: 0.55 });
+
+      // "Check the middle": the formula lands, the sum types in, mid drops on cell 2.
+      LC.pop(tl, '#middle-code', c.t(1) + 0.2);
+      tl.fromTo('#middle-sum', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.7, ease: 'steps(14)' }, c.t(1) + 1.3);
+      drop(mid, c.end(1) - 0.3, -70);
+      window.__timelines['middle'] = tl;
+    })();
+  </script>
+</template>

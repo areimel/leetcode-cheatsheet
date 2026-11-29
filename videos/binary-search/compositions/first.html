@@ -1,0 +1,56 @@
+<!-- III · The First True: a test that flips once, F F F F T T, and the same search finds the flip. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #first-target { position: absolute; left: 90px; top: 440px; padding: 8px 26px 12px; font-size: 46px; font-weight: 600; }
+    #first-rule { position: absolute; width: 8px; background: var(--lc-ink); border-radius: 4px; }
+    .first-name { position: absolute; top: 1150px; padding: 6px 22px 10px; font-size: 40px; font-weight: 600; white-space: nowrap; }
+    #first-four { left: 720px; top: 1060px; font-size: 52px; }
+  </style>
+  <div id="root" data-composition-id="first" data-width="1080" data-height="1920">
+    <div id="first-ground" class="lc-ground">
+      <div id="first-stage" class="lc-stage">
+        <div id="first-target" class="lc-plaque">target 9</div>
+        <div id="first-rule"></div>
+        <div id="first-n0" class="first-name lc-plaque" style="left: 70px">minimum speed</div>
+        <div id="first-n1" class="first-name lc-plaque" style="left: 460px">first bad version</div>
+        <div id="first-four" class="lc-stamp">4</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('first'), S = '#first-stage';
+      LC.backdrop('#first-ground', 'dusk');
+      LC.screen(tl, '#first-ground', { from: 'up' });
+      const row = LC.cells(S, { id: 'first-nums', values: [-1, 0, 3, 5, 9, 12], y: 620, size: 145 });
+      const test = LC.cells(S, { id: 'first-test', values: ['F', 'F', 'F', 'F', 'T', 'T'], y: 900, size: 145, index: false });
+      const label = LC.label(S, { id: 'first-label', text: 'nums[i] ≥ 9 ?', x: test.lx(0) + 150, y: 862 });
+      const rx = test.lx(4) + 2;
+      gsap.set('#first-rule', { left: rx - 4, top: 600, height: 460 });
+      const ring = LC.token(S, { id: 'first-ring', color: LC.C.red, size: 100 });
+      const pos = (i) => ({ x: test.cx(i), y: test.y + test.size / 2 });
+      tl.set(ring, { x: pos(3).x - ring._half, y: pos(3).y - ring._half }, 0);
+      LC.hide(['#first-n0', '#first-n1', '#first-four']);
+
+      // "any test that flips once": the test label, then the F F F F T T row lands left to right.
+      LC.blurIn(tl, label, c.t(0) + 0.5);
+      LC.pop(tl, test.all(), c.t(0) + 1.3, { stagger: 0.12 });
+
+      // "False, false, false, then true stays true": coral then green, then a rule where it flips.
+      [0, 1, 2, 3].forEach((i) => LC.ink(tl, test.cells[i], c.t(1) + 0.1 + i * 0.35, { bg: LC.C.coral, fg: LC.C.ink }));
+      [4, 5].forEach((i) => LC.ink(tl, test.cells[i], c.t(1) + 1.7 + (i - 4) * 0.25, { bg: LC.C.green, fg: LC.C.ink }));
+      tl.fromTo('#first-rule', { opacity: 1, clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.5, ease: 'power2.out' }, c.end(1) - 0.3);
+
+      // "minimum speed, first bad version": two names, then the ring runs the search 3 -> 5 -> 4.
+      LC.pop(tl, '#first-n0', c.t(2) + 0.2);
+      LC.pop(tl, '#first-n1', c.t(2) + 0.9);
+      const r0 = c.t(2) + 1.8, hop = (i, t) => LC.tokenTo(tl, ring, pos(i), t, { dur: 0.5 });
+      LC.pop(tl, ring, r0);
+      hop(5, r0 + 0.9);
+      hop(4, r0 + 1.8);
+      LC.stamp(tl, '#first-four', r0 + 2.5);
+      window.__timelines['first'] = tl;
+    })();
+  </script>
+</template>

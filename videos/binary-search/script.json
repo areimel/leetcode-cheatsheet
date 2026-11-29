@@ -1,0 +1,52 @@
+{
+	"slug": "binary-search",
+	"title": "Binary Search",
+	"seal": "半",
+	"poster": 30,
+	"scenes": [
+		{
+			"id": "hook",
+			"lead": 0.5,
+			"lines": [
+				{ "text": "A scan for 9 checks cell after cell.", "say": "A scan for nine checks cell after cell.", "after": 0.4 },
+				{ "text": "That ignores that the row is sorted.", "after": 0.4 },
+				{ "text": "Three ideas halve the range every step.", "after": 0.4 }
+			]
+		},
+		{
+			"id": "middle",
+			"card": { "numeral": "I", "title": "Look in the Middle", "sub": "binary search, idea one", "color": "#d9776a" },
+			"lines": [
+				{ "text": "One: lo and hi mark where 9 could be.", "say": "One: low and high mark where nine could be.", "after": 0.3 },
+				{ "text": "Check the middle: lo plus half the gap.", "say": "Check the middle: low, plus half the gap.", "after": 0.8 }
+			]
+		},
+		{
+			"id": "half",
+			"card": { "numeral": "II", "title": "Drop the Half", "sub": "binary search, idea two", "color": "#6fb0a2" },
+			"lines": [
+				{ "text": "Two: 3 < 9, so drop the left half.", "say": "Two: three is less than nine, so drop the left half.", "after": 0.4 },
+				{ "text": "Mid is out too: lo = mid + 1.", "say": "Mid is out too: low becomes mid plus one.", "after": 0.4 },
+				{ "text": "New middle: 9. Found at index 4.", "say": "New middle: nine. Found, at index four.", "after": 0.8 }
+			]
+		},
+		{
+			"id": "first",
+			"card": { "numeral": "III", "title": "The First True", "sub": "binary search, idea three", "color": "#d7a03a" },
+			"lines": [
+				{ "text": "Three: any test that flips once works too.", "after": 0.3 },
+				{ "text": "False, false, false, then true stays true.", "after": 0.4 },
+				{ "text": "Minimum speed, first bad version: find the first true.", "after": 1.0 }
+			]
+		},
+		{
+			"id": "recap",
+			"lines": [
+				{ "text": "Look in the middle.", "caption": false },
+				{ "text": "Drop the half.", "caption": false },
+				{ "text": "Find the first true.", "after": 0.2, "caption": false },
+				{ "text": "Each look throws half away.", "caption": false }
+			]
+		}
+	]
+}

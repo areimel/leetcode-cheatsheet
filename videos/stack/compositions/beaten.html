@@ -1,0 +1,75 @@
+<!-- II - Pop when beaten: a warmer day pops what it beats and writes the wait; 72 stops at 75. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .beaten-plaque { position: absolute; left: 748px; padding: 8px 20px 12px; font: 500 36px/1.1 var(--lc-mono); white-space: nowrap; }
+    #beaten-code { left: 70px; top: 1000px; font-size: 32px; padding: 14px 22px 16px; }
+    .beaten-sub { position: absolute; width: 130px; text-align: center; font: 500 28px/1 var(--lc-mono); color: var(--lc-paper); }
+  </style>
+  <div id="root" data-composition-id="beaten" data-width="1080" data-height="1920">
+    <div id="beaten-ground" class="lc-ground">
+      <div id="beaten-stage" class="lc-stage">
+        <div id="beaten-code" class="lc-code">answer[j] = <em>i - j</em></div>
+        <div id="beaten-p0" class="lc-plaque beaten-plaque" style="top: 846px">72 &gt; 69</div>
+        <div id="beaten-p1" class="lc-plaque beaten-plaque" style="top: 941px">72 &gt; 71</div>
+        <div id="beaten-p2" class="lc-plaque beaten-plaque" style="top: 1036px">72 &lt; 75</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('beaten'), S = '#beaten-stage';
+      LC.backdrop('#beaten-ground', 'night');
+      LC.screen(tl, '#beaten-ground', { from: 'down' });
+      const temps = LC.cells(S, { id: 'beaten-temps', values: [75, 71, 69, 72, 76], y: 470, label: 'temp' });
+      const wait = LC.cells(S, { id: 'beaten-wait', values: ['?', '?', '?', '?', '?'], y: 670, index: false, label: 'wait' });
+      const tray = LC.stack(S, { id: 'beaten-tray', y: 830, size: 100, capacity: 3, label: 'waiting' });
+      const today = LC.tag(S, temps, { id: 'beaten-today', text: 'today', color: LC.C.red, at: 2 });
+      const ochre = { backgroundColor: LC.C.ochre, color: LC.C.ink };
+      gsap.set(temps.cells.slice(0, 3), ochre);
+      [0, 1, 2].forEach((i) => tray.push(tl, i, 0));            // carried over: already resting under the screen
+      const lab = (id, text, y) => {
+        const l = LC.label(S, { id, text, x: 668, y, color: LC.C.paper });
+        Object.assign(l.style, { fontFamily: 'var(--lc-mono)', fontStyle: 'normal', fontSize: '34px', fontWeight: '500' });
+        return l;
+      };
+      const tl0 = lab('beaten-tl0', '75', 1070), tl1 = lab('beaten-tl1', '71', 975), tl2 = lab('beaten-tl2', '69', 880), tl3 = lab('beaten-tl3', '72', 975);
+      LC.hide(tl3);
+      const sub = (i, text) => {
+        const s = LC.el('div', 'beaten-sub', LC.$(S), text, { left: wait.cx(i) - 65 + 'px', top: wait.y + wait.size + 16 + 'px' });
+        s.id = 'beaten-sub' + i; return s;
+      };
+      const s2 = sub(2, '3&minus;2'), s1 = sub(1, '3&minus;1');
+      const paperBack = { bg: LC.C.paper, fg: LC.C.ink };
+      const teal = { bg: LC.C.teal, fg: LC.C.ink };
+
+      // Line 0: today moves to 72; 72 > 69 pops index 2 and the 69 label.
+      const a = c.t(0);
+      LC.hop(tl, today, temps.tx(3), a + 0.1);
+      LC.pop(tl, '#beaten-p0', a + 0.65);
+      tray.pop(tl, a + 1.25); LC.out(tl, tl2, a + 1.25);
+      LC.ink(tl, temps.cells[2], a + 1.35, paperBack);
+      LC.out(tl, '#beaten-p0', a + 1.5);
+
+      // Line 1: the formula; each pop writes its wait in teal with i - j beneath.
+      const b = c.t(1);
+      LC.pop(tl, '#beaten-code', b);
+      LC.setCell(tl, wait, 2, 1, b + 0.35); LC.ink(tl, wait.cells[2], b + 0.35, teal); LC.blurIn(tl, s2, b + 0.5);
+      LC.pop(tl, '#beaten-p1', b + 1.0);
+      tray.pop(tl, b + 1.5); LC.out(tl, tl1, b + 1.5);
+      LC.ink(tl, temps.cells[1], b + 1.6, paperBack);
+      LC.out(tl, '#beaten-p1', b + 1.7);
+      LC.setCell(tl, wait, 1, 2, b + 1.8); LC.ink(tl, wait.cells[1], b + 1.8, teal); LC.blurIn(tl, s1, b + 1.95);
+
+      // Line 2: 72 < 75, ruled out, so it stops: push 3 and label it 72.
+      const d = c.t(2);
+      LC.pop(tl, '#beaten-p2', d + 0.1);
+      LC.strike(tl, '#beaten-p2', d + 0.7);
+      LC.out(tl, '#beaten-p2', d + 1.6);
+      LC.ink(tl, temps.cells[3], d + 1.7, { bg: LC.C.ochre, fg: LC.C.ink });
+      tray.push(tl, 3, d + 1.75);
+      LC.blurIn(tl, tl3, d + 2.0);
+      window.__timelines['beaten'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,217 @@
+{
+	"total": 56.887,
+	"scenes": {
+		"hook": {
+			"start": 0,
+			"duration": 10.689,
+			"lines": [
+				{
+					"text": "Find the 4th largest of nine numbers.",
+					"start": 0.5,
+					"end": 3.35
+				},
+				{
+					"text": "Sorting orders all nine to read one.",
+					"start": 3.9,
+					"end": 6.535
+				},
+				{
+					"text": "Three heap ideas keep just four.",
+					"start": 7.385,
+					"end": 9.689
+				}
+			]
+		},
+		"top": {
+			"start": 10.689,
+			"duration": 8.805,
+			"lines": [
+				{
+					"text": "One: a min-heap keeps the smallest on top.",
+					"start": 0.9,
+					"end": 3.788
+				},
+				{
+					"text": "Push the first four; the 1 rises.",
+					"start": 4.438,
+					"end": 6.905
+				}
+			]
+		},
+		"cap": {
+			"start": 19.494,
+			"duration": 12.61,
+			"lines": [
+				{
+					"text": "Two: when a fifth arrives, pop the smallest.",
+					"start": 0.9,
+					"end": 3.644
+				},
+				{
+					"text": "The 1 can't be top four anymore.",
+					"start": 4.394,
+					"end": 6.484
+				},
+				{
+					"text": "4, 5, 5, 6: each evicts the smallest.",
+					"start": 7.134,
+					"end": 10.51
+				}
+			]
+		},
+		"root": {
+			"start": 32.105,
+			"duration": 14.084,
+			"lines": [
+				{
+					"text": "Three: the root is the weakest of the four.",
+					"start": 0.9,
+					"end": 3.584
+				},
+				{
+					"text": "So it's the 4th largest: 4.",
+					"start": 4.234,
+					"end": 6.666
+				},
+				{
+					"text": "Cost: O(n log k), not O(n log n).",
+					"start": 7.516,
+					"end": 10.101
+				},
+				{
+					"text": "For k smallest, use a max-heap.",
+					"start": 10.751,
+					"end": 13.184
+				}
+			]
+		},
+		"recap": {
+			"start": 46.188,
+			"duration": 9.099,
+			"lines": [
+				{
+					"text": "Smallest on top.",
+					"start": 0.9,
+					"end": 2.382
+				},
+				{
+					"text": "Cap it at k.",
+					"start": 2.732,
+					"end": 3.913
+				},
+				{
+					"text": "Read the root.",
+					"start": 4.263,
+					"end": 5.254
+				},
+				{
+					"text": "The weakest of the best sits on top.",
+					"start": 5.804,
+					"end": 8.399
+				}
+			]
+		}
+	},
+	"lines": [
+		{
+			"text": "Find the 4th largest of nine numbers.",
+			"start": 0.5,
+			"end": 3.35,
+			"scene": "hook"
+		},
+		{
+			"text": "Sorting orders all nine to read one.",
+			"start": 3.9,
+			"end": 6.535,
+			"scene": "hook"
+		},
+		{
+			"text": "Three heap ideas keep just four.",
+			"start": 7.385,
+			"end": 9.689,
+			"scene": "hook"
+		},
+		{
+			"text": "One: a min-heap keeps the smallest on top.",
+			"start": 11.589,
+			"end": 14.477,
+			"scene": "top"
+		},
+		{
+			"text": "Push the first four; the 1 rises.",
+			"start": 15.127,
+			"end": 17.594,
+			"scene": "top"
+		},
+		{
+			"text": "Two: when a fifth arrives, pop the smallest.",
+			"start": 20.394,
+			"end": 23.138,
+			"scene": "cap"
+		},
+		{
+			"text": "The 1 can't be top four anymore.",
+			"start": 23.888,
+			"end": 25.978,
+			"scene": "cap"
+		},
+		{
+			"text": "4, 5, 5, 6: each evicts the smallest.",
+			"start": 26.628,
+			"end": 30.005,
+			"scene": "cap"
+		},
+		{
+			"text": "Three: the root is the weakest of the four.",
+			"start": 33.005,
+			"end": 35.688,
+			"scene": "root"
+		},
+		{
+			"text": "So it's the 4th largest: 4.",
+			"start": 36.338,
+			"end": 38.771,
+			"scene": "root"
+		},
+		{
+			"text": "Cost: O(n log k), not O(n log n).",
+			"start": 39.621,
+			"end": 42.206,
+			"scene": "root"
+		},
+		{
+			"text": "For k smallest, use a max-heap.",
+			"start": 42.856,
+			"end": 45.288,
+			"scene": "root"
+		},
+		{
+			"text": "Smallest on top.",
+			"start": 47.088,
+			"end": 48.57,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Cap it at k.",
+			"start": 48.92,
+			"end": 50.102,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Read the root.",
+			"start": 50.452,
+			"end": 51.443,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "The weakest of the best sits on top.",
+			"start": 51.993,
+			"end": 54.587,
+			"scene": "recap",
+			"caption": false
+		}
+	]
+}

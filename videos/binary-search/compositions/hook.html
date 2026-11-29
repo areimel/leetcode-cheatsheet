@@ -1,0 +1,75 @@
+<!-- Hook: a linear scan finds 9 the slow way, the sorted row is ignored, three halvings are promised. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #hook-target { position: absolute; left: 90px; top: 440px; padding: 8px 26px 12px; font-size: 46px; font-weight: 600; }
+    .hook-tick { position: absolute; width: 14px; height: 30px; border-right: 7px solid var(--lc-ink); border-bottom: 7px solid var(--lc-ink); transform: rotate(40deg); }
+    #hook-ticks { position: absolute; top: 836px; height: 44px; }
+    #hook-stairs { position: absolute; top: 905px; }
+    #hook-stairs path { fill: none; stroke: var(--lc-ink); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+    .hook-chip { position: absolute; top: 470px; left: 0; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-ground" class="lc-ground">
+      <div id="hook-stage" class="lc-stage">
+        <div id="hook-target" class="lc-plaque">target 9</div>
+        <div id="hook-ticks"></div>
+        <svg id="hook-stairs" width="845" height="110" viewBox="0 0 845 110"><path d="M12 98 H132 V82 H272 V66 H412 V50 H552 V34 H692 V18 H832" /></svg>
+        <div class="hook-chip lc-chip" id="hook-c0" style="--c: #d9776a">I</div>
+        <div class="hook-chip lc-chip" id="hook-c1" style="--c: #6fb0a2">II</div>
+        <div class="hook-chip lc-chip" id="hook-c2" style="--c: #d7a03a">III</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('hook'), S = '#hook-stage';
+      LC.backdrop('#hook-ground', 'paper');
+      const row = LC.cells(S, { id: 'hook-nums', values: [-1, 0, 3, 5, 9, 12], y: 620, size: 145 });
+      gsap.set('#hook-stairs', { left: row.lx(0) });
+      gsap.set('#hook-ticks', { left: row.lx(0), width: row.lx(3) + row.size - row.lx(0) });
+      const label = LC.label(S, { id: 'hook-sorted', text: 'sorted', x: row.cx(5), y: 874 });
+
+      // Ticks left under cells the scan has passed (cells 0-3).
+      const ticks = [0, 1, 2, 3].map((i) => {
+        const t = LC.el('div', 'hook-tick', LC.$('#hook-ticks'), '', { left: row.cx(i) - row.lx(0) - 14 + 'px', top: '2px' });
+        return t;
+      });
+      const pos = (i) => ({ x: row.cx(i), y: row.y + row.size / 2 });
+      const ring = LC.token(S, { id: 'hook-ring', color: LC.C.red, size: 100 });
+      tl.set(ring, { x: pos(0).x - ring._half, y: pos(0).y - ring._half }, 0);
+
+      // 1. "A scan for 9": target lands, the ring walks 0 -> 4 leaving a tick under each cell it leaves.
+      LC.pop(tl, '#hook-target', c.t(0) + 0.1);
+      LC.pop(tl, ring, c.t(0) + 0.6);
+      const s0 = c.t(0) + 1.0, step = Math.min(0.45, (c.end(0) + 0.3 - s0) / 4);
+      for (let i = 1; i <= 4; i++) {
+        const t = s0 + (i - 1) * step;
+        LC.tokenTo(tl, ring, pos(i), t, { dur: step * 0.8 });
+        if (i <= 4) LC.pop(tl, ticks[i - 1], t, { dur: 0.25 });
+      }
+      LC.ink(tl, row.cells[4], s0 + 3 * step + step * 0.8, { bg: LC.C.green, fg: LC.C.ink });
+
+      // 2. "ignores that it is sorted": ring leaves, one red strike through the ticks, then the staircase.
+      LC.out(tl, ring, c.t(1));
+      LC.strike(tl, '#hook-ticks', c.t(1) + 0.3, { angle: -2 });
+      LC.draw(tl, '#hook-stairs', c.t(1) + 1.0, { dur: 0.7 });
+      LC.blurIn(tl, label, c.t(1) + 1.6);
+
+      // 3. "Three ideas": the frame shrinks 0-5 -> 3-5 -> 4, one chip per step.
+      LC.out(tl, ['#hook-ticks'], c.t(2) - 0.1);
+      tl.to(row.cells[4], { backgroundColor: LC.C.paper, color: LC.C.ink, duration: 0.22 }, c.t(2) - 0.1);
+      const W = LC.window(S, row, { id: 'hook-win', from: 0, to: 5, color: LC.C.sky });
+      const chipX = [row.cx(2.5), row.cx(4) - 60, row.cx(4) + 60];
+      chipX.forEach((x, k) => gsap.set(`#hook-c${k}`, { x: x - 46 }));
+      const a = c.t(2) + 0.3;
+      LC.show(tl, W.el, a);
+      LC.stamp(tl, '#hook-c0', a + 0.2, { from: 8, to: 0 });
+      LC.windowTo(tl, W, 3, 5, a + 0.8, { dur: 0.45 });
+      LC.stamp(tl, '#hook-c1', a + 1.1, { from: 8, to: 0 });
+      LC.windowTo(tl, W, 4, 4, a + 1.4, { dur: 0.45 });
+      LC.stamp(tl, '#hook-c2', a + 1.7, { from: 8, to: 0 });
+      window.__timelines['hook'] = tl;
+    })();
+  </script>
+</template>

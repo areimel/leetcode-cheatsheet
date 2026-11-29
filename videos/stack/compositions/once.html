@@ -1,0 +1,81 @@
+<!-- III - Once in, once out: 76 clears the stack, day 4 is zero, the tally is O(n). -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #once-arc { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; pointer-events: none; }
+    #once-arc path { stroke: var(--lc-ink); stroke-width: 6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    #once-arc-note { position: absolute; width: 300px; text-align: center; font: 500 32px/1 var(--lc-mono); color: var(--lc-ink); }
+    .once-sub { position: absolute; width: 130px; text-align: center; font: 500 28px/1 var(--lc-mono); color: var(--lc-ink); }
+    #once-tally { position: absolute; left: 700px; top: 880px; padding: 8px 20px 12px; font: 500 36px/1.1 var(--lc-mono); white-space: nowrap; }
+    #once-stamp { left: 760px; top: 990px; font-size: 52px; }
+  </style>
+  <div id="root" data-composition-id="once" data-width="1080" data-height="1920">
+    <div id="once-ground" class="lc-ground">
+      <div id="once-stage" class="lc-stage">
+        <svg id="once-arc" viewBox="0 0 1080 1920"><path id="once-arc-p" pathLength="1" /><path id="once-arc-h" /></svg>
+        <div id="once-tally" class="lc-plaque">5 in &middot; 4 out</div>
+        <div id="once-stamp" class="lc-stamp">O(n)</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('once'), S = '#once-stage';
+      LC.backdrop('#once-ground', 'dusk');
+      LC.screen(tl, '#once-ground', { from: 'left' });
+      const temps = LC.cells(S, { id: 'once-temps', values: [75, 71, 69, 72, 76], y: 470, label: 'temp' });
+      const wait = LC.cells(S, { id: 'once-wait', values: ['?', 2, 1, '?', '?'], y: 670, index: false, label: 'wait' });
+      const tray = LC.stack(S, { id: 'once-tray', y: 830, size: 100, capacity: 3, label: 'waiting' });
+      const today = LC.tag(S, temps, { id: 'once-today', text: 'today', color: LC.C.red, at: 3 });
+      const ochre = { backgroundColor: LC.C.ochre, color: LC.C.ink }, teal = { bg: LC.C.teal, fg: LC.C.ink }, paperBack = { bg: LC.C.paper, fg: LC.C.ink };
+      gsap.set([temps.cells[0], temps.cells[3]], ochre);
+      gsap.set([wait.cells[1], wait.cells[2]], { backgroundColor: LC.C.teal, color: LC.C.ink });
+      tray.push(tl, 0, 0); tray.push(tl, 3, 0);                  // carried over, resting under the screen
+      const mono = (l) => Object.assign(l.style, { fontFamily: 'var(--lc-mono)', fontStyle: 'normal', fontSize: '34px', fontWeight: '500' });
+      const lab = (id, text, y) => { const l = LC.label(S, { id, text, x: 668, y, color: LC.C.ink }); mono(l); return l; };
+      const l75 = lab('once-l75', '75', 1070), l72 = lab('once-l72', '72', 975), l76 = lab('once-l76', '76', 1070);
+      LC.hide(l76);
+      const sub = (i, text,) => {
+        const s = LC.el('div', 'once-sub', LC.$(S), text, { left: wait.cx(i) - 65 + 'px', top: wait.y + wait.size + 16 + 'px' });
+        s.id = 'once-sub' + i; return s;
+      };
+      sub(2, '3&minus;2'); sub(1, '3&minus;1');
+      const s3 = sub(3, '4&minus;3'), s0 = sub(0, '4&minus;0');
+
+      // The arc over temps, day 0 to day 4 (local: not in the kit). Starts above cell 0, lands on cell 4.
+      const x0 = temps.cx(0), x4 = temps.cx(4), yTop = temps.y - 8;
+      LC.$('#once-arc-p').setAttribute('d', `M ${x0} ${yTop} C ${x0} 290 ${x4} 290 ${x4} ${yTop - 4}`);
+      LC.$('#once-arc-h').setAttribute('d', `M ${x4 - 20} ${yTop - 34} L ${x4} ${yTop} L ${x4 + 20} ${yTop - 34}`);
+      const note = LC.el('div', '', LC.$(S), '4 days', { left: (x0 + x4) / 2 - 150 + 'px', top: '296px' });
+      note.id = 'once-arc-note';
+      gsap.set(['#once-arc-p', '#once-arc-h', note], { opacity: 0 });
+
+      // Line 0: today moves to 76; it pops 72's index 3, then index 0 and the arc shows the 4-day wait; push 4.
+      const a = c.t(0);
+      LC.hop(tl, today, temps.tx(4), a + 0.05);
+      tray.pop(tl, a + 0.5); LC.out(tl, l72, a + 0.5);
+      LC.ink(tl, temps.cells[3], a + 0.6, paperBack);
+      LC.setCell(tl, wait, 3, 1, a + 0.65); LC.ink(tl, wait.cells[3], a + 0.65, teal); LC.blurIn(tl, s3, a + 0.8);
+      tray.pop(tl, a + 1.1); LC.out(tl, l75, a + 1.1);
+      LC.ink(tl, temps.cells[0], a + 1.2, paperBack);
+      LC.setCell(tl, wait, 0, 4, a + 1.25); LC.ink(tl, wait.cells[0], a + 1.25, teal); LC.blurIn(tl, s0, a + 1.4);
+      LC.out(tl, today, a + 1.4);
+      tl.set('#once-arc-p', { opacity: 1 }, a + 1.45);
+      tl.fromTo('#once-arc-p', { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.5, ease: 'power2.out' }, a + 1.45);
+      tl.fromTo('#once-arc-h', { opacity: 0 }, { opacity: 1, duration: 0.15 }, a + 1.9);
+      LC.blurIn(tl, note, a + 1.7);
+      tray.push(tl, 4, a + 1.95);
+      LC.ink(tl, temps.cells[4], a + 2.05, { bg: LC.C.ochre, fg: LC.C.ink });
+      LC.blurIn(tl, l76, a + 2.25);
+
+      // Line 1: day 4 has nobody to wait for: zero, stays paper. The arc fades.
+      LC.out(tl, ['#once-arc-p', '#once-arc-h', note], c.t(1) + 0.05, { dur: 0.3 });
+      LC.setCell(tl, wait, 4, 0, c.t(1) + 0.4);
+
+      // Line 2: the tally, then the stamp.
+      LC.pop(tl, '#once-tally', c.t(2) + 0.1);
+      LC.stamp(tl, '#once-stamp', c.t(2) + 1.5);
+      window.__timelines['once'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,105 @@
+<!-- II · Cap It at k: a fifth number arrives, the root is popped; four rounds fast-forwarded. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .cap-pl { position: absolute; padding: 8px 22px 12px; font-size: 40px; font-weight: 600; white-space: nowrap; }
+    #cap-label { left: 54px; top: 676px; }
+    #cap-k { left: 790px; top: 578px; }
+    #cap-gt { left: 780px; top: 656px; font-size: 34px; }
+  </style>
+  <div id="root" data-composition-id="cap" data-width="1080" data-height="1920">
+    <div id="cap-ground" class="lc-ground">
+      <div id="cap-stage" class="lc-stage">
+        <div id="cap-label" class="lc-plaque cap-pl">min-heap</div>
+        <div id="cap-k" class="lc-plaque cap-pl">k = 4</div>
+        <div id="cap-gt" class="lc-plaque cap-pl">5 &gt; k</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('cap');
+      LC.backdrop('#cap-ground', 'night');
+      LC.screen(tl, '#cap-ground', { from: 'left' });
+      // Heap slots (local helper, a kit need): LC.tree at 5 slots; nodes never move, numbers cross-fade inside them.
+      const S = '#cap-stage', T = LC.tree(S, { id: 'cap-t', values: [0, 0, 0, 0, 0], y: 652, width: 440, levelGap: 160, size: 96 });
+      const cur = [null, null, null, null, null], base = cur.map(() => LC.C.paper), at = (i) => T.pos(i);
+      T.nodes.forEach((n) => { n.innerHTML = ''; });
+      gsap.set(T.all(), { opacity: 0 });
+      const span = (i, v, on) => {
+        const s = LC.el('span', '', T.nodes[i], String(v), { position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' });
+        gsap.set(s, { autoAlpha: on ? 1 : 0 });
+        return s;
+      };
+      const heap = {
+        init(vals, root) {
+          vals.forEach((v, i) => { cur[i] = v; T.nodes[i]._s = span(i, v, 1); gsap.set([T.nodes[i], T.edges[i]].filter(Boolean), { opacity: 1 }); });
+          base[0] = root; gsap.set(T.nodes[0], { backgroundColor: root });
+        },
+        ink(tl, color, t) { base[0] = color; tl.to(T.nodes[0], { backgroundColor: color, duration: 0.25 }, t); },
+        set(tl, vals, t, flash = []) {
+          cur.forEach((a, i) => {
+            const b = vals[i] ?? null, n = T.nodes[i], e = T.edges[i];
+            if (a === b) return;
+            if (a == null) { // slot fills
+              n._s = span(i, b, 1);
+              tl.fromTo(n, { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.3, ease: 'back.out(1.7)', immediateRender: false }, t);
+              if (e) tl.fromTo(e, { opacity: 0 }, { opacity: 1, duration: 0.25, immediateRender: false }, t);
+            } else if (b == null) { // slot empties
+              tl.to([n, e].filter(Boolean), { opacity: 0, duration: 0.25 }, t).set(n._s, { autoAlpha: 0 }, t + 0.26);
+            } else { // value changes: cross-fade
+              const nu = span(i, b, 0), old = n._s;
+              n._s = nu;
+              tl.fromTo(old, { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: 14, duration: 0.22, ease: 'power1.in', immediateRender: false }, t);
+              tl.fromTo(nu, { autoAlpha: 0, y: -14 }, { autoAlpha: 1, y: 0, duration: 0.22, ease: 'power2.out', immediateRender: false }, t + 0.12);
+            }
+            cur[i] = b;
+          });
+          flash.forEach((i) => { tl.to(T.nodes[i], { backgroundColor: LC.C.sky, duration: 0.12 }, t); tl.to(T.nodes[i], { backgroundColor: base[i], duration: 0.25 }, t + 0.4); });
+        },
+      };
+      // A copy of a number travels from a to b (centres): sideways first, then down, so it arcs.
+      const fly = (tl, v, a, b, t, d = 0.42) => {
+        const f = LC.el('div', 'lc-node lc-node--round', LC.$(S), String(v), { left: a.x - 48 + 'px', top: a.y - 48 + 'px' });
+        f.style.setProperty('--s', '96px');
+        gsap.set(f, { opacity: 0 });
+        tl.set(f, { opacity: 1 }, t).to(f, { x: b.x - a.x, duration: d, ease: 'power2.out' }, t).to(f, { y: b.y - a.y, duration: d, ease: 'power2.in' }, t).set(f, { opacity: 0 }, t + d);
+      };
+      const nums = LC.cells(S, { id: 'cap-nums', values: [3, 2, 3, 1, 2, 4, 5, 5, 6], y: 450, size: 96, index: false });
+      const feed = (tl, i, slot, t) => { tl.to(nums.cells[i], { opacity: 0.4, duration: 0.2 }, t); fly(tl, nums.cells[i]._cur.textContent, { x: nums.cx(i), y: 498 }, at(slot), t); };
+      const rootTag = LC.tag(S, { y: 652, size: 96, tx: () => 470 }, { id: 'cap-root', text: 'root', color: LC.C.red });
+      heap.init([1, 2, 3, 3], LC.C.coral);
+      gsap.set(nums.cells.slice(0, 4), { opacity: 0.4 });
+      const outL = LC.label(S, { id: 'cap-outl', text: 'out', x: 960, y: 664 });
+      const out = [1, 2, 2, 3, 3].map((v, k) => LC.cells(S, { id: 'cap-out' + k, values: [v], x: 925, y: 700 + k * 90, size: 70, gap: 1, index: false }).cells[0]);
+      out.forEach((o, k) => gsap.set(o, { opacity: 0, x: -420, y: -35 - 90 * k })); // all start on the root slot
+      LC.hide(['#cap-k', '#cap-gt', outL]);
+      LC.blurIn(tl, '#cap-k', 0.7); LC.blurIn(tl, outL, 0.9);
+      // An out cell starts on the root slot; it lifts clear, or lands in the pile (struck).
+      const lift = (k, t) => { tl.set(out[k], { opacity: 1 }, t); tl.to(out[k], { x: -270, y: -140 - 90 * k, duration: 0.4, ease: 'power2.out' }, t + 0.02); };
+      const land = (k, t) => { tl.to(out[k], { x: 0, y: 0, duration: 0.42, ease: 'power2.inOut' }, t); LC.strike(tl, out[k], t + 0.4); };
+
+      // "when a fifth arrives, pop the smallest": 2 joins as a leaf, 1 lifts out, the leaf takes the root.
+      const a = c.t(0) + 0.5;
+      feed(tl, 4, 4, a); heap.set(tl, [1, 2, 3, 3, 2], a + 0.42);
+      LC.blurIn(tl, '#cap-gt', a + 0.9); LC.out(tl, '#cap-gt', a + 2.0);
+      lift(0, a + 1.5);
+      fly(tl, 2, at(4), at(0), a + 1.9); heap.set(tl, [1, 2, 3, 3], a + 1.95); heap.set(tl, [2, 2, 3, 3], a + 2.3, [0]);
+
+      // "The 1 can't be top four anymore": struck, then it drops into the pile.
+      LC.strike(tl, out[0], c.t(1) + 0.15);
+      tl.to(out[0], { x: 0, y: 0, duration: 0.45, ease: 'power2.inOut' }, c.t(1) + 0.7);
+
+      // "4, 5, 5, 6": four quick rounds, each pushes one number and pops the smallest.
+      const rounds = [[[2, 2, 3, 3, 4], [2, 3, 3, 4]], [[2, 3, 3, 4, 5], [3, 3, 5, 4]], [[3, 3, 5, 4, 5], [3, 4, 5, 5]], [[3, 4, 5, 5, 6], [4, 5, 5, 6]]];
+      const pace = (c.end(2) + 1.2 - (c.t(2) + 0.1)) / 4;
+      rounds.forEach(([push, pop], r) => {
+        const t0 = c.t(2) + 0.1 + r * pace, t1 = t0 + 0.5;
+        feed(tl, 5 + r, 4, t0); heap.set(tl, push, t0 + 0.42);
+        tl.set(out[r + 1], { opacity: 1 }, t1);
+        land(r + 1, t1 + 0.03); heap.set(tl, pop, t1 + 0.12, [0]);
+      });
+      window.__timelines['cap'] = tl;
+    })();
+  </script>
+</template>

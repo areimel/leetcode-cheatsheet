@@ -1,0 +1,84 @@
+<!-- I · Smallest on Top: push the first four numbers; the 1 rises to the root. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #top-label { position: absolute; left: 54px; top: 676px; padding: 8px 22px 12px; font-size: 40px; font-weight: 600; }
+  </style>
+  <div id="root" data-composition-id="top" data-width="1080" data-height="1920">
+    <div id="top-ground" class="lc-ground">
+      <div id="top-stage" class="lc-stage"><div id="top-label" class="lc-plaque">min-heap</div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('top');
+      LC.backdrop('#top-ground', 'dusk');
+      LC.screen(tl, '#top-ground', { from: 'up' });
+      // Heap slots (local helper, a kit need): LC.tree at 5 slots; nodes never move, numbers cross-fade inside them.
+      const S = '#top-stage', T = LC.tree(S, { id: 'top-t', values: [0, 0, 0, 0, 0], y: 652, width: 440, levelGap: 160, size: 96 });
+      const cur = [null, null, null, null, null], base = cur.map(() => LC.C.paper), at = (i) => T.pos(i);
+      T.nodes.forEach((n) => { n.innerHTML = ''; });
+      gsap.set(T.all(), { opacity: 0 });
+      const span = (i, v, on) => {
+        const s = LC.el('span', '', T.nodes[i], String(v), { position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' });
+        gsap.set(s, { autoAlpha: on ? 1 : 0 });
+        return s;
+      };
+      const heap = {
+        init(vals, root) {
+          vals.forEach((v, i) => { cur[i] = v; T.nodes[i]._s = span(i, v, 1); gsap.set([T.nodes[i], T.edges[i]].filter(Boolean), { opacity: 1 }); });
+          base[0] = root; gsap.set(T.nodes[0], { backgroundColor: root });
+        },
+        ink(tl, color, t) { base[0] = color; tl.to(T.nodes[0], { backgroundColor: color, duration: 0.25 }, t); },
+        set(tl, vals, t, flash = []) {
+          cur.forEach((a, i) => {
+            const b = vals[i] ?? null, n = T.nodes[i], e = T.edges[i];
+            if (a === b) return;
+            if (a == null) { // slot fills
+              n._s = span(i, b, 1);
+              tl.fromTo(n, { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.3, ease: 'back.out(1.7)', immediateRender: false }, t);
+              if (e) tl.fromTo(e, { opacity: 0 }, { opacity: 1, duration: 0.25, immediateRender: false }, t);
+            } else if (b == null) { // slot empties
+              tl.to([n, e].filter(Boolean), { opacity: 0, duration: 0.25 }, t).set(n._s, { autoAlpha: 0 }, t + 0.26);
+            } else { // value changes: cross-fade
+              const nu = span(i, b, 0), old = n._s;
+              n._s = nu;
+              tl.fromTo(old, { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: 14, duration: 0.22, ease: 'power1.in', immediateRender: false }, t);
+              tl.fromTo(nu, { autoAlpha: 0, y: -14 }, { autoAlpha: 1, y: 0, duration: 0.22, ease: 'power2.out', immediateRender: false }, t + 0.12);
+            }
+            cur[i] = b;
+          });
+          flash.forEach((i) => { tl.to(T.nodes[i], { backgroundColor: LC.C.sky, duration: 0.12 }, t); tl.to(T.nodes[i], { backgroundColor: base[i], duration: 0.25 }, t + 0.4); });
+        },
+      };
+      // A copy of a number travels from a to b (centres): sideways first, then down, so it arcs.
+      const fly = (tl, v, a, b, t, d = 0.42) => {
+        const f = LC.el('div', 'lc-node lc-node--round', LC.$(S), String(v), { left: a.x - 48 + 'px', top: a.y - 48 + 'px' });
+        f.style.setProperty('--s', '96px');
+        gsap.set(f, { opacity: 0 });
+        tl.set(f, { opacity: 1 }, t).to(f, { x: b.x - a.x, duration: d, ease: 'power2.out' }, t).to(f, { y: b.y - a.y, duration: d, ease: 'power2.in' }, t).set(f, { opacity: 0 }, t + d);
+      };
+      const nums = LC.cells(S, { id: 'top-nums', values: [3, 2, 3, 1, 2, 4, 5, 5, 6], y: 450, size: 96, index: false });
+      const feed = (tl, i, slot, t) => { tl.to(nums.cells[i], { opacity: 0.4, duration: 0.2 }, t); fly(tl, nums.cells[i]._cur.textContent, { x: nums.cx(i), y: 498 }, at(slot), t); };
+      const rootTag = LC.tag(S, { y: 652, size: 96, tx: () => 470 }, { id: 'top-root', text: 'root', color: LC.C.red });
+      LC.hide([rootTag, '#top-label']);
+
+      // "a min-heap keeps the smallest on top": the first number lands in the root slot.
+      LC.pop(tl, '#top-label', c.t(0) + 0.1);
+      feed(tl, 0, 0, c.t(0) + 0.7);
+      heap.set(tl, [3], c.t(0) + 1.12);
+      tl.fromTo(rootTag, { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' }, c.t(0) + 1.7);
+
+      // "Push the first four; the 1 rises": 2, 3, then 1 sifts up past 3 and 2.
+      const s0 = c.t(1) + 0.1, s1 = s0 + 1.05, s2 = s0 + 1.7;
+      feed(tl, 1, 1, s0); heap.set(tl, [3, 2], s0 + 0.42);
+      heap.set(tl, [2, 3], s0 + 0.8, [0, 1]);
+      feed(tl, 2, 2, s1); heap.set(tl, [2, 3, 3], s1 + 0.42);
+      feed(tl, 3, 3, s2); heap.set(tl, [2, 3, 3, 1], s2 + 0.42);
+      heap.set(tl, [2, 1, 3, 3], s2 + 0.8, [1, 3]);
+      heap.set(tl, [1, 2, 3, 3], s2 + 1.2, [0, 1]);
+      heap.ink(tl, LC.C.coral, s2 + 1.65);
+      window.__timelines['top'] = tl;
+    })();
+  </script>
+</template>

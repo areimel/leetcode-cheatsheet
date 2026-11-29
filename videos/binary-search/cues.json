@@ -1,0 +1,206 @@
+{
+	"total": 55.089,
+	"scenes": {
+		"hook": {
+			"start": 0,
+			"duration": 10.9,
+			"lines": [
+				{
+					"text": "A scan for 9 checks cell after cell.",
+					"start": 0.5,
+					"end": 3.023
+				},
+				{
+					"text": "That ignores that the row is sorted.",
+					"start": 3.773,
+					"end": 6.118
+				},
+				{
+					"text": "Three ideas halve the range every step.",
+					"start": 6.868,
+					"end": 9.8
+				}
+			]
+		},
+		"middle": {
+			"start": 10.9,
+			"duration": 8.27,
+			"lines": [
+				{
+					"text": "One: lo and hi mark where 9 could be.",
+					"start": 0.9,
+					"end": 3.576
+				},
+				{
+					"text": "Check the middle: lo plus half the gap.",
+					"start": 4.226,
+					"end": 6.77
+				}
+			]
+		},
+		"half": {
+			"start": 19.17,
+			"duration": 12.907,
+			"lines": [
+				{
+					"text": "Two: 3 < 9, so drop the left half.",
+					"start": 0.9,
+					"end": 4.103
+				},
+				{
+					"text": "Mid is out too: lo = mid + 1.",
+					"start": 4.853,
+					"end": 7.884
+				},
+				{
+					"text": "New middle: 9. Found at index 4.",
+					"start": 8.634,
+					"end": 11.407
+				}
+			]
+		},
+		"first": {
+			"start": 32.076,
+			"duration": 12.995,
+			"lines": [
+				{
+					"text": "Three: any test that flips once works too.",
+					"start": 0.9,
+					"end": 3.523
+				},
+				{
+					"text": "False, false, false, then true stays true.",
+					"start": 4.173,
+					"end": 6.968
+				},
+				{
+					"text": "Minimum speed, first bad version: find the first true.",
+					"start": 7.718,
+					"end": 11.295
+				}
+			]
+		},
+		"recap": {
+			"start": 45.071,
+			"duration": 8.418,
+			"lines": [
+				{
+					"text": "Look in the middle.",
+					"start": 0.9,
+					"end": 2.034
+				},
+				{
+					"text": "Drop the half.",
+					"start": 2.384,
+					"end": 3.469
+				},
+				{
+					"text": "Find the first true.",
+					"start": 3.819,
+					"end": 5.123
+				},
+				{
+					"text": "Each look throws half away.",
+					"start": 5.673,
+					"end": 7.718
+				}
+			]
+		}
+	},
+	"lines": [
+		{
+			"text": "A scan for 9 checks cell after cell.",
+			"start": 0.5,
+			"end": 3.023,
+			"scene": "hook"
+		},
+		{
+			"text": "That ignores that the row is sorted.",
+			"start": 3.773,
+			"end": 6.118,
+			"scene": "hook"
+		},
+		{
+			"text": "Three ideas halve the range every step.",
+			"start": 6.868,
+			"end": 9.8,
+			"scene": "hook"
+		},
+		{
+			"text": "One: lo and hi mark where 9 could be.",
+			"start": 11.8,
+			"end": 14.476,
+			"scene": "middle"
+		},
+		{
+			"text": "Check the middle: lo plus half the gap.",
+			"start": 15.126,
+			"end": 17.67,
+			"scene": "middle"
+		},
+		{
+			"text": "Two: 3 < 9, so drop the left half.",
+			"start": 20.07,
+			"end": 23.273,
+			"scene": "half"
+		},
+		{
+			"text": "Mid is out too: lo = mid + 1.",
+			"start": 24.023,
+			"end": 27.053,
+			"scene": "half"
+		},
+		{
+			"text": "New middle: 9. Found at index 4.",
+			"start": 27.803,
+			"end": 30.576,
+			"scene": "half"
+		},
+		{
+			"text": "Three: any test that flips once works too.",
+			"start": 32.976,
+			"end": 35.6,
+			"scene": "first"
+		},
+		{
+			"text": "False, false, false, then true stays true.",
+			"start": 36.25,
+			"end": 39.044,
+			"scene": "first"
+		},
+		{
+			"text": "Minimum speed, first bad version: find the first true.",
+			"start": 39.794,
+			"end": 43.371,
+			"scene": "first"
+		},
+		{
+			"text": "Look in the middle.",
+			"start": 45.971,
+			"end": 47.105,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Drop the half.",
+			"start": 47.455,
+			"end": 48.539,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Find the first true.",
+			"start": 48.889,
+			"end": 50.194,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Each look throws half away.",
+			"start": 50.744,
+			"end": 52.789,
+			"scene": "recap",
+			"caption": false
+		}
+	]
+}

@@ -1,0 +1,57 @@
+<!-- II · Drop the Half: 3 < 9 rules out the left half, lo = mid + 1, the next middle is the target. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #half-target { position: absolute; left: 90px; top: 440px; padding: 8px 26px 12px; font-size: 46px; font-weight: 600; }
+    #half-cmp { position: absolute; left: 580px; top: 530px; padding: 6px 22px 10px; font-size: 44px; font-weight: 600; }
+    .half-codewrap { position: absolute; left: 0; top: 1040px; width: 1080px; display: flex; justify-content: center; }
+    .half-codewrap .lc-code { position: relative; }
+    #half-ret { left: 250px; top: 915px; }
+  </style>
+  <div id="root" data-composition-id="half" data-width="1080" data-height="1920">
+    <div id="half-ground" class="lc-ground">
+      <div id="half-stage" class="lc-stage">
+        <div id="half-target" class="lc-plaque">target 9</div>
+        <div id="half-cmp" class="lc-plaque">3 &lt; 9</div>
+        <div id="half-w0" class="half-codewrap"><div class="lc-code">lo = mid <em>+ 1</em></div></div>
+        <div id="half-w1" class="half-codewrap"><div class="lc-code">mid = 3 + (5 - 3) // 2 = <em>4</em></div></div>
+        <div id="half-ret" class="lc-stamp">return 4</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('half'), S = '#half-stage';
+      LC.backdrop('#half-ground', 'dawn');
+      LC.screen(tl, '#half-ground', { from: 'right' });
+      const row = LC.cells(S, { id: 'half-nums', values: [-1, 0, 3, 5, 9, 12], y: 620, size: 145 });
+      const lo = LC.tag(S, row, { id: 'half-lo', text: 'lo', color: LC.C.teal, dir: 'down', at: 0, light: true });
+      const hi = LC.tag(S, row, { id: 'half-hi', text: 'hi', color: LC.C.ochre, dir: 'down', at: 5, light: true });
+      const mid = LC.tag(S, row, { id: 'half-mid', text: 'mid', color: LC.C.red, at: 2 });
+      const W = LC.window(S, row, { id: 'half-win', from: 0, to: 5, color: LC.C.sky });
+      gsap.set(W.el, { opacity: 1 });
+      LC.hide(['#half-cmp', '#half-w0', '#half-w1', '#half-ret']);
+
+      // "3 < 9, drop the left half": comparison plaque, one red strike over cells 0-2, which dim.
+      const span = LC.el('div', '', LC.$(S), '', { position: 'absolute', left: row.lx(0) + 'px', top: row.y + 'px',
+        width: row.lx(2) + row.size - row.lx(0) + 'px', height: row.size + 'px' });
+      LC.pop(tl, '#half-cmp', c.t(0) + 0.5);
+      LC.strike(tl, span, c.end(0) - 0.9, { angle: -4, dur: 0.35 });
+      tl.to(row.cells.slice(0, 3), { opacity: 0.35, duration: 0.3 }, c.end(0) - 0.55);
+      LC.out(tl, '#half-cmp', c.end(0) + 0.1);
+
+      // "lo = mid + 1": lo hops to 3, the frame follows, the assignment lands.
+      LC.hop(tl, lo, row.tx(3), c.t(1) + 1.0, { height: -50 });
+      LC.windowTo(tl, W, 3, 5, c.t(1) + 1.0, { dur: 0.5 });
+      LC.pop(tl, '#half-w0', c.t(1) + 1.5);
+
+      // "New middle: 9": the formula swaps, mid hops to 4, the cell inks green, the answer is stamped.
+      LC.out(tl, '#half-w0', c.t(2) - 0.05);
+      LC.pop(tl, '#half-w1', c.t(2) + 0.2);
+      LC.hop(tl, mid, row.tx(4), c.t(2) + 0.7, { height: 60 });
+      LC.ink(tl, row.cells[4], c.t(2) + 1.2, { bg: LC.C.green, fg: LC.C.ink });
+      LC.stamp(tl, '#half-ret', c.end(2) - 0.5);
+      window.__timelines['half'] = tl;
+    })();
+  </script>
+</template>

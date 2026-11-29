@@ -1,0 +1,52 @@
+{
+	"slug": "stack",
+	"title": "Stack",
+	"seal": "積",
+	"poster": 43,
+	"scenes": [
+		{
+			"id": "hook",
+			"lead": 0.5,
+			"lines": [
+				{ "text": "For each day, how long until it gets warmer?", "after": 0.2 },
+				{ "text": "Brute force rescans right from every day.", "after": 0.5 },
+				{ "text": "Three stack steps do it in one pass." }
+			]
+		},
+		{
+			"id": "waiting",
+			"card": { "numeral": "I", "title": "The Waiting Stack", "sub": "stack, step one", "color": "#d9776a" },
+			"lines": [
+				{ "text": "One: push each day's index while it waits.", "after": 1.2 },
+				{ "text": "Bottom to top, the temperatures never go up.", "after": 0.4 }
+			]
+		},
+		{
+			"id": "beaten",
+			"card": { "numeral": "II", "title": "Pop When Beaten", "sub": "stack, step two", "color": "#6fb0a2" },
+			"lines": [
+				{ "text": "Two: a warmer day pops what it beats.", "after": 0.3 },
+				{ "text": "Each pop writes its wait: i − j.", "say": "Each pop writes its wait, i minus j.", "after": 0.9 },
+				{ "text": "72 stops at 75 and waits.", "say": "Seventy-two stops at seventy-five, and waits.", "after": 0.6 }
+			]
+		},
+		{
+			"id": "once",
+			"card": { "numeral": "III", "title": "Once In, Once Out", "sub": "stack, step three", "color": "#d7a03a" },
+			"lines": [
+				{ "text": "Three: 76 clears the rest of the stack.", "say": "Three: seventy-six clears the rest of the stack.", "after": 1.0 },
+				{ "text": "Day 4 is left over: zero.", "say": "Day four is left over. Zero.", "after": 0.3 },
+				{ "text": "Pushed once, popped at most once: O(n).", "say": "Pushed once, popped at most once. O of n.", "after": 0.6 }
+			]
+		},
+		{
+			"id": "recap",
+			"lines": [
+				{ "text": "The waiting stack.", "caption": false },
+				{ "text": "Pop when beaten.", "caption": false },
+				{ "text": "Once in, once out.", "after": 0.2, "caption": false },
+				{ "text": "The newest unfinished thing is always on top.", "caption": false }
+			]
+		}
+	]
+}

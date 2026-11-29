@@ -1,0 +1,60 @@
+<!-- Hook: nine numbers, the 4th largest, sorting is overkill, three heap ideas keep four. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #hook-seal { position: absolute; right: 96px; top: 118px; }
+    #hook-k { position: absolute; left: 790px; top: 578px; padding: 8px 22px 12px; font-size: 44px; font-weight: 600; white-space: nowrap; }
+    #hook-big { position: absolute; left: 0; top: 700px; width: 1080px; display: flex; justify-content: center; }
+    #hook-big .lc-stamp { position: relative; font-size: 46px; }
+    #hook-strike { position: absolute; z-index: 5; }
+    .hook-chip { position: absolute; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-ground" class="lc-ground">
+      <div id="hook-stage" class="lc-stage">
+        <div id="hook-seal" class="lc-seal">山</div>
+        <div id="hook-k" class="lc-plaque">k = 4</div>
+        <div id="hook-big"><div id="hook-stamp" class="lc-stamp">O(n log n)</div></div>
+        <div id="hook-strike"></div>
+        <div id="hook-c0" class="lc-chip hook-chip" style="--c: #d9776a; left: 494px; top: 714px">I</div>
+        <div id="hook-c1" class="lc-chip hook-chip" style="--c: #6fb0a2; left: 394px; top: 854px">II</div>
+        <div id="hook-c2" class="lc-chip hook-chip" style="--c: #d7a03a; left: 594px; top: 854px">III</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('hook');
+      LC.backdrop('#hook-ground', 'paper');
+      const row = LC.cells('#hook-stage', { id: 'hook-nums', values: [3, 2, 3, 1, 2, 4, 5, 5, 6], y: 450, size: 96, index: false });
+      LC.hide(['#hook-k', '#hook-stamp']);
+
+      // "Find the 4th largest": the k plaque presses at the right of the row.
+      LC.stamp(tl, '#hook-k', c.t(0) + 1.4, { from: -6, to: -2 });
+
+      // "Sorting orders all nine": every number hops to its sorted place; the 4th is inked, the rest struck.
+      const place = { 8: 0, 6: 1, 7: 2, 5: 3, 0: 4, 2: 5, 1: 6, 4: 7, 3: 8 }, t1 = c.t(1) + 0.2;
+      row.cells.forEach((cell, i) => {
+        const p = place[i], t = t1 + p * 0.05;
+        LC.hop(tl, cell, (p - i) * row.pitch, t, { height: 40 + ((i * 17) % 50) });
+        tl.set(cell, { borderRadius: p === 0 ? '12px 0 0 12px' : p === 8 ? '0 12px 12px 0' : '0px' }, t + 0.42);
+      });
+      LC.ink(tl, row.cells[5], t1 + 1.1, { bg: LC.C.ochre, fg: LC.C.ink });
+      Object.assign(document.getElementById('hook-strike').style, { left: row.lx(4) + 16 + 'px', top: row.y + 'px', width: 5 * row.pitch - 24 + 'px', height: row.size + 'px' });
+      LC.strike(tl, '#hook-strike', t1 + 1.5, { dur: 0.3, angle: -2 });
+      LC.stamp(tl, '#hook-stamp', t1 + 1.9);
+
+      // "Three heap ideas keep just four": the five struck cells fall away; the four slide to centre; three chips press on.
+      const t2 = c.t(2) + 0.1, shadow = row.all()[0];
+      gsap.set(shadow, { transformOrigin: '0 50%' });
+      [0, 2, 1, 4, 3].forEach((i, k) => tl.to(row.cells[i], { y: 170, opacity: 0, duration: 0.5, ease: 'power2.in' }, t2 + k * 0.04));
+      tl.to(['#hook-strike', '#hook-stamp', '#hook-k'], { opacity: 0, duration: 0.3 }, t2);
+      tl.to(shadow, { scaleX: (3 * row.pitch + row.size) / (8 * row.pitch + row.size), duration: 0.4 }, t2 + 0.1);
+      const dx = 540 - (row.lx(0) + (3 * row.pitch + row.size) / 2);
+      tl.to(shadow, { x: dx, duration: 0.5, ease: 'power2.inOut' }, t2 + 0.6);
+      [8, 6, 7, 5].forEach((i, p) => tl.to(row.cells[i], { x: (p - i) * row.pitch + dx, duration: 0.5, ease: 'power2.inOut' }, t2 + 0.6));
+      tl.fromTo('.hook-chip', { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.24, ease: 'power4.out', stagger: 0.28, immediateRender: true }, t2 + 1.1);
+      window.__timelines['hook'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,125 @@
+{
+	"slug": "heap",
+	"title": "Heap",
+	"seal": "山",
+	"poster": 41,
+	"scenes": [
+		{
+			"id": "hook",
+			"lead": 0.5,
+			"lines": [
+				{
+					"text": "Find the 4th largest of nine numbers.",
+					"say": "Find the fourth largest of nine numbers.",
+					"after": 0.2
+				},
+				{
+					"text": "Sorting orders all nine to read one.",
+					"after": 0.5
+				},
+				{
+					"text": "Three heap ideas keep just four.",
+					"after": 0.3
+				}
+			]
+		},
+		{
+			"id": "top",
+			"card": {
+				"numeral": "I",
+				"title": "Smallest on Top",
+				"sub": "heap, idea one",
+				"color": "#d9776a"
+			},
+			"lines": [
+				{
+					"text": "One: a min-heap keeps the smallest on top.",
+					"say": "One: a min heap keeps the smallest on top.",
+					"after": 0.3
+				},
+				{
+					"text": "Push the first four; the 1 rises.",
+					"say": "Push the first four. The one rises.",
+					"after": 1.2
+				}
+			]
+		},
+		{
+			"id": "cap",
+			"card": {
+				"numeral": "II",
+				"title": "Cap It at k",
+				"sub": "heap, idea two",
+				"color": "#6fb0a2"
+			},
+			"lines": [
+				{
+					"text": "Two: when a fifth arrives, pop the smallest.",
+					"after": 0.4
+				},
+				{
+					"text": "The 1 can't be top four anymore.",
+					"say": "The one can't be top four anymore.",
+					"after": 0.3
+				},
+				{
+					"text": "4, 5, 5, 6: each evicts the smallest.",
+					"say": "Four, five, five, six. Each evicts the smallest.",
+					"after": 1.4
+				}
+			]
+		},
+		{
+			"id": "root",
+			"card": {
+				"numeral": "III",
+				"title": "Read the Root",
+				"sub": "heap, idea three",
+				"color": "#d7a03a"
+			},
+			"lines": [
+				{
+					"text": "Three: the root is the weakest of the four.",
+					"after": 0.3
+				},
+				{
+					"text": "So it's the 4th largest: 4.",
+					"say": "So it's the fourth largest: four.",
+					"after": 0.5
+				},
+				{
+					"text": "Cost: O(n log k), not O(n log n).",
+					"say": "Cost: n log k, not n log n.",
+					"after": 0.3
+				},
+				{
+					"text": "For k smallest, use a max-heap.",
+					"say": "For k smallest, use a max heap.",
+					"after": 0.2
+				}
+			]
+		},
+		{
+			"id": "recap",
+			"lines": [
+				{
+					"text": "Smallest on top.",
+					"caption": false
+				},
+				{
+					"text": "Cap it at k.",
+					"caption": false
+				},
+				{
+					"text": "Read the root.",
+					"after": 0.2,
+					"caption": false
+				},
+				{
+					"text": "The weakest of the best sits on top.",
+					"caption": false
+				}
+			]
+		}
+	]
+}
