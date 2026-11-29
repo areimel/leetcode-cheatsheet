@@ -1,0 +1,34 @@
+<!-- Hook: both sorted lists on screen, a copy row struck out, then the original nodes kept. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #hook-seal { position: absolute; right: 96px; top: 118px; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-ground" class="lc-ground">
+      <div id="hook-stage" class="lc-stage">
+        <div id="hook-seal" class="lc-seal">合</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('hook'), M = LC.msl;
+      LC.backdrop('#hook-ground', 'paper');
+      const S = LC.msl.setup('#hook-stage', 'hook', { result: false, tags: false });
+      LC.draw(tl, [...S.a.arrows, ...S.b.arrows], 0.05, { stagger: 0.05 });
+
+      // "New nodes work, but waste space": a third row of fresh nodes appears and is struck out.
+      const copy = LC.list('#hook-stage', { id: 'hook-copy', values: M.OUT, y: 800, size: 110, gap: 48 });
+      LC.hide(copy.all());
+      LC.pop(tl, copy.nodes, c.t(1), { stagger: 0.07 });
+      LC.show(tl, copy.arrows, c.t(1) + 0.3);
+      copy.nodes.forEach((n, i) => LC.strike(tl, n, c.t(1) + 1.2 + i * 0.08, { angle: -30 }));
+      LC.out(tl, copy.all(), c.t(2) - 0.1);
+
+      // "Relink the nodes you already have": the six original nodes are inked as kept.
+      LC.ink(tl, [...S.a.nodes, ...S.b.nodes], c.t(2) + 0.3, { ...M.TEAL });
+      window.__timelines['hook'] = tl;
+    })();
+  </script>
+</template>

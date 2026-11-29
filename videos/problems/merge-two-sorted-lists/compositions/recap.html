@@ -1,0 +1,55 @@
+<!-- Recap: three named ideas with mini pictures, then time and space, the merged chain and the seal. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #recap-title { position: absolute; left: 108px; top: 300px; width: 700px; }
+    #recap-seal { position: absolute; left: 874px; top: 264px; width: 132px; height: 132px; font-size: 88px; }
+    .recap-row { position: absolute; left: 108px; display: flex; align-items: center; gap: 34px; }
+    .recap-row p { font: 500 66px/1 var(--lc-serif); letter-spacing: 0.02em; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="recap" data-width="1080" data-height="1920">
+    <div id="recap-ground" class="lc-ground">
+      <div id="recap-stage" class="lc-stage">
+        <h1 id="recap-title" class="lc-title">O(n + m) time,<br />O(1) space</h1>
+        <div id="recap-seal" class="lc-seal">合</div>
+        <div id="recap-r0" class="recap-row" style="top: 590px"><div class="lc-chip" style="--c: #d9776a">I</div><p>Two fronts</p></div>
+        <div id="recap-r1" class="recap-row" style="top: 770px"><div class="lc-chip" style="--c: #6fb0a2">II</div><p>Smaller front</p></div>
+        <div id="recap-r2" class="recap-row" style="top: 950px"><div class="lc-chip" style="--c: #d7a03a">III</div><p>Splice leftover</p></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('recap'), M = LC.msl;
+      LC.backdrop('#recap-ground', 'paper');
+      LC.screen(tl, '#recap-ground', { from: 'down' });
+
+      const mini = (id, y, o = {}) => LC.list('#recap-stage', { id, values: [1, 2, 3], y, x: 720, size: 62, gap: 30, ...o });
+      const a = mini('recap-m0', 605, { values: [1, 2], dummy: true });
+      a.nodes[0].textContent = '';
+      const b = mini('recap-m1', 785, { values: [1, 2] });
+      gsap.set(b.nodes[0], { backgroundColor: LC.C.teal });
+      const d = mini('recap-m2', 965, { values: [2, 3, 4] });  // tail (teal) joined to the remaining run (ochre) in one arrow
+      gsap.set(d.nodes[0], { backgroundColor: LC.C.teal });
+      gsap.set(d.nodes.slice(1), { backgroundColor: LC.C.ochre });
+      [a, b, d].forEach((m, i) => {
+        tl.fromTo(`#recap-r${i}`, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: 'expo.out' }, c.t(i));
+        LC.pop(tl, m.nodes, c.t(i) + 0.12, { stagger: 0.06 });
+        LC.show(tl, m.arrows, c.t(i) + 0.3);
+        LC.hide(m.arrows);
+      });
+      LC.hide(d.arrows[0]);
+      LC.draw(tl, d.arrows[0], c.t(2) + 0.7, { dur: 0.35 });
+
+      // "O(n + m) time, O(1) space": title lands, the merged chain is laid out, the seal is pressed.
+      const chain = LC.list('#recap-stage', { id: 'recap-chain', values: M.OUT, y: 1160 });
+      LC.hide(chain.arrows);
+      gsap.set(chain.nodes, { backgroundColor: LC.C.teal });
+      LC.blurIn(tl, '#recap-title', c.t(3), { dur: 0.3 });
+      LC.pop(tl, chain.nodes, c.t(3) + 0.5, { stagger: 0.09 });
+      LC.draw(tl, chain.arrows, c.t(3) + 0.62, { stagger: 0.09 });
+      LC.stamp(tl, '#recap-seal', c.end(3) - 0.25, { from: 16, to: 5 });
+      window.__timelines['recap'] = tl;
+    })();
+  </script>
+</template>

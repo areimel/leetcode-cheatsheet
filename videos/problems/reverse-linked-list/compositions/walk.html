@@ -1,0 +1,58 @@
+<!-- II · Walk and Flip: save next, point at prev, step; five steps, ending on the new head. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #walk-code { left: 0; top: 985px; }
+    #walk-ans { position: absolute; left: 290px; width: 500px; top: 1030px; text-align: center; font-size: 76px; }
+  </style>
+  <div id="root" data-composition-id="walk" data-width="1080" data-height="1920">
+    <div id="walk-ground" class="lc-ground">
+      <div id="walk-stage" class="lc-stage">
+        <div id="walk-code" class="lc-code">nxt = head.next
+head.next = <em>prev</em></div>
+        <div id="walk-ans" class="lc-stamp">return prev</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('walk');
+      LC.backdrop('#walk-ground', 'dusk');
+      LC.screen(tl, '#walk-ground', { from: 'right' });
+      const R = LC.reverseLinkedList.setup('#walk-stage', 'walk', { tags: ['prev', 'head', 'next'] });
+      const { list, prev, head, next, spot } = R;
+      LC.hide([next, prev, head]);
+      gsap.set('#walk-code', { x: 346 });
+      const note = LC.reverseLinkedList.note('#walk-stage', 'walk-note', 1150);
+      LC.hide(['#walk-ans', note]);
+
+      // One step on node k: swing its arrow to prev, ink it, then prev/head/next move on.
+      const step = (k, t, d = 0.42) => {
+        LC.swing(tl, list.arrows[k], t, { pivot: list.size / 2, dur: d });
+        LC.ink(tl, list.nodes[k], t + d * 0.6);
+        LC.hop(tl, prev, spot(k), t + d, { height: -36, dur: d });
+        LC.hop(tl, head, spot(k + 1), t + d, { height: 40, dur: d });
+        if (k < 3) LC.hop(tl, next, spot(k + 2), t + d + 0.06, { height: 40, dur: d });
+        if (k === 3) LC.out(tl, next, t + d);
+      };
+
+      // Line 0, three beats: save next, point at prev, step forward (node 1).
+      const a = c.t(0), len = c.end(0) - c.t(0);
+      LC.pop(tl, [head, prev], a + 0.05);
+      LC.pop(tl, next, a + len * 0.15);
+      LC.pop(tl, ['#walk-code', note], a + len * 0.25);
+      step(0, a + len * 0.52, 0.4);
+
+      // Line 1: node 2 points at node 1.
+      step(1, c.t(1) + 1.8);
+
+      // Line 2: nodes 3, 4, 5 flip; the old tail becomes the head.
+      const p = (c.end(2) - c.t(2) - 2.2) / 3;
+      for (let k = 2; k < 5; k++) step(k, c.t(2) + 0.1 + (k - 2) * p, Math.min(0.4, p * 0.5));
+      LC.out(tl, [head, list.nullR], c.t(2) + 0.1 + 3 * p + 0.5);
+      LC.out(tl, ['#walk-code', note], c.end(2) - 0.9);
+      LC.stamp(tl, '#walk-ans', c.end(2) - 0.5, { from: 3, to: 1 });
+      window.__timelines['walk'] = tl;
+    })();
+  </script>
+</template>

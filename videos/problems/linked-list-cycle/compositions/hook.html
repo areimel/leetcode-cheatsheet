@@ -1,0 +1,40 @@
+<!-- Hook: the whole list with its loop; a seen-set fills and repeats; two pointers promised. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #hook-seal { position: absolute; right: 96px; top: 118px; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-ground" class="lc-ground">
+      <div id="hook-stage" class="lc-stage">
+        <div id="hook-seal" class="lc-seal">輪</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('hook'), S = '#hook-stage';
+      LC.backdrop('#hook-ground', 'paper');
+      const { list, back } = LC.llc.setup(S, 'hook', { static: true });
+      const head = LC.tag(S, list, { id: 'hook-head', text: 'head', color: LC.C.red, at: 0 });
+      const seen = LC.llc.plaque(S, 'hook-seen', 'seen = { }', { top: 1000 });
+      const fast = LC.llc.plaque(S, 'hook-two', 'slow + fast: <em>O(1)</em>', { top: 1000 });
+      LC.hide([seen, fast]);
+
+      // "Does this list loop back": the head tag lands on the first node.
+      LC.pop(tl, head, c.t(0) + 0.3);
+
+      // "Store every node you visit": each node is inked and added to the set; the loop revisits node 2.
+      LC.pop(tl, seen, c.t(1) - 0.1);
+      [0, 1, 2, 3].forEach((i) => LC.ink(tl, list.nodes[i], c.t(1) + 0.3 + i * 0.5, { bg: LC.C.teal, fg: LC.C.ink }));
+      LC.swap(tl, seen, 'seen = { 3, 2, 0, -4 }', c.t(1) + 1.8);
+      LC.ink(tl, list.nodes[1], c.t(1) + 2.4, { bg: LC.C.red, fg: LC.C.paper });
+
+      // "That set costs O(n) space": the set is struck; two pointers promised.
+      LC.strike(tl, seen, c.t(2) + 0.9);
+      LC.out(tl, seen, c.t(2) + 2.0);
+      LC.pop(tl, fast, c.t(2) + 2.3);
+      window.__timelines['hook'] = tl;
+    })();
+  </script>
+</template>

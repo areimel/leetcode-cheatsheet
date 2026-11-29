@@ -1,0 +1,33 @@
+<!-- I · Slow and Fast: runners on the loop; fast gains one node per turn. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="speeds" data-width="1080" data-height="1920">
+    <div id="speeds-ground" class="lc-ground">
+      <div id="speeds-stage" class="lc-stage"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('speeds'), S = '#speeds-stage';
+      LC.backdrop('#speeds-ground', 'dawn');
+      LC.screen(tl, '#speeds-ground', { from: 'up' });
+      const { list, back } = LC.llc.setup(S, 'speeds', { static: true });
+      const slow = LC.tag(S, list, { id: 'speeds-slow', text: 'slow', color: LC.C.teal, at: 1, light: true });
+      const fast = LC.tag(S, list, { id: 'speeds-fast', text: 'fast', color: LC.C.red, dir: 'down', at: 1 });
+      const gap = LC.llc.plaque(S, 'speeds-gap', 'fast gains <em>1</em> node a turn', { top: 1000, width: 700, left: 190 });
+      LC.hide([slow, fast, gap]);
+
+      // "Runners on a loop": the three loop nodes light up in order.
+      [1, 2, 3].forEach((n, i) => LC.ink(tl, list.nodes[n], c.t(0) + 0.5 + i * 0.5, { bg: LC.C.ochre, fg: LC.C.ink }));
+
+      // "Slow steps once, fast twice": both runners enter on node 2; slow hops one, fast hops two.
+      LC.pop(tl, [slow, fast], c.t(1) + 0.1);
+      LC.hop(tl, slow, list.tx(2), c.t(1) + 1.0, { height: 40 });
+      LC.hop(tl, fast, list.tx(3), c.t(1) + 1.5, { height: -90, dur: 0.6 });
+      LC.pop(tl, gap, c.t(1) + 2.7);
+      window.__timelines['speeds'] = tl;
+    })();
+  </script>
+</template>

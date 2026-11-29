@@ -1,0 +1,44 @@
+<!-- I · Map Plus List: the list holds the order, the map points each key at its node. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="pair" data-width="1080" data-height="1920">
+    <div id="pair-ground" class="lc-ground"><div id="pair-stage" class="lc-stage"></div></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('pair'), S = '#pair-stage', Y = LC.lru.Y;
+      LC.backdrop('#pair-ground', 'dawn');
+      LC.screen(tl, '#pair-ground', { from: 'right' });
+      const B = LC.lru.board(S, 'pair'), { n, L } = B;
+      B.place(2, 1); B.place(1, 2); B.place('tail', 3);
+      const newest = LC.tag(S, L, { id: 'pair-new', text: 'newest', color: LC.C.indigo, at: 1 });
+      const oldest = LC.tag(S, L, { id: 'pair-old', text: 'oldest', color: LC.C.ochre, at: 2, light: true });
+      const M = LC.map(S, { id: 'pair-map', rows: 2, title: 'map', ...LC.lru.MAP });
+      const arc = (id, row, slot) => LC.arc(S, { id, from: { x: 396, y: 924 + row * 91 }, to: { x: L.cx(slot), y: Y + 124 }, height: -50, color: LC.C.teal });
+      const a2 = arc('pair-a2', 0, 1), a1 = arc('pair-a1', 1, 2);
+      LC.hide([newest, oldest, M.titleEl, ...M.el, B.head, B.tail]);
+
+      // "Order lives in a list, newest first": sentinels, two nodes, arrows, then the two end tags.
+      LC.pop(tl, [B.head, n[2], n[1], B.tail], c.t(0) + 0.1, { stagger: 0.14 });
+      LC.draw(tl, B.arrows.slice(0, 3), c.t(0) + 0.45, { stagger: 0.14 });
+      LC.pop(tl, newest, c.t(0) + 1.4);
+      LC.pop(tl, oldest, c.t(0) + 1.8);
+
+      // "The map points each key at its node": two rows, each with an arrow to its node.
+      LC.pop(tl, [M.titleEl, ...M.el], c.t(1) - 0.1);
+      M.put(tl, 2, 'node', c.t(1) + 0.3); LC.arcDraw(tl, a2, c.t(1) + 0.5);
+      M.put(tl, 1, 'node', c.t(1) + 1.0); LC.arcDraw(tl, a1, c.t(1) + 1.2);
+
+      // "Hold a node, and you move it instantly": node 1 lifts out and lands at the front.
+      LC.out(tl, [a1, a2], c.t(2) - 0.05);
+      M.hit(tl, 1, c.t(2) + 0.1);
+      LC.ink(tl, n[1], c.t(2) + 0.1, { bg: LC.C.ochre, fg: LC.C.ink });
+      tl.to(n[1], { y: -90, duration: 0.25, ease: 'power2.out' }, c.t(2) + 0.35);
+      B.go(tl, 1, 1, c.t(2) + 0.6); B.go(tl, 2, 2, c.t(2) + 0.7);
+      tl.to(n[1], { y: 0, duration: 0.25, ease: 'power2.in' }, c.t(2) + 1.15);
+      window.__timelines['pair'] = tl;
+    })();
+  </script>
+</template>

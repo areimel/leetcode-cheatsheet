@@ -1,0 +1,217 @@
+{
+	"total": 52.303,
+	"scenes": {
+		"hook": {
+			"start": 0,
+			"duration": 9.449,
+			"lines": [
+				{
+					"text": "Remove the second node from the end.",
+					"start": 0.5,
+					"end": 2.99
+				},
+				{
+					"text": "Count the length, then walk back: two passes.",
+					"start": 3.44,
+					"end": 6.387
+				},
+				{
+					"text": "A fixed gap does it in one.",
+					"start": 6.837,
+					"end": 8.749
+				}
+			]
+		},
+		"gap": {
+			"start": 9.449,
+			"duration": 8.133,
+			"lines": [
+				{
+					"text": "Start fast and slow on a dummy head.",
+					"start": 0.9,
+					"end": 3.535
+				},
+				{
+					"text": "Move fast ahead n steps. That opens the gap.",
+					"start": 3.985,
+					"end": 7.433
+				}
+			]
+		},
+		"walk": {
+			"start": 17.581,
+			"duration": 13.121,
+			"lines": [
+				{
+					"text": "Move both until fast reaches the last node.",
+					"start": 0.9,
+					"end": 4.254
+				},
+				{
+					"text": "Slow stops on 3, just before the target.",
+					"start": 4.804,
+					"end": 7.757
+				},
+				{
+					"text": "Relink around 4.",
+					"start": 8.307,
+					"end": 9.797
+				},
+				{
+					"text": "Return 1, 2, 3, 5.",
+					"start": 10.347,
+					"end": 12.521
+				}
+			]
+		},
+		"trap": {
+			"start": 30.702,
+			"duration": 10.459,
+			"lines": [
+				{
+					"text": "Take 1, 2 and remove the head.",
+					"start": 0.9,
+					"end": 3.316
+				},
+				{
+					"text": "Without a dummy, slow has nothing to stand on.",
+					"start": 3.766,
+					"end": 6.713
+				},
+				{
+					"text": "With one, return dummy dot next.",
+					"start": 7.263,
+					"end": 9.759
+				}
+			]
+		},
+		"recap": {
+			"start": 41.161,
+			"duration": 9.542,
+			"lines": [
+				{
+					"text": "Open a gap of n.",
+					"start": 0.9,
+					"end": 2.55
+				},
+				{
+					"text": "Move together.",
+					"start": 3,
+					"end": 4.047
+				},
+				{
+					"text": "Stand on a dummy.",
+					"start": 4.497,
+					"end": 5.836
+				},
+				{
+					"text": "O(n) time, O(1) space.",
+					"start": 6.286,
+					"end": 8.842
+				}
+			]
+		}
+	},
+	"lines": [
+		{
+			"text": "Remove the second node from the end.",
+			"start": 0.5,
+			"end": 2.99,
+			"scene": "hook"
+		},
+		{
+			"text": "Count the length, then walk back: two passes.",
+			"start": 3.44,
+			"end": 6.387,
+			"scene": "hook"
+		},
+		{
+			"text": "A fixed gap does it in one.",
+			"start": 6.837,
+			"end": 8.749,
+			"scene": "hook"
+		},
+		{
+			"text": "Start fast and slow on a dummy head.",
+			"start": 10.349,
+			"end": 12.984,
+			"scene": "gap"
+		},
+		{
+			"text": "Move fast ahead n steps. That opens the gap.",
+			"start": 13.434,
+			"end": 16.881,
+			"scene": "gap"
+		},
+		{
+			"text": "Move both until fast reaches the last node.",
+			"start": 18.481,
+			"end": 21.836,
+			"scene": "walk"
+		},
+		{
+			"text": "Slow stops on 3, just before the target.",
+			"start": 22.386,
+			"end": 25.338,
+			"scene": "walk"
+		},
+		{
+			"text": "Relink around 4.",
+			"start": 25.888,
+			"end": 27.379,
+			"scene": "walk"
+		},
+		{
+			"text": "Return 1, 2, 3, 5.",
+			"start": 27.929,
+			"end": 30.102,
+			"scene": "walk"
+		},
+		{
+			"text": "Take 1, 2 and remove the head.",
+			"start": 31.602,
+			"end": 34.018,
+			"scene": "trap"
+		},
+		{
+			"text": "Without a dummy, slow has nothing to stand on.",
+			"start": 34.468,
+			"end": 37.415,
+			"scene": "trap"
+		},
+		{
+			"text": "With one, return dummy dot next.",
+			"start": 37.965,
+			"end": 40.461,
+			"scene": "trap"
+		},
+		{
+			"text": "Open a gap of n.",
+			"start": 42.061,
+			"end": 43.711,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Move together.",
+			"start": 44.161,
+			"end": 45.208,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Stand on a dummy.",
+			"start": 45.658,
+			"end": 46.997,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "O(n) time, O(1) space.",
+			"start": 47.447,
+			"end": 50.003,
+			"scene": "recap",
+			"caption": false
+		}
+	]
+}

@@ -1,0 +1,58 @@
+<!-- Recap: gap of n, move together, dummy head; then O(n) time, O(1) space over the relinked list. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #recap-title { position: absolute; left: 108px; top: 280px; width: 640px; }
+    #recap-seal { position: absolute; left: 874px; top: 264px; width: 132px; height: 132px; font-size: 88px; }
+    .recap-row { position: absolute; left: 108px; display: flex; align-items: center; gap: 34px; }
+    .recap-row p { font: 500 60px/1 var(--lc-serif); letter-spacing: 0.02em; white-space: nowrap; }
+    .recap-cx { position: absolute; top: 1250px; width: auto; padding: 0 30px; font-size: 44px; }
+  </style>
+  <div id="root" data-composition-id="recap" data-width="1080" data-height="1920">
+    <div id="recap-ground" class="lc-ground">
+      <div id="recap-stage" class="lc-stage">
+        <h1 id="recap-title" class="lc-title">One pass,<br />one gap</h1>
+        <div id="recap-seal" class="lc-seal">距</div>
+        <div id="recap-r0" class="recap-row" style="top: 590px"><div class="lc-chip" style="--c: #d9776a">I</div><p>Gap of n</p></div>
+        <div id="recap-r1" class="recap-row" style="top: 770px"><div class="lc-chip" style="--c: #6fb0a2">II</div><p>Move together</p></div>
+        <div id="recap-r2" class="recap-row" style="top: 950px"><div class="lc-chip" style="--c: #d7a03a">III</div><p>Dummy head</p></div>
+        <div id="recap-t" class="lc-chip recap-cx" style="left: 108px; --c: #6fb0a2">O(n) time</div>
+        <div id="recap-s" class="lc-chip recap-cx" style="left: 520px; --c: var(--lc-paper-hi)">O(1) space</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('recap');
+      LC.backdrop('#recap-ground', 'paper');
+      LC.screen(tl, '#recap-ground', { from: 'down' });
+      LC.blurIn(tl, '#recap-title', c.t(0) - 0.3, { dur: 0.3 });
+
+      // A small picture of each idea, right of its name.
+      const mini = (id, y, o = {}) => LC.list('#recap-stage', { id, values: [1, 2, 3], y, x: 700, size: 54, gap: 24, ...o });
+      const brk = (id, l, from, y) => LC.removeNth.bracket('#recap-stage', id, l, { from, n: 2, y: y + 54 + 14, h: 18 });
+      const ink = (tl, l, idx, t) => idx.forEach((i) => LC.ink(tl, l.nodes[i], t, { bg: LC.C.teal, fg: LC.C.ink, dur: 0.01 }));
+      const a = mini('recap-m0', 605, { values: [1, 2, 3], dummy: false }), ga = brk('recap-g0', a, 0, 605);
+      const b = mini('recap-m1', 785, { values: [1, 2, 3, 4] }), gb = brk('recap-g1', b, 1, 785);
+      const d = mini('recap-m2', 965, { values: [1, 2], dummy: true });
+      d.nodes[0].textContent = '';
+      ink(tl, a, [0, 2], 0); ink(tl, b, [1, 3], 0); ink(tl, d, [0], 0);
+      [[a, ga], [b, gb], [d, null]].forEach(([m, g], i) => {
+        tl.fromTo(`#recap-r${i}`, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: 'expo.out' }, c.t(i));
+        LC.pop(tl, m.nodes, c.t(i) + 0.12, { stagger: 0.06 });
+        LC.show(tl, m.arrows, c.t(i) + 0.3);
+        LC.hide(m.arrows);
+        if (g) LC.pop(tl, g, c.t(i) + 0.45);
+      });
+
+      // "O(n) time, O(1) space": the relinked list, the two chips, the seal.
+      const chain = LC.list('#recap-stage', { id: 'recap-chain', values: [1, 2, 3, 5], y: 1090 });
+      LC.hide(chain.arrows);
+      LC.pop(tl, ['#recap-t', '#recap-s'], c.t(3), { stagger: 0.25 });
+      LC.pop(tl, chain.nodes, c.t(3) + 0.6, { stagger: 0.09 });
+      LC.draw(tl, chain.arrows, c.t(3) + 0.72, { stagger: 0.09 });
+      LC.stamp(tl, '#recap-seal', c.end(3) - 0.25, { from: 16, to: 5 });
+      window.__timelines['recap'] = tl;
+    })();
+  </script>
+</template>

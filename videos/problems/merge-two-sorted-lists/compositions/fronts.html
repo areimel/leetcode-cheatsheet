@@ -1,0 +1,30 @@
+<!-- I · Two Fronts: the smallest value is at one of two fronts; a dummy head starts the result. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="fronts" data-width="1080" data-height="1920">
+    <div id="fronts-ground" class="lc-ground"><div id="fronts-stage" class="lc-stage"></div></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('fronts'), M = LC.msl;
+      LC.backdrop('#fronts-ground', 'dawn');
+      LC.screen(tl, '#fronts-ground', { from: 'up' });
+      const S = LC.msl.setup('#fronts-stage', 'fronts');
+      const rows = [...S.a.nodes, ...S.b.nodes, ...S.a.arrows, ...S.b.arrows, S.a.nullR, S.b.nullR];
+      LC.hide([rows, S.fa, S.fb, S.r.nodes, S.tail, '#fronts-lbl-list1', '#fronts-lbl-list2']);
+
+      // "one of two fronts": both lists land, then the two front nodes are inked as the pair to compare.
+      LC.pop(tl, rows, c.t(0) - 0.3, { stagger: 0.03 });
+      LC.pop(tl, ['#fronts-lbl-list1', '#fronts-lbl-list2'], c.t(0) + 0.2, { stagger: 0.1 });
+      LC.pop(tl, [S.fa, S.fb], c.t(0) + 1.5, { stagger: 0.15 });
+      LC.ink(tl, [S.a.nodes[0], S.b.nodes[0]], c.t(0) + 1.8, M.OCHRE);
+
+      // "A dummy head": a blank tile drops into the result row with the tail on it.
+      tl.fromTo(S.r.nodes[0], { opacity: 0, y: -200, rotation: -8 }, { opacity: 1, y: 0, rotation: 0, duration: 0.55, ease: 'bounce.out' }, c.t(1) + 0.3);
+      LC.pop(tl, S.tail, c.t(1) + 1.1);
+      window.__timelines['fronts'] = tl;
+    })();
+  </script>
+</template>

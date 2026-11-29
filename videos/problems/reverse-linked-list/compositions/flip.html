@@ -1,0 +1,38 @@
+<!-- I · Flip the Arrows: every next arrow swings back; prev starts as None. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #flip-code { left: 0; top: 1030px; }
+  </style>
+  <div id="root" data-composition-id="flip" data-width="1080" data-height="1920">
+    <div id="flip-ground" class="lc-ground">
+      <div id="flip-stage" class="lc-stage">
+        <div id="flip-code" class="lc-code">prev = <em>None</em></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('flip');
+      LC.backdrop('#flip-ground', 'dawn');
+      LC.screen(tl, '#flip-ground', { from: 'left' });
+      const R = LC.reverseLinkedList.setup('#flip-stage', 'flip', { tags: ['prev'] }), list = R.list;
+      LC.hide([R.prev, list.nullL]);
+
+      // "flip each next arrow": all five swing back around their own node, left to right.
+      const t0 = c.t(0) + 1.2, step = 0.4;
+      LC.pop(tl, list.nullL, t0);
+      list.arrows.forEach((a, k) => {
+        LC.swing(tl, a, t0 + 0.2 + k * step, { pivot: list.size / 2, dur: 0.42 });
+        LC.ink(tl, list.nodes[k], t0 + 0.4 + k * step);
+      });
+      LC.out(tl, list.nullR, t0 + 0.2 + 4 * step);
+
+      // "starting as None": prev stands on the empty end.
+      gsap.set('#flip-code', { x: 346 });
+      LC.pop(tl, R.prev, c.t(1) + 0.1);
+      LC.pop(tl, '#flip-code', c.t(1) + 0.8);
+      window.__timelines['flip'] = tl;
+    })();
+  </script>
+</template>

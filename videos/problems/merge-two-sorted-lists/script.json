@@ -1,0 +1,123 @@
+{
+	"slug": "merge-two-sorted-lists",
+	"title": "Merge Two Sorted Lists",
+	"seal": "合",
+	"poster": 51,
+	"scenes": [
+		{
+			"id": "hook",
+			"lead": 0.5,
+			"lines": [
+				{
+					"text": "Merge two sorted lists into one sorted list.",
+					"after": 0.1
+				},
+				{
+					"text": "New nodes work, but waste space.",
+					"after": 0.1
+				},
+				{
+					"text": "Relink the nodes you already have."
+				}
+			]
+		},
+		{
+			"id": "fronts",
+			"card": {
+				"numeral": "I",
+				"title": "Two Fronts",
+				"sub": "Merge Two Sorted Lists, idea one",
+				"color": "#d9776a"
+			},
+			"lines": [
+				{
+					"text": "The smallest value is at one of two fronts.",
+					"after": 0.1
+				},
+				{
+					"text": "A dummy head removes the first-node question.",
+					"after": 0.2
+				}
+			],
+			"tail": 0.4
+		},
+		{
+			"id": "walk",
+			"card": {
+				"numeral": "II",
+				"title": "Splice the Smaller",
+				"sub": "Merge Two Sorted Lists, idea two",
+				"color": "#6fb0a2"
+			},
+			"lines": [
+				{
+					"text": "Attach the smaller front to tail.",
+					"after": 0.1
+				},
+				{
+					"text": "That attaches 1, 1, 2, 3, and then a 4.",
+					"after": 0.1
+				},
+				{
+					"text": "One list runs out. Splice on the leftover 4.",
+					"after": 0.1
+				},
+				{
+					"text": "Return dummy dot next.",
+					"say": "Return dummy dot next.",
+					"after": 0.2
+				}
+			],
+			"tail": 0.4
+		},
+		{
+			"id": "leftover",
+			"card": {
+				"numeral": "III",
+				"title": "Keep the Leftover",
+				"sub": "Merge Two Sorted Lists, idea three",
+				"color": "#d7a03a"
+			},
+			"lines": [
+				{
+					"text": "One list may still have nodes left.",
+					"after": 0.1
+				},
+				{
+					"text": "Skip them, and the last 4 is lost.",
+					"after": 0.1
+				},
+				{
+					"text": "Attach them in one step.",
+					"after": 0.3
+				}
+			],
+			"tail": 0.4
+		},
+		{
+			"id": "recap",
+			"lines": [
+				{
+					"text": "Two fronts, one dummy head.",
+					"caption": false,
+					"after": 0.1
+				},
+				{
+					"text": "Attach the smaller front.",
+					"caption": false,
+					"after": 0.1
+				},
+				{
+					"text": "Splice the leftover.",
+					"caption": false,
+					"after": 0.1
+				},
+				{
+					"text": "O(n + m) time, O(1) space.",
+					"say": "O of n plus m time, O of one space.",
+					"caption": false
+				}
+			]
+		}
+	]
+}

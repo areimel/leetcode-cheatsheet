@@ -1,0 +1,57 @@
+<!-- III · Save Next First: pointing first loses the rest; save first, return prev. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .trap-code { left: 0; top: 1030px; }
+  </style>
+  <div id="root" data-composition-id="trap" data-width="1080" data-height="1920">
+    <div id="trap-ground" class="lc-ground">
+      <div id="trap-stage" class="lc-stage">
+        <div id="trap-bad" class="lc-code trap-code">head.next = <em>prev</em></div>
+        <div id="trap-good" class="lc-code trap-code" style="top: 890px">nxt = head.next
+head.next = prev</div>
+        <div id="trap-ret" class="lc-code trap-code" style="top: 1110px; width: 330px; height: 72px; box-sizing: border-box"><span style="color: var(--lc-paper)">return head</span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('trap');
+      LC.backdrop('#trap-ground', 'night');
+      LC.screen(tl, '#trap-ground', { from: 'up' });
+      const R = LC.reverseLinkedList.setup('#trap-stage', 'trap', { tags: ['head', 'prev'], y: 640 }), list = R.list;
+      LC.hide([list.nullL, R.head, R.prev]);
+      const note = LC.reverseLinkedList.note('#trap-stage', 'trap-note', 1052);
+      note.style.color = 'var(--lc-paper)';
+      LC.hide(note);
+      gsap.set('.trap-code', { x: 346 });
+
+      // "Point first, and the rest is lost": node 1 flips before next is saved; nodes 2-5 are cut loose.
+      LC.pop(tl, [R.head, R.prev, list.nullL], c.t(0) + 0.05);
+      LC.pop(tl, '#trap-bad', c.t(0) + 0.5);
+      LC.swing(tl, list.arrows[0], c.t(0) + 1.4, { pivot: list.size / 2, dur: 0.42 });
+      const lost = [...list.nodes.slice(1), ...list.arrows.slice(1), list.nullR];
+      list.nodes.slice(1).forEach((e, i) => LC.strike(tl, e, c.t(0) + 2.2 + i * 0.1));
+      LC.out(tl, lost, c.end(0) + 0.1);
+
+      // "Save next first": the two-line fix replaces the wrong plaque and the broken picture clears.
+      LC.out(tl, ["#trap-bad", R.head, R.prev, list.nullL, list.nodes[0], list.arrows[0]], c.t(1) - 0.1);
+      LC.pop(tl, ['#trap-good', note], c.t(1) + 0.1);
+      // The right result stays up top: 5 -> 4 -> 3 -> 2 -> 1, prev on 5, head on the empty end.
+      const fix = LC.list('#trap-stage', { id: 'trap-fixlist', values: [5, 4, 3, 2, 1], y: 640, nulls: 'right' });
+      const fprev = LC.tag('#trap-stage', fix, { id: 'trap-fixprev', text: 'prev', color: LC.C.indigo, dir: 'down', at: 0 });
+      const fhead = LC.tag('#trap-stage', fix, { id: 'trap-fixhead', text: 'head', color: LC.C.red, at: 'R' });
+      LC.hide([fix.nodes, fix.arrows, fix.nullR, fprev, fhead]);
+      LC.pop(tl, fix.nodes, c.t(1) + 0.3, { stagger: 0.08 });
+      LC.show(tl, [...fix.arrows, fix.nullR], c.t(1) + 0.5);
+      LC.pop(tl, [fprev, fhead], c.t(1) + 1.0);
+      // "return prev, not head": return head is struck in red, then reads return prev in teal.
+      LC.pop(tl, '#trap-ret', c.t(1) + 1.4);
+      LC.swap(tl, '#trap-ret', 'return prev', c.t(1) + 2.6, { style: { color: LC.C.teal } });
+      LC.strike(tl, '#trap-ret', c.t(1) + 2.0);
+      const bar = document.querySelector('#trap-ret .lc-strike');
+      tl.to(bar, { opacity: 0, duration: 0.15 }, c.t(1) + 2.6);
+      window.__timelines['trap'] = tl;
+    })();
+  </script>
+</template>

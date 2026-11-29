@@ -1,0 +1,55 @@
+<!-- Recap: map plus list, move to front, evict at the tail; then O(1). -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #recap-title { position: absolute; left: 108px; top: 290px; width: 740px; font-size: 64px; }
+    #recap-seal { position: absolute; left: 874px; top: 264px; width: 132px; height: 132px; font-size: 88px; }
+    .recap-row { position: absolute; left: 108px; display: flex; align-items: center; gap: 34px; }
+    .recap-row p { font: 500 66px/1 var(--lc-serif); letter-spacing: 0.02em; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="recap" data-width="1080" data-height="1920">
+    <div id="recap-ground" class="lc-ground">
+      <div id="recap-stage" class="lc-stage">
+        <h1 id="recap-title" class="lc-title">O(1) per operation<br />O(capacity) space</h1>
+        <div id="recap-seal" class="lc-seal">古</div>
+        <div id="recap-r0" class="recap-row" style="top: 590px"><div class="lc-chip" style="--c: #d9776a">I</div><p>Map + list</p></div>
+        <div id="recap-r1" class="recap-row" style="top: 770px"><div class="lc-chip" style="--c: #6fb0a2">II</div><p>To the front</p></div>
+        <div id="recap-r2" class="recap-row" style="top: 950px"><div class="lc-chip" style="--c: #d7a03a">III</div><p>Evict the tail</p></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('recap'), S = '#recap-stage';
+      LC.backdrop('#recap-ground', 'paper');
+      LC.screen(tl, '#recap-ground', { from: 'down' });
+      const sentinels = (m) => { [0, m.n - 1].forEach((i) => { m.nodes[i].classList.add('lc-node--dummy'); m.nodes[i].textContent = ''; }); };
+      const mini = (id, y, values) => {
+        const m = LC.list(S, { id, values: ['', ...values, ''], y, x: 640, size: 62, gap: 24 });
+        sentinels(m);
+        return m;
+      };
+      const a = mini('recap-m0', 605, [2, 1]);
+      const b = mini('recap-m1', 785, [1, 2]);
+      gsap.set(b.nodes[1], { backgroundColor: LC.C.teal });
+      const d = mini('recap-m2', 965, [3, 1]);
+      gsap.set(d.nodes[2], { backgroundColor: LC.C.ochre, borderStyle: 'dashed' }); // next to leave
+      [a, b, d].forEach((m, i) => {
+        tl.fromTo(`#recap-r${i}`, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: 'expo.out' }, c.t(i));
+        LC.pop(tl, m.nodes, c.t(i) + 0.12, { stagger: 0.06 });
+        LC.show(tl, m.arrows, c.t(i) + 0.3);
+        LC.hide(m.arrows);
+      });
+
+      // "O(1) per operation": the title lands, the whole list is laid out, the seal is pressed.
+      const chain = LC.list(S, { id: 'recap-chain', values: ['', 3, 1, ''], y: 1160 });
+      sentinels(chain);
+      LC.hide(chain.arrows);
+      LC.blurIn(tl, '#recap-title', c.t(3), { dur: 0.3 });
+      LC.pop(tl, chain.nodes, c.t(3) + 0.5, { stagger: 0.09 });
+      LC.draw(tl, chain.arrows, c.t(3) + 0.62, { stagger: 0.09 });
+      LC.stamp(tl, '#recap-seal', c.end(3) - 0.25, { from: 16, to: 5 });
+      window.__timelines['recap'] = tl;
+    })();
+  </script>
+</template>

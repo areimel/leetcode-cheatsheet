@@ -1,0 +1,217 @@
+{
+	"total": 53.091,
+	"scenes": {
+		"hook": {
+			"start": 0,
+			"duration": 10.009,
+			"lines": [
+				{
+					"text": "Merge two sorted lists into one sorted list.",
+					"start": 0.5,
+					"end": 3.62
+				},
+				{
+					"text": "New nodes work, but waste space.",
+					"start": 4.07,
+					"end": 6.4
+				},
+				{
+					"text": "Relink the nodes you already have.",
+					"start": 6.85,
+					"end": 9.309
+				}
+			]
+		},
+		"fronts": {
+			"start": 10.009,
+			"duration": 7.652,
+			"lines": [
+				{
+					"text": "The smallest value is at one of two fronts.",
+					"start": 0.9,
+					"end": 3.565
+				},
+				{
+					"text": "A dummy head removes the first-node question.",
+					"start": 4.015,
+					"end": 7.052
+				}
+			]
+		},
+		"walk": {
+			"start": 17.661,
+			"duration": 13.504,
+			"lines": [
+				{
+					"text": "Attach the smaller front to tail.",
+					"start": 0.9,
+					"end": 3.007
+				},
+				{
+					"text": "That attaches 1, 1, 2, 3, and then a 4.",
+					"start": 3.457,
+					"end": 6.636
+				},
+				{
+					"text": "One list runs out. Splice on the leftover 4.",
+					"start": 7.086,
+					"end": 10.516
+				},
+				{
+					"text": "Return dummy dot next.",
+					"start": 10.966,
+					"end": 12.904
+				}
+			]
+		},
+		"leftover": {
+			"start": 31.165,
+			"duration": 9.123,
+			"lines": [
+				{
+					"text": "One list may still have nodes left.",
+					"start": 0.9,
+					"end": 3.417
+				},
+				{
+					"text": "Skip them, and the last 4 is lost.",
+					"start": 3.867,
+					"end": 6.117
+				},
+				{
+					"text": "Attach them in one step.",
+					"start": 6.567,
+					"end": 8.423
+				}
+			]
+		},
+		"recap": {
+			"start": 40.288,
+			"duration": 11.202,
+			"lines": [
+				{
+					"text": "Two fronts, one dummy head.",
+					"start": 0.9,
+					"end": 2.927
+				},
+				{
+					"text": "Attach the smaller front.",
+					"start": 3.377,
+					"end": 4.993
+				},
+				{
+					"text": "Splice the leftover.",
+					"start": 5.443,
+					"end": 6.864
+				},
+				{
+					"text": "O(n + m) time, O(1) space.",
+					"start": 7.314,
+					"end": 10.502
+				}
+			]
+		}
+	},
+	"lines": [
+		{
+			"text": "Merge two sorted lists into one sorted list.",
+			"start": 0.5,
+			"end": 3.62,
+			"scene": "hook"
+		},
+		{
+			"text": "New nodes work, but waste space.",
+			"start": 4.07,
+			"end": 6.4,
+			"scene": "hook"
+		},
+		{
+			"text": "Relink the nodes you already have.",
+			"start": 6.85,
+			"end": 9.309,
+			"scene": "hook"
+		},
+		{
+			"text": "The smallest value is at one of two fronts.",
+			"start": 10.909,
+			"end": 13.574,
+			"scene": "fronts"
+		},
+		{
+			"text": "A dummy head removes the first-node question.",
+			"start": 14.024,
+			"end": 17.061,
+			"scene": "fronts"
+		},
+		{
+			"text": "Attach the smaller front to tail.",
+			"start": 18.561,
+			"end": 20.668,
+			"scene": "walk"
+		},
+		{
+			"text": "That attaches 1, 1, 2, 3, and then a 4.",
+			"start": 21.118,
+			"end": 24.297,
+			"scene": "walk"
+		},
+		{
+			"text": "One list runs out. Splice on the leftover 4.",
+			"start": 24.747,
+			"end": 28.177,
+			"scene": "walk"
+		},
+		{
+			"text": "Return dummy dot next.",
+			"start": 28.627,
+			"end": 30.565,
+			"scene": "walk"
+		},
+		{
+			"text": "One list may still have nodes left.",
+			"start": 32.065,
+			"end": 34.582,
+			"scene": "leftover"
+		},
+		{
+			"text": "Skip them, and the last 4 is lost.",
+			"start": 35.032,
+			"end": 37.282,
+			"scene": "leftover"
+		},
+		{
+			"text": "Attach them in one step.",
+			"start": 37.732,
+			"end": 39.588,
+			"scene": "leftover"
+		},
+		{
+			"text": "Two fronts, one dummy head.",
+			"start": 41.188,
+			"end": 43.216,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Attach the smaller front.",
+			"start": 43.666,
+			"end": 45.282,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Splice the leftover.",
+			"start": 45.732,
+			"end": 47.153,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "O(n + m) time, O(1) space.",
+			"start": 47.603,
+			"end": 50.791,
+			"scene": "recap",
+			"caption": false
+		}
+	]
+}

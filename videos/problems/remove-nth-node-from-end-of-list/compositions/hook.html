@@ -1,0 +1,42 @@
+<!-- Hook: 1..5 with n = 2; two passes (count, walk back) versus one fixed gap. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #hook-seal { position: absolute; right: 96px; top: 118px; }
+    #hook-n { position: absolute; left: 400px; top: 980px; width: 280px; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-ground" class="lc-ground">
+      <div id="hook-stage" class="lc-stage">
+        <div id="hook-seal" class="lc-seal">距</div>
+        <div id="hook-n" class="lc-chip" style="--c: #e9c46a">n = 2</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('hook');
+      LC.backdrop('#hook-ground', 'paper');
+      const list = LC.list('#hook-stage', { id: 'hook-list', values: LC.removeNth.VALUES, y: 640 }); // whole input at frame 0
+      const mk = (id, text, color, light) => LC.tag('#hook-stage', list, { id, text, color, at: 0, light });
+      const count = mk('hook-count', 'count', LC.C.indigo), walk = mk('hook-walk', 'walk', LC.C.ochre, true);
+      LC.hide([count, walk]);
+
+      // "the second node from the end": node 4 is the target.
+      LC.ink(tl, list.nodes[3], c.t(0) + 1.3, { bg: LC.C.coral, fg: LC.C.ink });
+
+      // "two passes": one tag counts to the end, another walks back to node 4.
+      LC.pop(tl, count, c.t(1) + 0.1);
+      for (let i = 1; i <= 4; i++) LC.hop(tl, count, list.tx(i), c.t(1) + 0.35 + (i - 1) * 0.3, { dur: 0.26, height: 30 });
+      LC.out(tl, count, c.t(1) + 1.6);
+      LC.pop(tl, walk, c.t(1) + 1.65);
+      for (let i = 1; i <= 3; i++) LC.hop(tl, walk, list.tx(i), c.t(1) + 1.95 + (i - 1) * 0.3, { dur: 0.26, height: 30 });
+
+      // "a fixed gap does it in one": a gap bracket under nodes 3 to 5.
+      LC.out(tl, walk, c.t(2) - 0.05);
+      const gap = LC.removeNth.bracket('#hook-stage', 'hook-gap', list, { from: 2, n: 2, y: 800, label: 'gap = n' });
+      LC.pop(tl, gap, c.t(2) + 0.15);
+      window.__timelines['hook'] = tl;
+    })();
+  </script>
+</template>

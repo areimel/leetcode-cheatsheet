@@ -1,0 +1,49 @@
+<!-- Hook: the whole example is on screen; a map finds keys but forgets order, a list keeps order. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #hook-ops { left: 54px; top: 420px; font-size: 40px; }
+    #hook-stamp { left: 560px; top: 900px; font-size: 48px; }
+    #hook-o1 { left: 640px; top: 1010px; font-size: 56px; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-ground" class="lc-ground">
+      <div id="hook-stage" class="lc-stage">
+        <div id="hook-ops" class="lc-code">capacity <em>2</em>
+put(1,1)  put(2,2)
+get(1) → 1
+put(3,3)
+get(2) → -1</div>
+        <div id="hook-stamp" class="lc-stamp">order ?</div>
+        <div id="hook-o1" class="lc-stamp">O(1)</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('hook'), S = '#hook-stage';
+      LC.backdrop('#hook-ground', 'paper');
+      const cache = LC.cells(S, { id: 'hook-cache', values: ['', ''], x: 760, y: 450, size: 110, index: false, label: 'cache' });
+      const M = LC.map(S, { id: 'hook-map', rows: 2, title: 'map', x: 54, y: 780, keyWidth: 150, valWidth: 185 });
+      const list = LC.list(S, { id: 'hook-list', values: ['', 2, 1, ''], y: 880, size: 90, gap: 36, x: 530 });
+      list.nodes[0].classList.add('lc-node--dummy'); list.nodes[0].textContent = 'head'; list.nodes[0].style.fontSize = '28px';
+      list.nodes[3].classList.add('lc-node--dummy'); list.nodes[3].textContent = 'tail'; list.nodes[3].style.fontSize = '28px';
+      cache.label.style.color = 'var(--lc-ink)';
+      LC.hide(['#hook-stamp', '#hook-o1', M.titleEl, ...M.el, ...cache.all(), ...list.nodes, ...list.arrows]);
+
+      // "Cache two entries": two empty slots.
+      LC.pop(tl, cache.all(), c.t(0) + 0.3, { stagger: 0.15 });
+      // "A map finds keys fast": rows fill, one lookup flashes; "forgets the order": stamp.
+      LC.pop(tl, [M.titleEl, ...M.el], c.t(1) - 0.1);
+      M.put(tl, 1, 1, c.t(1) + 0.3); M.put(tl, 2, 2, c.t(1) + 0.6);
+      M.hit(tl, 2, c.t(1) + 1.3);
+      LC.stamp(tl, '#hook-stamp', c.t(1) + 2.1);
+      // "A list keeps order": the list lands where the stamp was; "Join them for O(1)": the answer stamp.
+      LC.out(tl, '#hook-stamp', c.t(2));
+      LC.pop(tl, list.nodes, c.t(2) + 0.15, { stagger: 0.12 });
+      LC.draw(tl, list.arrows, c.t(2) + 0.5, { stagger: 0.12 });
+      LC.stamp(tl, '#hook-o1', c.t(2) + 1.9);
+      window.__timelines['hook'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,48 @@
+<!-- II · Run Until They Meet: slow and fast on 3, 2, 0, -4 (back to 2); they land together on -4. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #walk-ans { left: 440px; top: 1110px; font-size: 64px; }
+  </style>
+  <div id="root" data-composition-id="walk" data-width="1080" data-height="1920">
+    <div id="walk-ground" class="lc-ground">
+      <div id="walk-stage" class="lc-stage">
+        <div id="walk-ans" class="lc-stamp">true</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('walk'), S = '#walk-stage';
+      LC.backdrop('#walk-ground', 'dusk');
+      LC.screen(tl, '#walk-ground', { from: 'left' });
+      const { list, back } = LC.llc.setup(S, 'walk', { static: true });
+      const slow = LC.tag(S, list, { id: 'walk-slow', text: 'slow', color: LC.C.teal, at: 0, light: true });
+      const fast = LC.tag(S, list, { id: 'walk-fast', text: 'fast', color: LC.C.red, dir: 'down', at: 0 });
+      const q = LC.llc.plaque(S, 'walk-q', 'slow is fast ?', { top: 1000 });
+      LC.hide([slow, fast, q, '#walk-ans']);
+
+      // "Both start at the head."
+      LC.pop(tl, [slow, fast], c.t(0) + 0.3);
+      LC.pop(tl, q, c.t(0) + 0.9);
+
+      // Turn 1: slow on 2, fast on 0.
+      LC.hop(tl, slow, list.tx(1), c.t(1) + 0.2, { height: 40 });
+      LC.hop(tl, fast, list.tx(2), c.t(1) + 0.5, { height: -90, dur: 0.6 });
+      LC.swap(tl, q, 'turn 1: no', c.t(1) + 1.5);
+
+      // Turn 2: slow on 0, fast follows the loop back to 2.
+      LC.hop(tl, slow, list.tx(2), c.t(2) + 0.2, { height: 40 });
+      LC.hop(tl, fast, list.tx(1), c.t(2) + 0.5, { height: -90, dur: 0.6 });
+      LC.swap(tl, q, 'turn 2: no', c.t(2) + 1.6);
+
+      // Turn 3: both land on -4.
+      LC.hop(tl, slow, list.tx(3), c.t(3) + 0.2, { height: 40 });
+      LC.hop(tl, fast, list.tx(3), c.t(3) + 0.5, { height: -90, dur: 0.6 });
+      LC.ink(tl, list.nodes[3], c.t(3) + 1.1, { bg: LC.C.red, fg: LC.C.paper });
+      LC.swap(tl, q, 'slow is fast', c.t(3) + 1.1);
+      LC.stamp(tl, '#walk-ans', c.t(3) + 1.5);
+      window.__timelines['walk'] = tl;
+    })();
+  </script>
+</template>

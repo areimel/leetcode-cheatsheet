@@ -1,0 +1,38 @@
+<!-- Hook: the list, the array-copy detour costing O(n) space, then one arrow turned the other way. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #hook-seal { position: absolute; right: 96px; top: 118px; }
+    #hook-cost { left: 346px; top: 1110px; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-ground" class="lc-ground">
+      <div id="hook-stage" class="lc-stage">
+        <div id="hook-seal" class="lc-seal">逆</div>
+        <div id="hook-cost" class="lc-chip" style="--c: #b3362b">extra O(n) space</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('hook');
+      LC.backdrop('#hook-ground', 'paper');
+      const list = LC.list('#hook-stage', { id: 'hook-list', values: [1, 2, 3, 4, 5], y: 620, nulls: 'right' });
+      LC.tag('#hook-stage', list, { id: 'hook-head', text: 'head', color: LC.C.red, at: 0 });
+      // frame 0 shows the whole list, arrows included
+
+      // "Copying into an array and back": the values land in an array, come out reversed, and it costs space.
+      const arr = LC.cells('#hook-stage', { id: 'hook-arr', values: [1, 2, 3, 4, 5], y: 880, size: 110, gap: 12, index: false, label: 'array' });
+      LC.pop(tl, arr.all(), c.t(1) + 0.1, { stagger: 0.12 });
+      for (let i = 0; i < 5; i++) LC.setCell(tl, arr, i, 5 - i, c.t(1) + 1.7 + i * 0.1);
+      LC.pop(tl, '#hook-cost', c.t(1) + 2.6);
+      arr.all().forEach((e, i) => LC.strike(tl, e, c.end(1) - 0.3 + i * 0.05));
+
+      // "point every arrow the other way": the first arrow swings around node 1.
+      LC.out(tl, [...arr.all(), '#hook-cost'], c.t(2) - 0.1);
+      LC.swing(tl, list.arrows[0], c.t(2) + 0.2, { pivot: list.size / 2, dur: 0.5 });
+      LC.ink(tl, list.nodes[0], c.t(2) + 0.5);
+      window.__timelines['hook'] = tl;
+    })();
+  </script>
+</template>

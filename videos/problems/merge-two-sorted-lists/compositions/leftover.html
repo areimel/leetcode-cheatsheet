@@ -1,0 +1,46 @@
+<!-- III · Keep the Leftover: the last 4 is lost unless tail.next takes whatever remains. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #leftover-code { left: 167px; top: 1040px; }
+  </style>
+  <div id="root" data-composition-id="leftover" data-width="1080" data-height="1920">
+    <div id="leftover-ground" class="lc-ground">
+      <div id="leftover-stage" class="lc-stage">
+        <div id="leftover-code" class="lc-code">tail.next = <em>list1 or list2</em></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('leftover'), M = LC.msl;
+      LC.backdrop('#leftover-ground', 'night');
+      LC.screen(tl, '#leftover-ground', { from: 'right' });
+      const base = { x: M.X, size: M.SIZE, gap: M.GAP };
+      // The state after the loop: dummy, 1, 1, 2, 3, 4 built, tail on the last 4, ∅ after it, one node left over.
+      const r = LC.list('#leftover-stage', { id: 'leftover-r', values: [1, 1, 2, 3, 4], y: M.YR, dummy: true, nulls: 'right', ...base });
+      gsap.set(r.nodes.slice(1), { backgroundColor: LC.C.teal, color: LC.C.ink });
+      const tail = LC.tag('#leftover-stage', r, { id: 'leftover-tail', text: 'tail', color: LC.C.indigo, at: 5 });
+      const left = LC.list('#leftover-stage', { id: 'leftover-l', values: [4], y: 600, ...base, x: M.X + 6 * (M.SIZE + M.GAP) });
+      const ftag = LC.tag('#leftover-stage', left, { id: 'leftover-f', text: 'front', color: LC.C.ochre, at: 0, light: true });
+      LC.hide([left.nodes, ftag, '#leftover-code']);
+
+      // "One list may still have nodes left": the leftover 4 lands with its front tag.
+      LC.pop(tl, left.nodes, c.t(0) + 0.8);
+      LC.pop(tl, ftag, c.t(0) + 1.4);
+      LC.ink(tl, left.nodes[0], c.t(0) + 1.7, M.OCHRE);
+
+      // "Skip them, and the last 4 is lost": the 4 is struck out, the chain ends at ∅ without it.
+      LC.strike(tl, left.nodes[0], c.t(1) + 0.3, { angle: -30 });
+      LC.pop(tl, '#leftover-code', c.t(2) + 0.0);
+      // "Attach them in one step": the code lands, the strike lifts, the 4 drops into the slot over ∅.
+      const bar = left.nodes[0].querySelector('.lc-strike');
+      tl.to(bar, { opacity: 0, duration: 0.15 }, c.t(2) + 0.5);
+      tl.to(r.nullR, { opacity: 0, duration: 0.15 }, c.t(2) + 0.6);
+      tl.to(left.nodes[0], { y: M.YR - 600, duration: 0.5, ease: 'power2.inOut' }, c.t(2) + 0.7);
+      LC.ink(tl, left.nodes[0], c.t(2) + 1.05, M.TEAL);
+      LC.out(tl, ftag, c.t(2) + 0.6);
+      window.__timelines['leftover'] = tl;
+    })();
+  </script>
+</template>

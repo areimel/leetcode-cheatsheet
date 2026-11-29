@@ -1,0 +1,56 @@
+{
+	"slug": "lru-cache",
+	"title": "LRU Cache",
+	"seal": "古",
+	"poster": 33,
+	"scenes": [
+		{
+			"id": "hook",
+			"lead": 0.5,
+			"lines": [
+				{ "text": "Cache two entries. Evict the least recently used.", "after": 0.1 },
+				{ "text": "A map finds keys fast, but forgets the order.", "after": 0.1 },
+				{ "text": "A list keeps order. Join them for O(1).", "say": "A list keeps order. Join them for O of one." }
+			]
+		},
+		{
+			"id": "pair",
+			"card": { "numeral": "I", "title": "Map Plus List", "sub": "LRU Cache, idea one", "color": "#d9776a" },
+			"lines": [
+				{ "text": "Order lives in a list, newest first.", "after": 0.1 },
+				{ "text": "The map points each key at its node.", "after": 0.1 },
+				{ "text": "Hold a node, and you move it instantly.", "after": 0.2 }
+			],
+			"tail": 0.4
+		},
+		{
+			"id": "walk",
+			"card": { "numeral": "II", "title": "Capacity Two", "sub": "LRU Cache, idea two", "color": "#6fb0a2" },
+			"lines": [
+				{ "text": "Put 1, put 2. Each lands at the front.", "say": "Put one, put two. Each lands at the front.", "after": 0.1 },
+				{ "text": "Get 1 moves it to the front.", "say": "Get one moves it to the front.", "after": 0.2 },
+				{ "text": "Put 3 overflows. Evict the node before the tail.", "say": "Put three overflows. Evict the node before the tail.", "after": 0.2 },
+				{ "text": "That was 2. Get 2 returns -1.", "say": "That was two. Get two returns minus one.", "after": 0.2 }
+			],
+			"tail": 0.4
+		},
+		{
+			"id": "trap",
+			"card": { "numeral": "III", "title": "Keep The Key", "sub": "LRU Cache, idea three", "color": "#d7a03a" },
+			"lines": [
+				{ "text": "Evicting must also delete the map entry.", "after": 0.2 },
+				{ "text": "So each node stores its own key.", "after": 0.3 }
+			],
+			"tail": 0.4
+		},
+		{
+			"id": "recap",
+			"lines": [
+				{ "text": "Map plus list.", "caption": false, "after": 0.1 },
+				{ "text": "Move to front.", "caption": false, "after": 0.1 },
+				{ "text": "Evict at the tail.", "caption": false, "after": 0.1 },
+				{ "text": "O(1) per operation, O(capacity) space.", "say": "O of one per operation, O of capacity space.", "caption": false }
+			]
+		}
+	]
+}

@@ -1,0 +1,49 @@
+<!-- II · Move Together: both step to the end, slow lands before the target, relink 3 -> 5. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #walk-ans { left: 383px; top: 1070px; }
+  </style>
+  <div id="root" data-composition-id="walk" data-width="1080" data-height="1920">
+    <div id="walk-ground" class="lc-ground">
+      <div id="walk-stage" class="lc-stage"><div id="walk-ans" class="lc-stamp">[1, 2, 3, 5]</div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('walk');
+      LC.backdrop('#walk-ground', 'dusk');
+      LC.screen(tl, '#walk-ground', { from: 'down' });
+      const R = LC.removeNth.setup('#walk-stage', 'walk', { fast: 2, slow: 0 }), list = R.list, N = list.nodes;
+      const gap = LC.removeNth.bracket('#walk-stage', 'walk-gap', list, { from: 0, n: 2, y: 975, label: 'gap = n = 2' });
+      gsap.set(gap, { opacity: 1 });
+
+      // "move both until fast reaches the last node": three steps together, the gap slides along.
+      for (let k = 1; k <= 3; k++) {
+        const t = c.t(0) + 0.3 + (k - 1) * 0.9;
+        LC.hop(tl, R.fast, list.tx(2 + k), t);
+        LC.hop(tl, R.slow, list.tx(k), t, { height: -30 });
+        LC.slide(tl, gap, k * list.pitch, t, { dur: 0.45, ease: 'power2.inOut' });
+      }
+      LC.ink(tl, N[5], c.t(0) + 2.9, { bg: LC.C.indigo });
+
+      // "slow stops on 3, just before the target": node 3 inked, node 4 marked as the target.
+      LC.ink(tl, N[3], c.t(1) + 0.2, { bg: LC.C.teal, fg: LC.C.ink });
+      LC.ink(tl, N[4], c.t(1) + 1.2, { bg: LC.C.coral, fg: LC.C.ink });
+
+      // "relink around 4": 3 -> 5 arcs over node 4, node 4 is struck and falls, node 5 closes up.
+      LC.out(tl, [R.fast, R.slow, gap], c.t(2) - 0.1);
+      const arc = LC.arc('#walk-stage', { id: 'walk-arc', from: { x: list.cx(3), y: list.y - 8 }, to: { x: list.cx(5) - 4, y: list.y - 8 }, height: 80, color: LC.C.teal });
+      LC.arcDraw(tl, arc, c.t(2) + 0.1, { dur: 0.35 });
+      LC.strike(tl, N[4], c.t(2) + 0.55, { angle: -40 });
+      tl.to([N[4], list.arrows[4]], { y: 420, rotation: 14, opacity: 0, duration: 0.45, ease: 'power2.in' }, c.t(2) + 0.8);
+      tl.to(N[5], { x: -list.pitch, duration: 0.45, ease: 'power3.inOut' }, c.t(2) + 0.95);
+      LC.out(tl, arc, c.t(2) + 1.0);
+
+      // "return 1, 2, 3, 5": kept nodes inked in order, answer stamped.
+      [1, 2, 3, 5].forEach((i, k) => LC.ink(tl, N[i], c.t(3) + 0.3 + k * 0.28, { bg: LC.C.teal, fg: LC.C.ink }));
+      LC.stamp(tl, '#walk-ans', c.t(3) + 1.5);
+      window.__timelines['walk'] = tl;
+    })();
+  </script>
+</template>

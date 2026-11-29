@@ -1,0 +1,57 @@
+<!-- III · Stand Before the Head: [1, 2], n = 2. No dummy: slow has nowhere to stand. With one: return dummy.next. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #trap-n { position: absolute; left: 400px; top: 1000px; width: 280px; }
+    #trap-code { left: 0; top: 960px; }
+  </style>
+  <div id="root" data-composition-id="trap" data-width="1080" data-height="1920">
+    <div id="trap-ground" class="lc-ground">
+      <div id="trap-stage" class="lc-stage">
+        <div id="trap-n" class="lc-chip" style="--c: #e9c46a">n = 2</div>
+        <div id="trap-code" class="lc-code">return <em>dummy.next</em></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('trap');
+      LC.backdrop('#trap-ground', 'night');
+      LC.screen(tl, '#trap-ground', { from: 'up' });
+      // Dummy slot (index 0) stays empty until line 2.
+      const list = LC.list('#trap-stage', { id: 'trap-list', values: [1, 2], y: 640, dummy: true }), N = list.nodes;
+      const fast = LC.tag('#trap-stage', list, { id: 'trap-fast', text: 'fast', color: LC.C.red, at: 0 });
+      const slow = LC.tag('#trap-stage', list, { id: 'trap-slow', text: 'slow', color: LC.C.teal, dir: 'down', at: 0, light: true });
+      const slow2 = LC.tag('#trap-stage', list, { id: 'trap-slow2', text: 'slow', color: LC.C.teal, dir: 'down', at: 0, light: true });
+      LC.hide([N[0], list.arrows[0], fast, slow, slow2]);
+      LC.hide([N[1], N[2], list.arrows[1]]);
+
+      // "Take 1, 2 and remove the head": the list lands, n = 2, node 1 marked.
+      LC.pop(tl, [N[1], N[2]], c.t(0) + 0.1, { stagger: 0.12 });
+      LC.draw(tl, list.arrows[1], c.t(0) + 0.4);
+      LC.pop(tl, '#trap-n', c.t(0) + 0.8);
+      LC.ink(tl, N[1], c.t(0) + 1.5, { bg: LC.C.coral, fg: LC.C.ink });
+
+      // "without a dummy, slow has nothing to stand on": slow lands on the empty slot and is struck.
+      LC.pop(tl, slow, c.t(1) + 0.3);
+      LC.strike(tl, slow.querySelector('b'), c.t(1) + 1.4, { angle: -8 });
+      LC.out(tl, [slow, '#trap-n'], c.t(2) - 0.1);
+
+      // "with one": the dummy drops in; fast and slow land on it, fast hops dummy -> 1 -> 2, slow stays.
+      tl.fromTo(N[0], { opacity: 0, y: -260, rotation: -8 }, { opacity: 1, y: 0, rotation: 0, duration: 0.55, ease: 'bounce.out' }, c.t(2));
+      LC.draw(tl, list.arrows[0], c.t(2) + 0.35);
+      LC.pop(tl, [slow2, fast], c.t(2) + 0.45, { stagger: 0.12 });
+      LC.hop(tl, fast, list.tx(1), c.t(2) + 0.75, { dur: 0.28, height: 30 });
+      LC.hop(tl, fast, list.tx(2), c.t(2) + 1.05, { dur: 0.28, height: 30 });
+      // Loop done: fast leaves, node 1 (the head) is struck and falls, node 2 closes up behind the dummy.
+      LC.out(tl, fast, c.t(2) + 1.35);
+      LC.strike(tl, N[1], c.t(2) + 1.35, { angle: -40 });
+      tl.to([N[1], list.arrows[1]], { y: 420, rotation: 14, opacity: 0, duration: 0.45, ease: 'power2.in' }, c.t(2) + 1.55);
+      tl.to(N[2], { x: -list.pitch, duration: 0.45, ease: 'power3.inOut' }, c.t(2) + 1.7);
+      LC.ink(tl, N[2], c.t(2) + 2.15, { bg: LC.C.teal, fg: LC.C.ink });
+      gsap.set('#trap-code', { x: list.cx(0) - 40 });
+      LC.pop(tl, '#trap-code', c.t(2) + 2.05);
+      window.__timelines['trap'] = tl;
+    })();
+  </script>
+</template>

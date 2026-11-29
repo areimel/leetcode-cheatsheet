@@ -1,0 +1,63 @@
+<!-- II · Capacity Two: put 1, put 2, get 1, put 3 (evicts 2), get 2 -> -1. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="walk" data-width="1080" data-height="1920">
+    <div id="walk-ground" class="lc-ground">
+      <div id="walk-stage" class="lc-stage"><div id="walk-ans" class="lc-stamp lru-stamp">-1</div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('walk'), S = '#walk-stage';
+      LC.backdrop('#walk-ground', 'dusk');
+      LC.screen(tl, '#walk-ground', { from: 'down' });
+      const B = LC.lru.board(S, 'walk'), { n, arrows: A } = B;
+      const OCHRE = { bg: LC.C.ochre, fg: LC.C.ink }, PAPER = { bg: '#f4ecd6', fg: LC.C.ink };
+      B.place('tail', 1); B.place(1, 1); B.place(2, 1); B.place(3, 1);
+      gsap.set(A[0], { opacity: 1 });
+      const M = LC.map(S, { id: 'walk-map', rows: 3, title: 'map', ...LC.lru.MAP });
+      const op = LC.lru.op(S, 'walk', 'put(1,1)');
+      LC.hide(['#walk-ans', M.titleEl, ...M.el]);
+
+      // "Put 1, put 2": each lands at the front, the tail slides back.
+      const t0 = c.t(0);
+      LC.pop(tl, [M.titleEl, ...M.el, op], t0);
+      LC.pop(tl, n[1], t0 + 0.2); B.go(tl, 'tail', 2, t0 + 0.25); LC.draw(tl, A[1], t0 + 0.55); M.put(tl, 1, 'node', t0 + 0.3);
+      LC.swap(tl, op, 'put(2,2)', t0 + 1.4);
+      B.go(tl, 1, 2, t0 + 1.5); B.go(tl, 'tail', 3, t0 + 1.5);
+      LC.pop(tl, n[2], t0 + 1.8); LC.draw(tl, A[2], t0 + 1.9); M.put(tl, 2, 'node', t0 + 1.9);
+
+      // "Get 1 moves it to the front": found in the map, lifted, set down first, 2 slides back.
+      const t1 = c.t(1);
+      LC.swap(tl, op, 'get(1)', t1);
+      M.hit(tl, 1, t1 + 0.1);
+      LC.ink(tl, n[1], t1 + 0.1, OCHRE);
+      tl.to(n[1], { y: -90, duration: 0.25, ease: 'power2.out' }, t1 + 0.4);
+      B.go(tl, 1, 1, t1 + 0.65); B.go(tl, 2, 2, t1 + 0.75);
+      tl.to(n[1], { y: 0, duration: 0.25, ease: 'power2.in' }, t1 + 1.2);
+      LC.ink(tl, n[1], t1 + 1.5, PAPER);
+      LC.swap(tl, op, 'get(1) → 1', t1 + 1.5);
+
+      // "Put 3 overflows": 3 lands at the front, three nodes; the one before the tail is struck and dropped.
+      const t2 = c.t(2);
+      LC.swap(tl, op, 'put(3,3)', t2);
+      B.go(tl, 1, 2, t2 + 0.1); B.go(tl, 2, 3, t2 + 0.1); B.go(tl, 'tail', 4, t2 + 0.1);
+      LC.pop(tl, n[3], t2 + 0.5); LC.draw(tl, A[3], t2 + 0.6); M.put(tl, 3, 'node', t2 + 0.6);
+      LC.strike(tl, n[2], t2 + 1.9, { angle: -40 });
+      tl.to(n[2], { y: 300, rotation: 14, opacity: 0, duration: 0.5, ease: 'power2.in' }, t2 + 2.4);
+      LC.out(tl, A[3], t2 + 2.4);
+      B.go(tl, 'tail', 3, t2 + 2.7);
+      LC.strike(tl, M.rows[1].el, t2 + 2.5, { angle: -3 });
+      LC.out(tl, M.rows[1].el, t2 + 3.0);
+      tl.to(M.rows[2].el, { y: -91, duration: 0.4, ease: 'power3.inOut' }, t2 + 3.2);
+
+      // "Get 2 returns -1": 2 is not in the map any more; the list is untouched.
+      const t3 = c.t(3);
+      LC.swap(tl, op, 'get(2)', t3 - 0.25);
+      LC.stamp(tl, '#walk-ans', t3 + 0.8);
+      window.__timelines['walk'] = tl;
+    })();
+  </script>
+</template>

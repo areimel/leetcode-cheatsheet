@@ -1,0 +1,42 @@
+<!-- III · Keep The Key: evicting a node must delete its map entry, so each node stores its key. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #trap-op { width: 520px; font-size: 36px; }
+  </style>
+  <div id="root" data-composition-id="trap" data-width="1080" data-height="1920">
+    <div id="trap-ground" class="lc-ground"><div id="trap-stage" class="lc-stage"></div></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('trap'), S = '#trap-stage', Y = LC.lru.Y;
+      LC.backdrop('#trap-ground', 'night');
+      LC.screen(tl, '#trap-ground', { from: 'left' });
+      const B = LC.lru.board(S, 'trap'), { n, arrows: A } = B;
+      B.place(3, 1); B.place(1, 2); B.place(2, 3); B.place('tail', 4);
+      gsap.set([n[1], n[2], n[3], ...A], { opacity: 1 });
+      const M = LC.map(S, { id: 'trap-map', rows: 3, title: 'map', ...LC.lru.MAP });
+      [1, 2, 3].forEach((k, i) => { M.rows[i].key = String(k); M.rows[i].kt.textContent = k; M.rows[i].vt.textContent = 'node'; gsap.set([M.rows[i].kt, M.rows[i].vt], { opacity: 1 }); });
+      const op = LC.lru.op(S, 'trap', 'del nodes[ <em>?</em> ]');
+      const arc = LC.arc(S, { id: 'trap-arc', from: { x: 660, y: 790 }, to: { x: 396, y: 1015 }, height: 70, color: LC.C.teal });
+      const red = { bg: LC.C.red, fg: LC.C.paper };
+
+      // "Evicting must also delete the map entry": the node leaves, but which entry is its?
+      const t0 = c.t(0);
+      tl.to(n[2], { y: 150, duration: 0.5, ease: 'power2.inOut' }, t0 + 0.3);
+      LC.out(tl, A[3], t0 + 0.3);
+      B.go(tl, 'tail', 3, t0 + 0.6);
+      LC.pop(tl, op, t0 + 1.1);
+      [M.rows[1].k, M.rows[1].v].forEach((e) => LC.ink(tl, e, t0 + 1.5, red));
+
+      // "So each node stores its own key": the node's key reaches the map; the stale row goes.
+      const t1 = c.t(1);
+      LC.ink(tl, n[2], t1, { bg: LC.C.teal, fg: LC.C.ink });
+      LC.swap(tl, op, 'del nodes[<em>lru.key</em>]', t1 + 0.2);
+      LC.arcDraw(tl, arc, t1 + 0.5);
+      LC.strike(tl, M.rows[1].el, t1 + 1.1, { angle: -3 });
+      LC.out(tl, [M.rows[1].el, n[2], arc], t1 + 1.6);
+      window.__timelines['trap'] = tl;
+    })();
+  </script>
+</template>

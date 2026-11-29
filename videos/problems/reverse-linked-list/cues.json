@@ -1,0 +1,195 @@
+{
+	"total": 51.299,
+	"scenes": {
+		"hook": {
+			"start": 0,
+			"duration": 11.16,
+			"lines": [
+				{
+					"text": "Reverse this list and return the new head.",
+					"start": 0.5,
+					"end": 3.21
+				},
+				{
+					"text": "Copying into an array and back costs O(n) extra space.",
+					"start": 3.66,
+					"end": 7.553
+				},
+				{
+					"text": "Just point every arrow the other way.",
+					"start": 8.003,
+					"end": 10.46
+				}
+			]
+		},
+		"flip": {
+			"start": 11.16,
+			"duration": 7.878,
+			"lines": [
+				{
+					"text": "You can't walk backwards, so flip each next arrow.",
+					"start": 0.9,
+					"end": 3.938
+				},
+				{
+					"text": "Track prev, the reversed part, starting as None.",
+					"start": 4.388,
+					"end": 7.278
+				}
+			]
+		},
+		"walk": {
+			"start": 19.038,
+			"duration": 12.589,
+			"lines": [
+				{
+					"text": "Save next first. Point the node at prev. Step forward.",
+					"start": 0.9,
+					"end": 4.602
+				},
+				{
+					"text": "Node 1 points at None. Then 2 points at 1.",
+					"start": 5.052,
+					"end": 8.229
+				},
+				{
+					"text": "Repeat to the end. The last prev is the new head.",
+					"start": 8.779,
+					"end": 11.989
+				}
+			]
+		},
+		"trap": {
+			"start": 31.627,
+			"duration": 8.367,
+			"lines": [
+				{
+					"text": "Point the node at prev first, and the rest is lost.",
+					"start": 0.9,
+					"end": 3.959
+				},
+				{
+					"text": "Save next first. Then return prev, not head.",
+					"start": 4.509,
+					"end": 7.667
+				}
+			]
+		},
+		"recap": {
+			"start": 39.994,
+			"duration": 9.705,
+			"lines": [
+				{
+					"text": "Flip the arrows.",
+					"start": 0.9,
+					"end": 2.013
+				},
+				{
+					"text": "Walk, flip, return prev.",
+					"start": 2.463,
+					"end": 4.306
+				},
+				{
+					"text": "Save next first.",
+					"start": 4.756,
+					"end": 5.999
+				},
+				{
+					"text": "O(n) time, O(1) space.",
+					"start": 6.449,
+					"end": 9.005
+				}
+			]
+		}
+	},
+	"lines": [
+		{
+			"text": "Reverse this list and return the new head.",
+			"start": 0.5,
+			"end": 3.21,
+			"scene": "hook"
+		},
+		{
+			"text": "Copying into an array and back costs O(n) extra space.",
+			"start": 3.66,
+			"end": 7.553,
+			"scene": "hook"
+		},
+		{
+			"text": "Just point every arrow the other way.",
+			"start": 8.003,
+			"end": 10.46,
+			"scene": "hook"
+		},
+		{
+			"text": "You can't walk backwards, so flip each next arrow.",
+			"start": 12.06,
+			"end": 15.098,
+			"scene": "flip"
+		},
+		{
+			"text": "Track prev, the reversed part, starting as None.",
+			"start": 15.548,
+			"end": 18.438,
+			"scene": "flip"
+		},
+		{
+			"text": "Save next first. Point the node at prev. Step forward.",
+			"start": 19.938,
+			"end": 23.64,
+			"scene": "walk"
+		},
+		{
+			"text": "Node 1 points at None. Then 2 points at 1.",
+			"start": 24.09,
+			"end": 27.267,
+			"scene": "walk"
+		},
+		{
+			"text": "Repeat to the end. The last prev is the new head.",
+			"start": 27.817,
+			"end": 31.027,
+			"scene": "walk"
+		},
+		{
+			"text": "Point the node at prev first, and the rest is lost.",
+			"start": 32.527,
+			"end": 35.586,
+			"scene": "trap"
+		},
+		{
+			"text": "Save next first. Then return prev, not head.",
+			"start": 36.136,
+			"end": 39.294,
+			"scene": "trap"
+		},
+		{
+			"text": "Flip the arrows.",
+			"start": 40.894,
+			"end": 42.006,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Walk, flip, return prev.",
+			"start": 42.456,
+			"end": 44.299,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Save next first.",
+			"start": 44.749,
+			"end": 45.993,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "O(n) time, O(1) space.",
+			"start": 46.443,
+			"end": 48.999,
+			"scene": "recap",
+			"caption": false
+		}
+	]
+}

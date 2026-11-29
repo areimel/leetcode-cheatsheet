@@ -1,0 +1,30 @@
+<!-- I · A Gap of n: dummy head, fast and slow start together, fast moves n ahead. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="gap" data-width="1080" data-height="1920">
+    <div id="gap-ground" class="lc-ground"><div id="gap-stage" class="lc-stage"></div></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('gap');
+      LC.backdrop('#gap-ground', 'dawn');
+      LC.screen(tl, '#gap-ground', { from: 'right' });
+      const R = LC.removeNth.setup('#gap-stage', 'gap'), list = R.list, dummy = list.nodes[0];
+      LC.hide([R.fast, R.slow, list.arrows[0]]);
+
+      // "a dummy head": the dummy drops in front, then both pointers land on it.
+      tl.fromTo(dummy, { opacity: 0, y: -260, rotation: -8 }, { opacity: 1, y: 0, rotation: 0, duration: 0.55, ease: 'bounce.out' }, c.t(0) + 0.5);
+      LC.draw(tl, list.arrows[0], c.t(0) + 1.05);
+      LC.pop(tl, [R.fast, R.slow], c.t(0) + 1.5, { stagger: 0.12 });
+
+      // "move fast ahead n steps": two hops, then the bracket shows the gap.
+      LC.hop(tl, R.fast, list.tx(1), c.t(1) + 0.4);
+      LC.hop(tl, R.fast, list.tx(2), c.t(1) + 1.1);
+      const gap = LC.removeNth.bracket('#gap-stage', 'gap-gap', list, { from: 0, n: 2, y: 975, label: 'gap = n = 2' });
+      LC.pop(tl, gap, c.t(1) + 1.9);
+      window.__timelines['gap'] = tl;
+    })();
+  </script>
+</template>

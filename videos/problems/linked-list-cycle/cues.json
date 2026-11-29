@@ -1,0 +1,206 @@
+{
+	"total": 51.74,
+	"scenes": {
+		"hook": {
+			"start": 0,
+			"duration": 11.782,
+			"lines": [
+				{
+					"text": "Does this list loop back on itself?",
+					"start": 0.5,
+					"end": 2.696
+				},
+				{
+					"text": "Store every node you visit; a repeat means a loop.",
+					"start": 3.146,
+					"end": 6.515
+				},
+				{
+					"text": "That set costs O(n) space. Two pointers need O(1).",
+					"start": 6.965,
+					"end": 11.082
+				}
+			]
+		},
+		"speeds": {
+			"start": 11.782,
+			"duration": 8.379,
+			"lines": [
+				{
+					"text": "Runners on a loop eventually meet.",
+					"start": 0.9,
+					"end": 3.379
+				},
+				{
+					"text": "Slow steps once, fast twice, gaining one node per turn.",
+					"start": 3.829,
+					"end": 7.779
+				}
+			]
+		},
+		"walk": {
+			"start": 20.161,
+			"duration": 12.903,
+			"lines": [
+				{
+					"text": "Both start at the head.",
+					"start": 0.9,
+					"end": 2.347
+				},
+				{
+					"text": "Slow on 2, fast on 0. Apart.",
+					"start": 2.797,
+					"end": 5.722
+				},
+				{
+					"text": "Slow on 0, fast on 2. Still apart.",
+					"start": 6.272,
+					"end": 9.393
+				},
+				{
+					"text": "Both land on -4. True.",
+					"start": 9.943,
+					"end": 12.303
+				}
+			]
+		},
+		"trap": {
+			"start": 33.064,
+			"duration": 7.879,
+			"lines": [
+				{
+					"text": "Compare nodes, not values. Three 1s are no cycle.",
+					"start": 0.9,
+					"end": 4.542
+				},
+				{
+					"text": "Only the same node counts.",
+					"start": 5.092,
+					"end": 7.179
+				}
+			]
+		},
+		"recap": {
+			"start": 40.943,
+			"duration": 9.197,
+			"lines": [
+				{
+					"text": "Two speeds.",
+					"start": 0.9,
+					"end": 1.868
+				},
+				{
+					"text": "Run until they meet.",
+					"start": 2.318,
+					"end": 3.904
+				},
+				{
+					"text": "Compare nodes.",
+					"start": 4.354,
+					"end": 5.491
+				},
+				{
+					"text": "O(n) time, O(1) space.",
+					"start": 5.941,
+					"end": 8.497
+				}
+			]
+		}
+	},
+	"lines": [
+		{
+			"text": "Does this list loop back on itself?",
+			"start": 0.5,
+			"end": 2.696,
+			"scene": "hook"
+		},
+		{
+			"text": "Store every node you visit; a repeat means a loop.",
+			"start": 3.146,
+			"end": 6.515,
+			"scene": "hook"
+		},
+		{
+			"text": "That set costs O(n) space. Two pointers need O(1).",
+			"start": 6.965,
+			"end": 11.082,
+			"scene": "hook"
+		},
+		{
+			"text": "Runners on a loop eventually meet.",
+			"start": 12.682,
+			"end": 15.161,
+			"scene": "speeds"
+		},
+		{
+			"text": "Slow steps once, fast twice, gaining one node per turn.",
+			"start": 15.611,
+			"end": 19.561,
+			"scene": "speeds"
+		},
+		{
+			"text": "Both start at the head.",
+			"start": 21.061,
+			"end": 22.508,
+			"scene": "walk"
+		},
+		{
+			"text": "Slow on 2, fast on 0. Apart.",
+			"start": 22.958,
+			"end": 25.883,
+			"scene": "walk"
+		},
+		{
+			"text": "Slow on 0, fast on 2. Still apart.",
+			"start": 26.433,
+			"end": 29.554,
+			"scene": "walk"
+		},
+		{
+			"text": "Both land on -4. True.",
+			"start": 30.104,
+			"end": 32.464,
+			"scene": "walk"
+		},
+		{
+			"text": "Compare nodes, not values. Three 1s are no cycle.",
+			"start": 33.964,
+			"end": 37.606,
+			"scene": "trap"
+		},
+		{
+			"text": "Only the same node counts.",
+			"start": 38.156,
+			"end": 40.243,
+			"scene": "trap"
+		},
+		{
+			"text": "Two speeds.",
+			"start": 41.843,
+			"end": 42.811,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Run until they meet.",
+			"start": 43.261,
+			"end": 44.847,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Compare nodes.",
+			"start": 45.297,
+			"end": 46.434,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "O(n) time, O(1) space.",
+			"start": 46.884,
+			"end": 49.44,
+			"scene": "recap",
+			"caption": false
+		}
+	]
+}

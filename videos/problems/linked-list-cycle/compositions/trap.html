@@ -1,0 +1,41 @@
+<!-- III · Nodes, Not Values: [1, 1, 1] has equal values but no cycle. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #trap-ans { left: 440px; top: 1110px; font-size: 64px; }
+  </style>
+  <div id="root" data-composition-id="trap" data-width="1080" data-height="1920">
+    <div id="trap-ground" class="lc-ground">
+      <div id="trap-stage" class="lc-stage">
+        <div id="trap-ans" class="lc-stamp">false</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('trap'), S = '#trap-stage';
+      LC.backdrop('#trap-ground', 'night');
+      LC.screen(tl, '#trap-ground', { from: 'right' });
+      const list = LC.list(S, { id: 'trap-list', values: [1, 1, 1], y: 640, nulls: 'right' });
+      const slow = LC.tag(S, list, { id: 'trap-slow', text: 'slow', color: LC.C.teal, at: 1, light: true });
+      const fast = LC.tag(S, list, { id: 'trap-fast', text: 'fast', color: LC.C.red, dir: 'down', at: 2 });
+      const bad = LC.llc.plaque(S, 'trap-bad', '1 == 1 → cycle?', { top: 1000 });
+      const good = LC.llc.plaque(S, 'trap-good', 'slow <em>is</em> fast ?', { top: 1000 });
+      LC.hide([slow, fast, bad, good, '#trap-ans', ...list.all()]);
+
+      // "Compare nodes, not values": three 1s, one turn taken, the value check wrongly matches.
+      LC.pop(tl, list.nodes, c.t(0) + 0.1, { stagger: 0.12 });
+      LC.pop(tl, [...list.arrows, list.nullR], c.t(0) + 0.5, { stagger: 0.08 });
+      LC.pop(tl, [slow, fast], c.t(0) + 1.1);
+      LC.pop(tl, bad, c.t(0) + 1.8);
+      LC.strike(tl, bad, c.t(0) + 2.8);
+
+      // "Only the same node counts": the node check sees two different nodes.
+      LC.out(tl, bad, c.t(1) + 0.05);
+      LC.pop(tl, good, c.t(1) + 0.2);
+      LC.swap(tl, good, 'fast.next is null', c.t(1) + 0.9);
+      LC.stamp(tl, '#trap-ans', c.t(1) + 1.9);
+      window.__timelines['trap'] = tl;
+    })();
+  </script>
+</template>

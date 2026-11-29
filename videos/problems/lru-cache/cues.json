@@ -1,0 +1,217 @@
+{
+	"total": 54.391,
+	"scenes": {
+		"hook": {
+			"start": 0,
+			"duration": 11.494,
+			"lines": [
+				{
+					"text": "Cache two entries. Evict the least recently used.",
+					"start": 0.5,
+					"end": 3.8
+				},
+				{
+					"text": "A map finds keys fast, but forgets the order.",
+					"start": 4.25,
+					"end": 7.431
+				},
+				{
+					"text": "A list keeps order. Join them for O(1).",
+					"start": 7.881,
+					"end": 10.794
+				}
+			]
+		},
+		"pair": {
+			"start": 11.494,
+			"duration": 9.627,
+			"lines": [
+				{
+					"text": "Order lives in a list, newest first.",
+					"start": 0.9,
+					"end": 3.357
+				},
+				{
+					"text": "The map points each key at its node.",
+					"start": 3.807,
+					"end": 6.063
+				},
+				{
+					"text": "Hold a node, and you move it instantly.",
+					"start": 6.513,
+					"end": 9.027
+				}
+			]
+		},
+		"walk": {
+			"start": 21.121,
+			"duration": 14.041,
+			"lines": [
+				{
+					"text": "Put 1, put 2. Each lands at the front.",
+					"start": 0.9,
+					"end": 3.63
+				},
+				{
+					"text": "Get 1 moves it to the front.",
+					"start": 4.08,
+					"end": 6.122
+				},
+				{
+					"text": "Put 3 overflows. Evict the node before the tail.",
+					"start": 6.672,
+					"end": 10.066
+				},
+				{
+					"text": "That was 2. Get 2 returns -1.",
+					"start": 10.616,
+					"end": 13.441
+				}
+			]
+		},
+		"trap": {
+			"start": 35.162,
+			"duration": 7.421,
+			"lines": [
+				{
+					"text": "Evicting must also delete the map entry.",
+					"start": 0.9,
+					"end": 3.791
+				},
+				{
+					"text": "So each node stores its own key.",
+					"start": 4.341,
+					"end": 6.721
+				}
+			]
+		},
+		"recap": {
+			"start": 42.583,
+			"duration": 10.208,
+			"lines": [
+				{
+					"text": "Map plus list.",
+					"start": 0.9,
+					"end": 2.066
+				},
+				{
+					"text": "Move to front.",
+					"start": 2.516,
+					"end": 3.662
+				},
+				{
+					"text": "Evict at the tail.",
+					"start": 4.112,
+					"end": 5.501
+				},
+				{
+					"text": "O(1) per operation, O(capacity) space.",
+					"start": 5.951,
+					"end": 9.508
+				}
+			]
+		}
+	},
+	"lines": [
+		{
+			"text": "Cache two entries. Evict the least recently used.",
+			"start": 0.5,
+			"end": 3.8,
+			"scene": "hook"
+		},
+		{
+			"text": "A map finds keys fast, but forgets the order.",
+			"start": 4.25,
+			"end": 7.431,
+			"scene": "hook"
+		},
+		{
+			"text": "A list keeps order. Join them for O(1).",
+			"start": 7.881,
+			"end": 10.794,
+			"scene": "hook"
+		},
+		{
+			"text": "Order lives in a list, newest first.",
+			"start": 12.394,
+			"end": 14.851,
+			"scene": "pair"
+		},
+		{
+			"text": "The map points each key at its node.",
+			"start": 15.301,
+			"end": 17.557,
+			"scene": "pair"
+		},
+		{
+			"text": "Hold a node, and you move it instantly.",
+			"start": 18.007,
+			"end": 20.521,
+			"scene": "pair"
+		},
+		{
+			"text": "Put 1, put 2. Each lands at the front.",
+			"start": 22.021,
+			"end": 24.751,
+			"scene": "walk"
+		},
+		{
+			"text": "Get 1 moves it to the front.",
+			"start": 25.201,
+			"end": 27.243,
+			"scene": "walk"
+		},
+		{
+			"text": "Put 3 overflows. Evict the node before the tail.",
+			"start": 27.793,
+			"end": 31.187,
+			"scene": "walk"
+		},
+		{
+			"text": "That was 2. Get 2 returns -1.",
+			"start": 31.737,
+			"end": 34.562,
+			"scene": "walk"
+		},
+		{
+			"text": "Evicting must also delete the map entry.",
+			"start": 36.062,
+			"end": 38.953,
+			"scene": "trap"
+		},
+		{
+			"text": "So each node stores its own key.",
+			"start": 39.503,
+			"end": 41.883,
+			"scene": "trap"
+		},
+		{
+			"text": "Map plus list.",
+			"start": 43.483,
+			"end": 44.649,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Move to front.",
+			"start": 45.099,
+			"end": 46.245,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Evict at the tail.",
+			"start": 46.695,
+			"end": 48.084,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "O(1) per operation, O(capacity) space.",
+			"start": 48.534,
+			"end": 52.091,
+			"scene": "recap",
+			"caption": false
+		}
+	]
+}

@@ -1,0 +1,58 @@
+{
+	"slug": "linked-list-cycle",
+	"title": "Linked List Cycle",
+	"seal": "輪",
+	"poster": 32,
+	"scenes": [
+		{
+			"id": "hook",
+			"lead": 0.5,
+			"lines": [
+				{ "text": "Does this list loop back on itself?", "after": 0.1 },
+				{ "text": "Store every node you visit; a repeat means a loop.", "after": 0.1 },
+				{
+					"text": "That set costs O(n) space. Two pointers need O(1).",
+					"say": "That set costs O of n space. Two pointers need O of one."
+				}
+			]
+		},
+		{
+			"id": "speeds",
+			"card": { "numeral": "I", "title": "Slow and Fast", "sub": "Linked List Cycle, idea one", "color": "#d9776a" },
+			"lines": [
+				{ "text": "Runners on a loop eventually meet.", "after": 0.1 },
+				{ "text": "Slow steps once, fast twice, gaining one node per turn.", "after": 0.2 }
+			],
+			"tail": 0.4
+		},
+		{
+			"id": "walk",
+			"card": { "numeral": "II", "title": "Run Until They Meet", "sub": "Linked List Cycle, idea two", "color": "#6fb0a2" },
+			"lines": [
+				{ "text": "Both start at the head.", "after": 0.1 },
+				{ "text": "Slow on 2, fast on 0. Apart.", "say": "Slow on two, fast on zero. Apart.", "after": 0.2 },
+				{ "text": "Slow on 0, fast on 2. Still apart.", "say": "Slow on zero, fast on two. Still apart.", "after": 0.2 },
+				{ "text": "Both land on -4. True.", "say": "Both land on minus four. True.", "after": 0.2 }
+			],
+			"tail": 0.4
+		},
+		{
+			"id": "trap",
+			"card": { "numeral": "III", "title": "Nodes, Not Values", "sub": "Linked List Cycle, idea three", "color": "#d7a03a" },
+			"lines": [
+				{ "text": "Compare nodes, not values. Three 1s are no cycle.", "say": "Compare nodes, not values. Three ones are no cycle.", "after": 0.2 },
+				{ "text": "Only the same node counts.", "after": 0.3 }
+			],
+			"tail": 0.4
+		},
+		{
+			"id": "recap",
+			"lines": [
+				{ "text": "Two speeds.", "caption": false, "after": 0.1 },
+				{ "text": "Run until they meet.", "caption": false, "after": 0.1 },
+				{ "text": "Compare nodes.", "caption": false, "after": 0.1 },
+				{ "text": "O(n) time, O(1) space.", "say": "O of n time, O of one space.", "caption": false }
+			]
+		}
+	]
+}

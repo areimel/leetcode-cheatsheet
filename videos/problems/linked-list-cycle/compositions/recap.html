@@ -1,0 +1,42 @@
+<!-- Recap: three named ideas, then the loop and the cost. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #recap-title { position: absolute; left: 108px; top: 300px; width: 640px; }
+    #recap-seal { position: absolute; left: 874px; top: 264px; width: 132px; height: 132px; font-size: 88px; }
+    #recap-cost { left: 470px; top: 1310px; font-size: 36px; }
+    .recap-row { position: absolute; left: 108px; display: flex; align-items: center; gap: 34px; }
+    .recap-row p { font: 500 66px/1 var(--lc-serif); letter-spacing: 0.02em; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="recap" data-width="1080" data-height="1920">
+    <div id="recap-ground" class="lc-ground">
+      <div id="recap-stage" class="lc-stage">
+        <h1 id="recap-title" class="lc-title">Two speeds,<br />one loop</h1>
+        <div id="recap-seal" class="lc-seal">輪</div>
+        <div id="recap-r0" class="recap-row" style="top: 540px"><div class="lc-chip" style="--c: #d9776a">I</div><p>Two speeds</p></div>
+        <div id="recap-r1" class="recap-row" style="top: 700px"><div class="lc-chip" style="--c: #6fb0a2">II</div><p>Until they meet</p></div>
+        <div id="recap-r2" class="recap-row" style="top: 860px"><div class="lc-chip" style="--c: #d7a03a">III</div><p>Compare nodes</p></div>
+        <div id="recap-cost" class="lc-code">O(n) time · O(1) space</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('recap');
+      LC.backdrop('#recap-ground', 'paper');
+      LC.screen(tl, '#recap-ground', { from: 'down' });
+      const { list, back } = LC.llc.setup('#recap-stage', 'recap', { y: 1030 });
+      LC.hide(['#recap-title', '#recap-cost', ...list.all()]);
+      [0, 1, 2].forEach((i) => tl.fromTo(`#recap-r${i}`, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: 'expo.out' }, c.t(i)));
+
+      // Last line: title, the whole loop, the cost, the seal.
+      LC.blurIn(tl, '#recap-title', c.t(3), { dur: 0.3 });
+      LC.pop(tl, list.nodes, c.t(3) + 0.3, { stagger: 0.09 });
+      LC.pop(tl, list.arrows, c.t(3) + 0.5, { stagger: 0.09 });
+      LC.arcDraw(tl, back, c.t(3) + 0.9, { dur: 0.4 });
+      LC.pop(tl, '#recap-cost', c.t(3) + 1.5);
+      LC.stamp(tl, '#recap-seal', c.end(3) - 0.25, { from: 16, to: 5 });
+      window.__timelines['recap'] = tl;
+    })();
+  </script>
+</template>

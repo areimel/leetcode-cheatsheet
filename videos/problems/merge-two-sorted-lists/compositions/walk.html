@@ -1,0 +1,60 @@
+<!-- II · Splice the Smaller: compare the fronts, move the smaller onto the tail, five times, then the leftover. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #walk-code { left: 54px; top: 1040px; }
+    #walk-ans { left: 600px; top: 1050px; font-size: 44px; }
+  </style>
+  <div id="root" data-composition-id="walk" data-width="1080" data-height="1920">
+    <div id="walk-ground" class="lc-ground">
+      <div id="walk-stage" class="lc-stage">
+        <div id="walk-code" class="lc-code">return <em>dummy.next</em></div>
+        <div id="walk-ans" class="lc-stamp">[1, 1, 2, 3, 4, 4]</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('walk'), M = LC.msl;
+      LC.backdrop('#walk-ground', 'dusk');
+      LC.screen(tl, '#walk-ground', { from: 'left' });
+      const S = LC.msl.setup('#walk-stage', 'walk'), r = S.r;
+      LC.hide(['#walk-code', '#walk-ans']);
+      const rowOf = { a: S.a, b: S.b }, tagOf = { a: S.fa, b: S.fb }, pos = { a: 0, b: 0 };
+
+      // One splice: ink both fronts, move the smaller onto slot k, the tail follows, the front tag steps on.
+      function splice(k, which, t) {
+        const row = rowOf[which], i = pos[which], other = which === 'a' ? 'b' : 'a', oi = pos[other], node = row.nodes[i];
+        const pair = oi < 3 ? [node, rowOf[other].nodes[oi]] : [node];
+        LC.ink(tl, pair, t, M.OCHRE);
+        const m = t + 0.35;
+        tl.to(node, { x: r.cx(k) - row.cx(i), y: M.YR - row.y, duration: 0.42, ease: 'power2.inOut' }, m);
+        LC.ink(tl, node, m + 0.3, M.TEAL);
+        if (pair.length > 1) LC.ink(tl, pair[1], m + 0.1, M.PAPER);
+        tl.to(row.arrows[i], { opacity: 0, duration: 0.12 }, m);
+        LC.draw(tl, r.arrows[k - 1], m + 0.35);
+        LC.hop(tl, S.tail, r.tx(k), m + 0.1, { dur: 0.4 });
+        pos[which] = i + 1;
+        LC.hop(tl, tagOf[which], row.tx(i + 1 > 2 ? 'R' : i + 1), m + 0.15, { dur: 0.4, height: which === 'a' ? 40 : -40 });
+      }
+      // "Attach the smaller front to tail" (a tie goes to list1), then "1, 1, 2, 3, and then a 4".
+      splice(1, 'a', c.t(0) + 0.1);
+      [['b'], ['a'], ['b'], ['b']].forEach(([w], j) => splice(j + 2, w, c.t(1) + j * 0.76));
+
+      // "One list runs out. Splice on the leftover 4": list2 is empty, the last 4 of list1 moves on whole.
+      const a4 = S.a.nodes[2], t2 = c.t(2) + 0.5;
+      LC.ink(tl, a4, t2 - 0.2, M.OCHRE);
+      tl.to(a4, { x: r.cx(6) - S.a.cx(2), y: M.YR - M.YA, duration: 0.5, ease: 'power2.inOut' }, t2);
+      LC.ink(tl, a4, t2 + 0.35, M.TEAL);
+      tl.to(S.a.arrows[2], { opacity: 0, duration: 0.12 }, t2);
+      LC.draw(tl, r.arrows[5], t2 + 0.45);
+      LC.out(tl, S.fa, t2); LC.out(tl, S.fb, t2);
+
+      // "Return dummy dot next": the dummy steps back, the code lands, the answer is stamped.
+      tl.to(r.nodes[0], { opacity: 0.4, duration: 0.3 }, c.t(3));
+      LC.pop(tl, '#walk-code', c.t(3) + 0.1);
+      LC.stamp(tl, '#walk-ans', c.end(3) - 0.2, { from: -8, to: -3 });
+      window.__timelines['walk'] = tl;
+    })();
+  </script>
+</template>

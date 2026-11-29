@@ -1,0 +1,56 @@
+{
+	"slug": "remove-nth-node-from-end-of-list",
+	"title": "Remove Nth Node From End of List",
+	"seal": "距",
+	"poster": 50.5,
+	"scenes": [
+		{
+			"id": "hook",
+			"lead": 0.5,
+			"lines": [
+				{ "text": "Remove the second node from the end.", "after": 0.1 },
+				{ "text": "Count the length, then walk back: two passes.", "after": 0.1 },
+				{ "text": "A fixed gap does it in one." }
+			]
+		},
+		{
+			"id": "gap",
+			"card": { "numeral": "I", "title": "A Gap of n", "sub": "Remove Nth Node, idea one", "color": "#d9776a" },
+			"lines": [
+				{ "text": "Start fast and slow on a dummy head.", "after": 0.1 },
+				{ "text": "Move fast ahead n steps. That opens the gap.", "after": 0.3 }
+			],
+			"tail": 0.4
+		},
+		{
+			"id": "walk",
+			"card": { "numeral": "II", "title": "Move Together", "sub": "Remove Nth Node, idea two", "color": "#6fb0a2" },
+			"lines": [
+				{ "text": "Move both until fast reaches the last node.", "after": 0.2 },
+				{ "text": "Slow stops on 3, just before the target.", "say": "Slow stops on three, just before the target.", "after": 0.2 },
+				{ "text": "Relink around 4.", "say": "Relink around four.", "after": 0.2 },
+				{ "text": "Return 1, 2, 3, 5.", "say": "Return one, two, three, five.", "after": 0.2 }
+			],
+			"tail": 0.4
+		},
+		{
+			"id": "trap",
+			"card": { "numeral": "III", "title": "Stand Before the Head", "sub": "Remove Nth Node, idea three", "color": "#d7a03a" },
+			"lines": [
+				{ "text": "Take 1, 2 and remove the head.", "say": "Take one, two and remove the head.", "after": 0.1 },
+				{ "text": "Without a dummy, slow has nothing to stand on.", "after": 0.2 },
+				{ "text": "With one, return dummy dot next.", "say": "With one, return dummy dot next.", "after": 0.3 }
+			],
+			"tail": 0.4
+		},
+		{
+			"id": "recap",
+			"lines": [
+				{ "text": "Open a gap of n.", "caption": false, "after": 0.1 },
+				{ "text": "Move together.", "caption": false, "after": 0.1 },
+				{ "text": "Stand on a dummy.", "after": 0.1, "caption": false },
+				{ "text": "O(n) time, O(1) space.", "say": "O of n time, O of one space.", "caption": false }
+			]
+		}
+	]
+}

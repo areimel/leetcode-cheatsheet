@@ -1,0 +1,54 @@
+{
+	"slug": "reverse-linked-list",
+	"title": "Reverse Linked List",
+	"seal": "逆",
+	"poster": 31,
+	"scenes": [
+		{
+			"id": "hook",
+			"lead": 0.5,
+			"lines": [
+				{ "text": "Reverse this list and return the new head.", "after": 0.1 },
+				{ "text": "Copying into an array and back costs O(n) extra space.", "say": "Copying into an array and back costs O of n extra space.", "after": 0.1 },
+				{ "text": "Just point every arrow the other way." }
+			]
+		},
+		{
+			"id": "flip",
+			"card": { "numeral": "I", "title": "Flip the Arrows", "sub": "Reverse Linked List, idea one", "color": "#d9776a" },
+			"lines": [
+				{ "text": "You can't walk backwards, so flip each next arrow.", "after": 0.1 },
+				{ "text": "Track prev, the reversed part, starting as None.", "after": 0.2 }
+			],
+			"tail": 0.4
+		},
+		{
+			"id": "walk",
+			"card": { "numeral": "II", "title": "Walk and Flip", "sub": "Reverse Linked List, idea two", "color": "#6fb0a2" },
+			"lines": [
+				{ "text": "Save next first. Point the node at prev. Step forward.", "after": 0.1 },
+				{ "text": "Node 1 points at None. Then 2 points at 1.", "after": 0.2 },
+				{ "text": "Repeat to the end. The last prev is the new head.", "after": 0.2 }
+			],
+			"tail": 0.4
+		},
+		{
+			"id": "trap",
+			"card": { "numeral": "III", "title": "Save Next First", "sub": "Reverse Linked List, idea three", "color": "#d7a03a" },
+			"lines": [
+				{ "text": "Point the node at prev first, and the rest is lost.", "after": 0.2 },
+				{ "text": "Save next first. Then return prev, not head.", "after": 0.3 }
+			],
+			"tail": 0.4
+		},
+		{
+			"id": "recap",
+			"lines": [
+				{ "text": "Flip the arrows.", "caption": false, "after": 0.1 },
+				{ "text": "Walk, flip, return prev.", "caption": false, "after": 0.1 },
+				{ "text": "Save next first.", "caption": false, "after": 0.1 },
+				{ "text": "O(n) time, O(1) space.", "say": "O of n time, O of one space.", "caption": false }
+			]
+		}
+	]
+}
