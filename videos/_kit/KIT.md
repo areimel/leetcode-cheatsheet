@@ -86,4 +86,5 @@ Signature is always `(tl, target, time, options)`.
 - A scene file is `<template>` → `<style>` (root styled as `#root`) → root div → `<script>`; ids prefixed with the scene id.
 - Use `fromTo` (the helpers do) or `to` with absolute values; never `from`, never `repeat: -1`, no timers, no `Math.random`.
 - One hero move per narration line, started on its cue. Nothing on screen before it is named, except frame 0 of the hook, which already shows the subject.
-- A new primitive or motion that a second video would also need goes in the kit, not in the scene. Subagents: report the need to the lead, do not edit `_kit`.
+- Setup that two or more scenes of ONE video share (its worked example's diagram, a local helper) goes in `videos/<slug>/lib.js`, written once as `LC.<slug-in-camelCase> = { ... }`; the build appends it to the kit script. Never paste the same helper into several scenes.
+- A new primitive or motion that a second video would also need goes in the kit, not in the scene or `lib.js`. Subagents: report the need to the lead, do not edit `_kit`.

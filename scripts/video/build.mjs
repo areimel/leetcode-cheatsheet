@@ -28,7 +28,9 @@ export function build(slug) {
 	mkdirSync(join(dir, 'kit'), { recursive: true });
 	mkdirSync(join(dir, 'compositions', 'kit'), { recursive: true });
 	writeFileSync(join(dir, 'kit', 'kit.css'), concat(join(KIT, 'css')));
-	writeFileSync(join(dir, 'kit', 'kit.js'), concat(join(KIT, 'js')));
+	// A video's own helpers (videos/<slug>/lib.js) load after the kit, so a setup shared by its scenes is written once.
+	const own = existsSync(join(dir, 'lib.js')) ? '\n' + readFileSync(join(dir, 'lib.js'), 'utf8') : '';
+	writeFileSync(join(dir, 'kit', 'kit.js'), concat(join(KIT, 'js')) + own);
 	cpSync(join(KIT, 'assets'), join(dir, 'assets', 'kit'), { recursive: true });
 
 	// 2. Hosts: one per scene, a chapter card for scenes that have one, captions, audio.

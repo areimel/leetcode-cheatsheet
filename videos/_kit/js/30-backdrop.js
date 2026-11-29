@@ -1,4 +1,5 @@
-/* LC.backdrop: static woodblock scenery behind a diagram. Kept to the top and bottom of the frame. */
+/* LC.backdrop: static woodblock scenery behind a diagram. Sky objects stay above y 400 at the frame edges
+   (beside the chapter card), land and sea below y 1420, so the diagram zone (y 420-1180) is always clear. */
 (function () {
   const ink = '#26221f';
   const mountain = (cx, base, w, h, fill) => {
@@ -27,13 +28,13 @@
     `<path d="M0 ${base} q180 -150 380 -40 q140 -120 330 -30 q170 -110 370 10 V1920 H0 Z" fill="${fill}" stroke="${ink}" stroke-width="4"/>`;
 
   const kinds = {
-    paper: () => `<circle cx="850" cy="400" r="74" fill="#e2b98c" stroke="${ink}" stroke-width="4"/>` +
+    paper: () => `<circle cx="940" cy="330" r="62" fill="#e2b98c" stroke="${ink}" stroke-width="4"/>` +
       mountain(330, 1650, 620, 230, '#7f9bbd') + mountain(800, 1650, 400, 150, '#8fa6c2') + waves(1650, 1920, '#6f8fb6', '#f4ecd6'),
     night: () => stars(70, 11, 1500) +
-      `<path d="M190 330 a70 70 0 1 0 60 104 a56 56 0 1 1 -60 -104 Z" fill="#f4ecd6" stroke="${ink}" stroke-width="4"/>` +
+      `<path d="M120 262 a62 62 0 1 0 54 92 a50 50 0 1 1 -54 -92 Z" fill="#f4ecd6" stroke="${ink}" stroke-width="4"/>` +
       mountain(760, 1700, 560, 250, '#3b5285') + hills(1700, '#1c2748'),
-    dawn: () => cloud(60, 470, 1) + cloud(700, 1560, 0.9) + mountain(260, 1760, 520, 220, '#7f9bbd') + mountain(640, 1760, 360, 140, '#8fa6c2') + hills(1760, '#93ab84'),
-    dusk: () => `<circle cx="820" cy="400" r="84" fill="#b3362b" stroke="${ink}" stroke-width="4"/>` +
+    dawn: () => cloud(40, 392, 0.72) + cloud(700, 1560, 0.9) + mountain(260, 1760, 520, 220, '#7f9bbd') + mountain(640, 1760, 360, 140, '#8fa6c2') + hills(1760, '#93ab84'),
+    dusk: () => `<circle cx="940" cy="330" r="66" fill="#b3362b" stroke="${ink}" stroke-width="4"/>` +
       mountain(420, 1660, 660, 240, '#5f7fae') + waves(1660, 1920, '#33487c', '#f4ecd6'),
   };
 
