@@ -1,0 +1,52 @@
+<!-- Recap: the three moves named in a column, then the one line to remember. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #recap-title { position: absolute; left: 108px; top: 300px; width: 640px; }
+    #recap-seal { position: absolute; left: 784px; top: 334px; width: 132px; height: 132px; font-size: 88px; } /* pressed onto the sun */
+    .recap-row { position: absolute; left: 108px; display: flex; align-items: center; gap: 34px; }
+    .recap-row p { font: 500 66px/1 var(--lc-serif); letter-spacing: 0.02em; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="recap" data-width="1080" data-height="1920">
+    <div id="recap-ground" class="lc-ground">
+      <div id="recap-stage" class="lc-stage">
+        <h1 id="recap-title" class="lc-title">Three moves,<br />one chain</h1>
+        <div id="recap-seal" class="lc-seal">鎖</div>
+        <div id="recap-r0" class="recap-row" style="top: 590px"><div class="lc-chip" style="--c: #d9776a">I</div><p>Dummy head</p></div>
+        <div id="recap-r1" class="recap-row" style="top: 770px"><div class="lc-chip" style="--c: #6fb0a2">II</div><p>Two speeds</p></div>
+        <div id="recap-r2" class="recap-row" style="top: 950px"><div class="lc-chip" style="--c: #d7a03a">III</div><p>The flip</p></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('recap');
+      LC.backdrop('#recap-ground', 'paper');
+      LC.screen(tl, '#recap-ground', { from: 'down' });
+
+      // A small picture of each move, right of its name.
+      const mini = (id, y, o = {}) => LC.list('#recap-stage', { id, values: [1, 2, 3], y, x: 700, size: 62, gap: 30, ...o });
+      const a = mini('recap-m0', 605, { values: [1, 2], dummy: true });
+      a.nodes[0].textContent = '';
+      const b = mini('recap-m1', 785);
+      gsap.set(b.nodes[1], { backgroundColor: LC.C.teal });
+      const d = mini('recap-m2', 965);
+      gsap.set(d.arrows, { rotation: 180 });
+      [a, b, d].forEach((m, i) => {
+        tl.fromTo(`#recap-r${i}`, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: 'expo.out' }, c.t(i));
+        LC.pop(tl, m.nodes, c.t(i) + 0.12, { stagger: 0.06 });
+        LC.show(tl, m.arrows, c.t(i) + 0.3);
+        LC.hide(m.arrows);
+      });
+
+      // "Three moves, one chain": the line lands, the whole chain is laid out, the seal is pressed on the sun.
+      const chain = LC.list('#recap-stage', { id: 'recap-chain', values: [1, 2, 3, 4, 5], y: 1160 });
+      LC.hide(chain.arrows);
+      LC.blurIn(tl, '#recap-title', c.t(3), { dur: 0.3 });
+      LC.pop(tl, chain.nodes, c.t(3) + 0.5, { stagger: 0.09 });
+      LC.draw(tl, chain.arrows, c.t(3) + 0.62, { stagger: 0.09 });
+      LC.stamp(tl, '#recap-seal', c.end(3) - 0.25, { from: 16, to: 5 });
+      window.__timelines['recap'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,40 @@
+<!-- I · The Dummy Head: a blank node in front makes removing the head an ordinary removal. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #dummy-code { left: 0; top: 1020px; }
+  </style>
+  <div id="root" data-composition-id="dummy" data-width="1080" data-height="1920">
+    <div id="dummy-ground" class="lc-ground">
+      <div id="dummy-stage" class="lc-stage">
+        <div id="dummy-code" class="lc-code">return <em>dummy.next</em></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('dummy');
+      LC.backdrop('#dummy-ground', 'night');
+      LC.screen(tl, '#dummy-ground', { from: 'right' });
+      const list = LC.list('#dummy-stage', { id: 'dummy-list', values: [1, 2, 3, 4, 5], y: 740, dummy: true });
+      const [dummy, first, ...rest] = list.nodes;
+      const head = LC.tag('#dummy-stage', list, { id: 'dummy-head', text: 'head', color: LC.C.red, at: 1 });
+
+      // "put a dummy node in front": it drops into the empty slot and its arrow is drawn to the head.
+      tl.fromTo(dummy, { opacity: 0, y: -260, rotation: -8 }, { opacity: 1, y: 0, rotation: 0, duration: 0.55, ease: 'bounce.out' }, c.t(0) + 0.9);
+      LC.draw(tl, list.arrows[0], c.t(0) + 1.45);
+
+      // "even if you remove it": node 1 is struck, falls away, and the rest closes up behind the dummy.
+      const cut = c.t(1) + 2.3;
+      LC.strike(tl, first, cut - 0.5, { angle: -40 });
+      tl.to([first, list.arrows[1]], { y: 420, rotation: 14, opacity: 0, duration: 0.5, ease: 'power2.in' }, cut);
+      tl.to([...rest, ...list.arrows.slice(2)], { x: -list.pitch, duration: 0.55, ease: 'power3.inOut' }, cut + 0.3);
+      LC.ink(tl, rest[0], cut + 0.85, { bg: LC.C.coral, fg: LC.C.ink });
+
+      // The answer is always dummy.next: the code lands under the dummy's arrow.
+      gsap.set('#dummy-code', { x: list.cx(0) - 40 });
+      LC.pop(tl, '#dummy-code', c.end(1) + 0.25);
+      window.__timelines['dummy'] = tl;
+    })();
+  </script>
+</template>

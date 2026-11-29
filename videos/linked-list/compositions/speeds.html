@@ -1,0 +1,42 @@
+<!-- II · Two Speeds: slow steps once, fast steps twice; when fast runs out, slow is on the middle. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #speeds-middle { left: 0; top: 1040px; }
+  </style>
+  <div id="root" data-composition-id="speeds" data-width="1080" data-height="1920">
+    <div id="speeds-ground" class="lc-ground">
+      <div id="speeds-stage" class="lc-stage">
+        <div id="speeds-middle" class="lc-stamp">the middle</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('speeds');
+      LC.backdrop('#speeds-ground', 'dawn');
+      LC.screen(tl, '#speeds-ground', { from: 'up' });
+      const list = LC.list('#speeds-stage', { id: 'speeds-list', values: [1, 2, 3, 4, 5], y: 740, nulls: 'right' });
+      const fast = LC.tag('#speeds-stage', list, { id: 'speeds-fast', text: 'fast', color: LC.C.red, at: 0 });
+      const slow = LC.tag('#speeds-stage', list, { id: 'speeds-slow', text: 'slow', color: LC.C.teal, dir: 'down', at: 0, light: true });
+
+      // "two pointers": both start on the head.
+      LC.pop(tl, slow, c.t(0) + 1.0);
+      LC.pop(tl, fast, c.t(0) + 1.5);
+
+      // "Slow takes one step. Fast takes two."
+      const half = (c.end(1) - c.t(1)) / 2;
+      LC.hop(tl, slow, list.tx(1), c.t(1) + 0.25, { height: -40 });
+      LC.hop(tl, fast, list.tx(2), c.t(1) + half + 0.2, { height: 90, dur: 0.6 });
+
+      // "When fast runs out": second round, fast lands on the last node; slow is on node 3.
+      LC.hop(tl, slow, list.tx(2), c.t(2) + 0.1, { height: -40 });
+      LC.hop(tl, fast, list.tx(4), c.t(2) + 0.35, { height: 90, dur: 0.6 });
+      LC.ink(tl, list.nodes[4], c.t(2) + 1.0, { bg: LC.C.red });
+      LC.ink(tl, list.nodes[2], c.end(2) - 0.55, { bg: LC.C.teal, fg: LC.C.ink });
+      gsap.set('#speeds-middle', { x: list.cx(2) - 118 });
+      LC.stamp(tl, '#speeds-middle', c.end(2) - 0.3);
+      window.__timelines['speeds'] = tl;
+    })();
+  </script>
+</template>

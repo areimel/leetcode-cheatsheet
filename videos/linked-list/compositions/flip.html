@@ -1,0 +1,55 @@
+<!-- III · The Flip: save next, then swing each arrow around its own node while walking forward. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #flip-code { left: 0; top: 1030px; }
+  </style>
+  <div id="root" data-composition-id="flip" data-width="1080" data-height="1920">
+    <div id="flip-ground" class="lc-ground">
+      <div id="flip-stage" class="lc-stage">
+        <div id="flip-code" class="lc-code">nxt = cur.next
+cur.next = <em>prev</em></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('flip');
+      LC.backdrop('#flip-ground', 'dusk');
+      LC.screen(tl, '#flip-ground', { from: 'left' });
+      const list = LC.list('#flip-stage', { id: 'flip-list', values: [1, 2, 3, 4, 5], y: 740, nulls: 'both' });
+      const prev = LC.tag('#flip-stage', list, { id: 'flip-prev', text: 'prev', color: LC.C.indigo, dir: 'down', at: 'L' });
+      const cur = LC.tag('#flip-stage', list, { id: 'flip-cur', text: 'cur', color: LC.C.red, at: 0 });
+      const next = LC.tag('#flip-stage', list, { id: 'flip-next', text: 'next', color: LC.C.ochre, at: 1, light: true });
+      const head = LC.tag('#flip-stage', list, { id: 'flip-head', text: 'head', color: LC.C.red, at: 4 });
+      LC.hide([head, list.nullL]);
+      const spot = (i) => list.tx(i > 4 ? 'R' : i);
+
+      // "reverse the list in place": prev waits on nothing, cur stands on the head.
+      LC.pop(tl, cur, c.t(0) + 0.9);
+      LC.pop(tl, [prev, list.nullL], c.t(0) + 1.3);
+
+      // "Save the next node": the next tag lands first, with the two lines that do the work.
+      LC.pop(tl, next, c.t(1) + 0.25);
+      gsap.set('#flip-code', { x: 300 });
+      LC.pop(tl, '#flip-code', c.t(1) + 0.7);
+
+      // One step per node: swing its arrow to point back, ink it, then all three tags move on.
+      const first = c.end(1) - 0.2, pace = (c.dur - 0.9 - (c.t(2) + 0.2)) / 4;
+      for (let k = 0; k < 5; k++) {
+        const t = k === 0 ? first : c.t(2) + 0.2 + (k - 1) * pace, d = Math.min(0.42, pace * 0.5);
+        LC.swing(tl, list.arrows[k], t, { pivot: list.size / 2, dur: d });
+        LC.ink(tl, list.nodes[k], t + d * 0.6);
+        LC.hop(tl, prev, spot(k), t + d, { height: -36, dur: d });
+        LC.hop(tl, cur, spot(k + 1), t + d, { height: 40, dur: d });
+        if (k < 3) LC.hop(tl, next, spot(k + 2), t + d + 0.06, { height: 40, dur: d });
+        if (k === 3) LC.out(tl, next, t + d);
+        if (k === 4) {
+          LC.out(tl, [cur, list.nullR], t + d * 2);
+          LC.pop(tl, head, t + d * 2 + 0.1); // the old tail is the new head
+        }
+      }
+      window.__timelines['flip'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,55 @@
+<!-- Hook: the chain, an index that fails, a walk from the head, three moves promised. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #hook-seal { position: absolute; right: 96px; top: 118px; }
+    #hook-index { left: 0; top: 520px; }
+    #hook-moves { position: absolute; left: 0; top: 1010px; width: 1080px; display: flex; justify-content: center; gap: 44px; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-ground" class="lc-ground">
+      <div id="hook-stage" class="lc-stage">
+        <div id="hook-seal" class="lc-seal">鎖</div>
+        <div id="hook-index" class="lc-code">list[<em>3</em>]</div>
+        <div id="hook-moves">
+          <div class="lc-chip" style="--c: #d9776a">I</div>
+          <div class="lc-chip" style="--c: #6fb0a2">II</div>
+          <div class="lc-chip" style="--c: #d7a03a">III</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('hook');
+      LC.backdrop('#hook-ground', 'paper');
+      const list = LC.list('#hook-stage', { id: 'hook-list', values: [1, 2, 3, 4, 5], y: 740 });
+      const head = LC.tag('#hook-stage', list, { id: 'hook-head', text: 'head', color: LC.C.red, at: 0 });
+      const walker = LC.tag('#hook-stage', list, { id: 'hook-walker', text: 'you', color: LC.C.indigo, dir: 'down', at: 0 });
+
+      // Frame 0 already shows the chain; the arrows finish drawing in the first half second.
+      LC.draw(tl, list.arrows, 0.05, { stagger: 0.08 });
+
+      // "no index": an index lookup is tried on node 4, then struck out.
+      gsap.set('#hook-index', { x: list.cx(3) - 118 });
+      LC.pop(tl, '#hook-index', c.t(0) + 0.5);
+      LC.strike(tl, '#hook-index', c.end(0) - 0.15);
+      LC.out(tl, '#hook-index', c.t(1) - 0.1);
+
+      // "you walk from the head": one hop per node, each node inked as it is reached.
+      LC.pop(tl, walker, c.t(1));
+      LC.ink(tl, list.nodes[0], c.t(1) + 0.2);
+      const step = (c.end(1) + 0.4 - (c.t(1) + 0.7)) / 3;
+      for (let i = 1; i <= 3; i++) {
+        const t = c.t(1) + 0.7 + (i - 1) * step;
+        LC.hop(tl, walker, list.tx(i), t, { height: -40, dur: Math.min(0.42, step * 0.8) });
+        LC.ink(tl, list.nodes[i], t + 0.3);
+      }
+
+      // "Three moves": the three chapter colours are stamped under the chain.
+      LC.out(tl, walker, c.t(2) - 0.1);
+      tl.fromTo('#hook-moves .lc-chip', { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.24, ease: 'power4.out', stagger: 0.28 }, c.t(2) + 0.35);
+      window.__timelines['hook'] = tl;
+    })();
+  </script>
+</template>
