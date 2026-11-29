@@ -1,0 +1,28 @@
+/* Grid + interval primitives (js/23-grid.js). Hard offset shadows only. */
+.lc-grid { position: absolute; border-radius: 10px; overflow: hidden; box-shadow: 7px 7px 0 rgba(38, 34, 31, 0.28); }
+.lc-gcell {
+  position: absolute; display: block; background: var(--lc-paper-hi); color: var(--lc-ink);
+  border: 5px solid var(--lc-ink); font: 600 calc(var(--gs, 120px) * 0.48) / 1 var(--lc-serif);
+}
+/* Stacked values: every write adds a span; the old one fades out, the new one fades in. */
+.lc-gv { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.lc-glabel { position: absolute; display: flex; align-items: center; justify-content: center;
+  color: var(--lc-ink); font: 600 calc(var(--gs, 120px) * 0.4) / 1 var(--lc-serif); }
+.lc-cursor { position: absolute; left: 0; top: 0; border: 9px solid var(--c, var(--lc-red)); border-radius: 8px; pointer-events: none; }
+.lc-link { position: absolute; height: 28px; color: var(--lc-ink); }
+.lc-link svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.lc-link line, .lc-link path { stroke: currentColor; stroke-width: 6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+.lc-axis { position: absolute; height: 5px; background: var(--lc-ink); border-radius: 3px; }
+.lc-tick { position: absolute; width: 5px; height: 20px; margin-left: -2.5px; background: var(--lc-ink); }
+.lc-ticknum { position: absolute; width: 80px; margin-left: -40px; text-align: center; color: var(--lc-ink); font: 600 30px/1 var(--lc-serif); }
+/* A bar is three parts (left cap, stretchable middle, right cap) so its length can change with transforms only. */
+.lc-bar { position: absolute; left: 0; top: 0; width: 0; height: var(--bh, 64px); }
+.lc-bar-body { position: absolute; inset: 0; opacity: 0.82; filter: drop-shadow(5px 5px 0 rgba(38, 34, 31, 0.3)); }
+.lc-bar-cap, .lc-bar-mid { position: absolute; top: 0; height: var(--bh, 64px); background: var(--bc, var(--lc-paper-hi)); border: 0 solid var(--lc-ink); }
+.lc-bar-cap { width: calc(var(--bh, 64px) / 2); border-width: 4px; }
+.lc-bar-cap--l { left: 0; border-right-width: 0; border-radius: 999px 0 0 999px; }
+.lc-bar-cap--r { left: 0; border-left-width: 0; border-radius: 0 999px 999px 0; }
+.lc-bar-mid { left: calc(var(--bh, 64px) / 2); width: 1px; border-width: 4px 0; transform-origin: 0 50%; }
+.lc-bar-label { position: absolute; left: 0; top: 0; width: 0; height: var(--bh, 64px); color: var(--lc-ink); font: 600 32px/1 var(--lc-serif); white-space: nowrap; }
+.lc-bar-label .lc-gv { inset: 0 auto 0 24px; width: 400px; justify-content: flex-start; } /* left-aligned so overlapping bars keep their labels apart */

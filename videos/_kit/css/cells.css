@@ -1,0 +1,30 @@
+/* Linear structures: array cells, window frame, stack tray, hash-map table. */
+.lc-cell { position: absolute; display: flex; align-items: center; justify-content: center;
+  width: var(--s, 110px); height: var(--s, 110px); background: var(--lc-paper-hi); color: var(--lc-ink);
+  border: 5px solid var(--lc-ink); font: 600 calc(var(--s, 110px) * 0.56) / 1 var(--lc-serif); }
+.lc-cell--solo { border-radius: 12px; box-shadow: 7px 7px 0 rgba(38, 34, 31, 0.28); }
+.lc-cell > span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+.lc-cells-shadow { position: absolute; background: rgba(38, 34, 31, 0.28); border-radius: 12px; }
+.lc-cells-index { position: absolute; font: 600 30px/1 var(--lc-serif); font-style: italic; color: var(--lc-line); }
+.lc-cells-label { position: absolute; font: 600 40px/1 var(--lc-serif); letter-spacing: 0.04em; color: var(--lc-line); white-space: nowrap; }
+
+/* Window frame: two bars and two posts, coloured with an ink outline. Only transforms move them. */
+.lc-win { position: absolute; inset: 0; pointer-events: none; }
+.lc-win > * { position: absolute; left: 0; top: 0; background: var(--c, var(--lc-coral)); border: 0 solid var(--lc-ink); }
+.lc-win-bar { width: 100px; height: 14px; border-top-width: 4px; border-bottom-width: 4px; transform-origin: 0 0; }
+.lc-win-post { width: 14px; border-left-width: 4px; border-right-width: 4px; }
+.lc-win-tint { width: 100px; transform-origin: 0 0; opacity: 0.18; }
+
+/* Stack tray: open at the top; left, right and bottom ink lines. */
+.lc-tray { position: absolute; border: 6px solid var(--lc-ink); border-top: 0; border-radius: 0 0 12px 12px;
+  box-shadow: 7px 7px 0 rgba(38, 34, 31, 0.28); }
+.lc-stack-label { position: absolute; text-align: center; font: 600 40px/1 var(--lc-serif); letter-spacing: 0.04em; color: var(--lc-line); }
+
+/* Hash map: rows of key | value paper cells. */
+.lc-map-row { position: absolute; display: flex; }
+.lc-map-row > div { position: relative; height: 100%; background: var(--lc-paper-hi); color: var(--lc-ink);
+  border: 5px solid var(--lc-ink); display: flex; align-items: center; justify-content: center; font: 600 46px/1 var(--lc-serif); }
+.lc-map-row > div + div { margin-left: -5px; }
+.lc-map-row > div:first-child { background: #dcd0b2; }
+.lc-map-row > div span { opacity: 0; white-space: nowrap; }
+.lc-map-title { position: absolute; text-align: center; font: 600 40px/1 var(--lc-serif); letter-spacing: 0.04em; color: var(--lc-line); }

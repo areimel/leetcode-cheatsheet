@@ -72,6 +72,15 @@ in JS `LC.C.<name>`. Fonts: `var(--lc-serif)` EB Garamond, `var(--lc-mono)` IBM 
 
 Signature is always `(tl, target, time, options)`.
 
+## More pieces (read the one your video needs)
+
+| Reference | Pieces |
+|---|---|
+| `docs/cells.md` | `LC.cells` array row (works with `LC.tag`/`LC.hop`), `LC.setCell`, `LC.window`/`windowTo`/`windowSet`, `LC.stack` push/pop, `LC.map` put/hit |
+| `docs/graph.md` | `LC.tree` (level-order array), `LC.graph`, `LC.trie`, `LC.token`/`tokenTo`, `LC.label` |
+| `docs/grid.md` | `LC.grid`, `LC.setGrid`, `LC.cursor`/`cursorTo`, `LC.link`, `LC.intervals` with `bar`/`barTo` |
+| `docs/STORY-BRIEF.md`, `docs/BUILD-BRIEF.md` | Briefs for the agents that write and build a video |
+
 ## Rules
 
 - A scene file is `<template>` → `<style>` (root styled as `#root`) → root div → `<script>`; ids prefixed with the scene id.
