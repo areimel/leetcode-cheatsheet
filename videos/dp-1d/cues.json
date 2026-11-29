@@ -1,0 +1,217 @@
+{
+	"total": 56.546,
+	"scenes": {
+		"hook": {
+			"start": 0,
+			"duration": 12.548,
+			"lines": [
+				{
+					"text": "Rob houses in a row, never two side by side.",
+					"start": 0.5,
+					"end": 3.993
+				},
+				{
+					"text": "Brute force asks the same question again and again.",
+					"start": 4.643,
+					"end": 8.134
+				},
+				{
+					"text": "Answer each once, in three steps.",
+					"start": 9.084,
+					"end": 11.448
+				}
+			]
+		},
+		"state": {
+			"start": 12.548,
+			"duration": 10.572,
+			"lines": [
+				{
+					"text": "One: say what a cell means.",
+					"start": 0.9,
+					"end": 2.585
+				},
+				{
+					"text": "Best of i: the most from the first i houses.",
+					"start": 2.935,
+					"end": 6.138
+				},
+				{
+					"text": "With no houses, it's zero.",
+					"start": 7.288,
+					"end": 9.372
+				}
+			]
+		},
+		"choice": {
+			"start": 23.12,
+			"duration": 12.169,
+			"lines": [
+				{
+					"text": "Two: at each house, skip it or rob it.",
+					"start": 0.9,
+					"end": 3.342
+				},
+				{
+					"text": "Robbing adds it to the best from two back.",
+					"start": 4.092,
+					"end": 6.816
+				},
+				{
+					"text": "Keep the bigger, and fill left to right.",
+					"start": 7.466,
+					"end": 9.869
+				}
+			]
+		},
+		"roll": {
+			"start": 35.289,
+			"duration": 12.015,
+			"lines": [
+				{
+					"text": "Three: each cell reads just the two before.",
+					"start": 0.9,
+					"end": 3.516
+				},
+				{
+					"text": "So two numbers replace the row.",
+					"start": 4.466,
+					"end": 6.843
+				},
+				{
+					"text": "The answer is twelve: two, nine and one.",
+					"start": 7.593,
+					"end": 10.315
+				}
+			]
+		},
+		"recap": {
+			"start": 47.305,
+			"duration": 7.642,
+			"lines": [
+				{
+					"text": "The state.",
+					"start": 0.9,
+					"end": 1.705
+				},
+				{
+					"text": "The choice.",
+					"start": 2.055,
+					"end": 2.901
+				},
+				{
+					"text": "Two numbers.",
+					"start": 3.251,
+					"end": 4.112
+				},
+				{
+					"text": "Name the cell, then fill it once.",
+					"start": 4.662,
+					"end": 6.942
+				}
+			]
+		}
+	},
+	"lines": [
+		{
+			"text": "Rob houses in a row, never two side by side.",
+			"start": 0.5,
+			"end": 3.993,
+			"scene": "hook"
+		},
+		{
+			"text": "Brute force asks the same question again and again.",
+			"start": 4.643,
+			"end": 8.134,
+			"scene": "hook"
+		},
+		{
+			"text": "Answer each once, in three steps.",
+			"start": 9.084,
+			"end": 11.448,
+			"scene": "hook"
+		},
+		{
+			"text": "One: say what a cell means.",
+			"start": 13.448,
+			"end": 15.133,
+			"scene": "state"
+		},
+		{
+			"text": "Best of i: the most from the first i houses.",
+			"start": 15.483,
+			"end": 18.686,
+			"scene": "state"
+		},
+		{
+			"text": "With no houses, it's zero.",
+			"start": 19.836,
+			"end": 21.92,
+			"scene": "state"
+		},
+		{
+			"text": "Two: at each house, skip it or rob it.",
+			"start": 24.02,
+			"end": 26.463,
+			"scene": "choice"
+		},
+		{
+			"text": "Robbing adds it to the best from two back.",
+			"start": 27.213,
+			"end": 29.936,
+			"scene": "choice"
+		},
+		{
+			"text": "Keep the bigger, and fill left to right.",
+			"start": 30.586,
+			"end": 32.989,
+			"scene": "choice"
+		},
+		{
+			"text": "Three: each cell reads just the two before.",
+			"start": 36.189,
+			"end": 38.805,
+			"scene": "roll"
+		},
+		{
+			"text": "So two numbers replace the row.",
+			"start": 39.755,
+			"end": 42.132,
+			"scene": "roll"
+		},
+		{
+			"text": "The answer is twelve: two, nine and one.",
+			"start": 42.882,
+			"end": 45.605,
+			"scene": "roll"
+		},
+		{
+			"text": "The state.",
+			"start": 48.205,
+			"end": 49.01,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "The choice.",
+			"start": 49.36,
+			"end": 50.206,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Two numbers.",
+			"start": 50.556,
+			"end": 51.417,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Name the cell, then fill it once.",
+			"start": 51.967,
+			"end": 54.246,
+			"scene": "recap",
+			"caption": false
+		}
+	]
+}

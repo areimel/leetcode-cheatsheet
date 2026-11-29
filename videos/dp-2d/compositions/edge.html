@@ -1,0 +1,33 @@
+<!-- I · The Empty Edge: an empty prefix shares nothing, so the top row and left column are zero. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="edge" data-width="1080" data-height="1920">
+    <div id="edge-ground" class="lc-ground">
+      <div id="edge-stage" class="lc-stage"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('edge');
+      LC.backdrop('#edge-ground', 'dusk');
+      LC.screen(tl, '#edge-ground', { from: 'right' });
+      const g = LC.grid('#edge-stage', { id: 'edge-g', rows: 6, cols: 4, y: 490, x: 200, size: 120,
+        rowLabels: ['""', 'a', 'b', 'c', 'd', 'e'], colLabels: ['""', 'a', 'c', 'e'] });
+
+      // "an empty prefix": both "" labels ink sky.
+      LC.ink(tl, [g.rowLabelEls[0], g.colLabelEls[0]], c.t(0) + 0.3, { bg: LC.C.sky, fg: LC.C.ink });
+
+      // "top row and left column are zero": zeros write along the top, then down the side.
+      const cells = [[0, 0], [0, 1], [0, 2], [0, 3], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0]];
+      const step = Math.min(0.24, (c.dur - 0.6 - (c.t(1) + 0.5)) / cells.length);
+      cells.forEach(([r, k], i) => {
+        const t = c.t(1) + 0.5 + i * step;
+        LC.ink(tl, g.cell(r, k), t, { bg: LC.C.sky, fg: LC.C.ink });
+        LC.setGrid(tl, g, r, k, 0, t);
+      });
+      window.__timelines['edge'] = tl;
+    })();
+  </script>
+</template>

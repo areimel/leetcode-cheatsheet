@@ -1,0 +1,63 @@
+<!-- III · Two Numbers: each cell reads only the two before it, so two variables replace the row. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #roll-stamp { left: 0; top: 884px; font-size: 64px; padding: 8px 24px 12px; }
+  </style>
+  <div id="root" data-composition-id="roll" data-width="1080" data-height="1920">
+    <div id="roll-ground" class="lc-ground">
+      <div id="roll-stage" class="lc-stage"><div id="roll-stamp" class="lc-stamp">12</div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('roll'), S = '#roll-stage', st = LC.$(S);
+      LC.backdrop('#roll-ground', 'night');
+      LC.screen(tl, '#roll-ground', { from: 'right' });
+      const houses = LC.cells(S, { id: 'roll-h', values: [2, 7, 9, 3, 1], y: 470, label: 'houses' });
+      const best = LC.cells(S, { id: 'roll-b', values: [0, 2, 7, 11, 11, 12], y: 880, x: houses.lx(0) - houses.pitch, label: 'best' });
+      const win = LC.window(S, best, { id: 'roll-w', from: 0, to: 1, color: LC.C.ochre });
+      LC.hide('#roll-stamp'); gsap.set('#roll-stamp', { x: best.lx(5) + best.size + 40 });
+
+      // Local piece (kit need): a curved "comes from" arrow from the middle of the window into cell k.
+      const arc = (id, k) => {
+        const x1 = (best.cx(k - 2) + best.cx(k - 1)) / 2, x2 = best.cx(k), y = best.y - 40, mx = (x1 + x2) / 2, cy = y - 2 * 70, a = Math.atan2(y - cy, x2 - mx);
+        const hd = [-0.5, 0.5].map((d) => `${x2 - 28 * Math.cos(a + d)},${y - 28 * Math.sin(a + d)}`);
+        const el = LC.el('div', '', st, `<svg viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute;left:0;top:0;fill:none;stroke:${LC.C.ochre};stroke-width:8;stroke-linecap:round;stroke-linejoin:round">` +
+          `<path pathLength="1" style="stroke-dasharray:1 1" d="M${x1},${y} Q${mx},${cy} ${x2},${y}"/><path d="M${hd[0]} L${x2},${y} L${hd[1]}"/></svg>`, { position: 'absolute', left: '0px', top: '0px' });
+        const [p, hp] = el.querySelectorAll('path');
+        tl.set(el, { opacity: 0 }, 0);
+        return (t, t2) => {
+          tl.set(el, { opacity: 1 }, t);
+          tl.fromTo(p, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.3, ease: 'power2.out' }, t);
+          tl.fromTo(hp, { opacity: 0 }, { opacity: 1, duration: 0.1 }, t + 0.25);
+          tl.to(el, { opacity: 0, duration: 0.12 }, t2);
+        };
+      };
+
+      // "each cell reads just the two before": a two-cell window steps right, an arrow into the next cell.
+      const t = c.t(0), step = 0.5;
+      LC.show(tl, win.el, t + 0.1);
+      [2, 3, 4, 5].forEach((k, n) => {
+        const t0 = t + 0.3 + n * step;
+        arc(`roll-a${k}`, k)(t0, t0 + step - 0.05);
+        if (n) LC.windowTo(tl, win, k - 2, k - 1, t0 - 0.05, { dur: 0.35 });
+      });
+      LC.out(tl, win.el, t + 0.3 + 4 * step);
+
+      // "two numbers replace the row": old cells struck and faded, two tags on the last two.
+      const old = best.cells.slice(0, 4);
+      old.forEach((e, i) => LC.strike(tl, e, c.t(1) + 0.1 + i * 0.1, { angle: -12 }));
+      tl.to([...old, ...best.indexEls.slice(0, 4)], { opacity: 0.25, duration: 0.4 }, c.t(1) + 0.6);
+      const back2 = LC.tag(S, best, { id: 'roll-two', text: 'two_back', color: LC.C.teal, light: true, dir: 'down', at: 4 });
+      const back1 = LC.tag(S, best, { id: 'roll-one', text: 'one_back', color: LC.C.coral, light: true, dir: 'up', at: 5 });
+      LC.pop(tl, back2, c.t(1) + 1.0);
+      LC.pop(tl, back1, c.t(1) + 1.4);
+
+      // "twelve: two, nine and one": the robbed houses light up, the answer is stamped.
+      [0, 2, 4].forEach((i, n) => LC.ink(tl, houses.cells[i], c.t(2) + 0.4 + n * 0.55, { bg: LC.C.ochre, fg: LC.C.ink }));
+      LC.stamp(tl, '#roll-stamp', c.t(2) + 2.0, { from: -10, to: -4 });
+      window.__timelines['roll'] = tl;
+    })();
+  </script>
+</template>

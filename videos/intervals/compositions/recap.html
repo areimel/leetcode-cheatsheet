@@ -1,0 +1,64 @@
+<!-- Recap: three moves named with a mini picture each, then the merged timeline and the seal. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #recap-title { position: absolute; left: 108px; top: 300px; width: 640px; }
+    #recap-seal { position: absolute; left: 784px; top: 300px; width: 132px; height: 132px; font-size: 88px; }
+    .recap-row { position: absolute; left: 108px; width: 860px; height: 180px; }
+    .recap-row p { position: absolute; left: 0; top: 57px; font: 600 60px/1 var(--lc-serif); letter-spacing: 0.02em; white-space: nowrap; }
+    .recap-mini { position: absolute; left: 498px; top: 0; width: 280px; height: 120px; transform: scale(1.5); transform-origin: 0 0; }
+    .recap-bar { position: absolute; box-sizing: border-box; height: 30px; border: 4px solid var(--lc-ink); border-radius: 15px; background: var(--lc-paper-hi); }
+    .recap-bar i { position: absolute; left: -4px; top: -4px; bottom: -4px; width: 22px; box-sizing: content-box; background: var(--lc-teal); border: 4px solid var(--lc-ink); border-radius: 15px 0 0 15px; }
+    .recap-flag { position: absolute; box-sizing: border-box; width: 52px; height: 48px; display: flex; align-items: center; justify-content: center;
+      border: 4px solid var(--lc-ink); border-radius: 6px; background: var(--c); font: 700 30px/1 var(--lc-serif); }
+    #recap-arrow { position: absolute; left: 148px; top: 44px; width: 110px; height: 28px; }
+    #recap-tile { --s: 72px; }
+  </style>
+  <div id="root" data-composition-id="recap" data-width="1080" data-height="1920">
+    <div id="recap-ground" class="lc-ground">
+      <div id="recap-stage" class="lc-stage">
+        <h1 id="recap-title" class="lc-title">Intervals</h1>
+        <div id="recap-seal" class="lc-seal">間</div>
+        <div id="recap-r0" class="recap-row" style="top: 470px"><p>Sort by start</p>
+          <div class="recap-mini">
+            <div class="recap-bar" style="left: 0; top: 2px; width: 110px"><i></i></div>
+            <div class="recap-bar" style="left: 70px; top: 44px; width: 130px"><i></i></div>
+            <div class="recap-bar" style="left: 170px; top: 86px; width: 110px"><i></i></div>
+          </div></div>
+        <div id="recap-r1" class="recap-row" style="top: 660px"><p>Stretch the end</p>
+          <div class="recap-mini">
+            <div class="recap-bar" style="left: 0; top: 44px; width: 140px; background: var(--lc-teal)"></div>
+            <div id="recap-arrow"><svg viewBox="0 0 120 28" style="width: 110px; height: 28px; overflow: visible"><path d="M4 14 H100 M84 3 L100 14 L84 25" fill="none" stroke="#26221f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </div></div>
+        <div id="recap-r2" class="recap-row" style="top: 850px"><p>Count the crowd</p>
+          <div class="recap-mini">
+            <div class="recap-flag" style="left: 0; top: 36px; --c: #6fb0a2">+1</div>
+            <div class="recap-flag" style="left: 62px; top: 36px; --c: #d9776a">−1</div>
+            <div id="recap-tile" class="lc-node" style="left: 150px; top: 24px">2</div>
+          </div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('recap');
+      LC.backdrop('#recap-ground', 'paper');
+      LC.screen(tl, '#recap-ground', { from: 'right' });
+      // Each row slides in on its line; its mini picture lands just after.
+      [0, 1, 2].forEach((i) => {
+        tl.fromTo(`#recap-r${i} p`, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: 'expo.out' }, c.t(i));
+        LC.pop(tl, `#recap-r${i} .recap-bar, #recap-r${i} .recap-flag, #recap-r${i} .lc-node`, c.t(i) + 0.15, { stagger: 0.1 });
+      });
+      LC.draw(tl, '#recap-arrow', c.t(1) + 0.4);
+
+      // "Sort once, then never look back": the title, the merged timeline [1,6] [8,10] [15,18], the seal last.
+      const iv = LC.intervals('#recap-stage', { id: 'recap-iv', y: 1150, x: 90, width: 900, min: 0, max: 18, ticks: false, rowGap: 100 });
+      const bars = [[1, 6], [8, 10], [15, 18]].map(([s, e]) => iv.bar({ start: s, end: e, label: `${s}–${e}`, color: LC.C.teal }));
+      LC.blurIn(tl, '#recap-title', c.t(3), { dur: 0.3 });
+      LC.draw(tl, iv.axisEls, c.t(3) + 0.4);
+      LC.pop(tl, bars, c.t(3) + 0.7, { stagger: 0.2 });
+      LC.stamp(tl, '#recap-seal', c.end(3) - 0.25, { from: 16, to: 5 });
+      window.__timelines['recap'] = tl;
+    })();
+  </script>
+</template>

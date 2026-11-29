@@ -1,0 +1,53 @@
+{
+	"slug": "intervals",
+	"title": "Intervals",
+	"seal": "間",
+	"poster": 46,
+	"scenes": [
+		{
+			"id": "hook",
+			"lead": 0.5,
+			"lines": [
+				{ "text": "Four meetings, in no order. Which overlap?", "after": 0.3 },
+				{ "text": "Checking every pair costs n squared.", "after": 0.5 },
+				{ "text": "Sort once, sweep once. Three ideas do the rest.", "after": 0.3 }
+			]
+		},
+		{
+			"id": "sort",
+			"card": { "numeral": "I", "title": "Sort by Start", "sub": "intervals, idea one", "color": "#d9776a" },
+			"lines": [
+				{ "text": "One: sort by start.", "after": 0.6 },
+				{ "text": "Now overlaps sit right next door.", "after": 0.3 },
+				{ "text": "One check: does the next start by the time this ends?", "after": 0.6 }
+			]
+		},
+		{
+			"id": "merge",
+			"card": { "numeral": "II", "title": "Stretch the End", "sub": "intervals, idea two", "color": "#6fb0a2" },
+			"lines": [
+				{ "text": "Two: to merge, keep one running interval." },
+				{ "text": "Overlap? Stretch its end to the later one.", "after": 0.4 },
+				{ "text": "No overlap? Start a new one.", "after": 1.2 }
+			]
+		},
+		{
+			"id": "crowd",
+			"card": { "numeral": "III", "title": "Count the Crowd", "sub": "intervals, idea three", "color": "#d7a03a" },
+			"lines": [
+				{ "text": "Three: to count rooms, split each into start and end.", "after": 0.4 },
+				{ "text": "Starts add one. Ends take one away.", "after": 1.6 },
+				{ "text": "The peak count is the rooms you need: two.", "after": 0.8 }
+			]
+		},
+		{
+			"id": "recap",
+			"lines": [
+				{ "text": "Sort by start.", "caption": false },
+				{ "text": "Stretch the end.", "caption": false },
+				{ "text": "Count the crowd.", "after": 0.2, "caption": false },
+				{ "text": "Sort once, then never look back.", "caption": false }
+			]
+		}
+	]
+}

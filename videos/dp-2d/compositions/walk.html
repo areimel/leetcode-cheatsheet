@@ -1,0 +1,50 @@
+<!-- III · Walk Back: the answer is the bottom-right corner; the matches along the path spell ace. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #walk-stamp { left: 820px; top: 1000px; font-size: 100px; padding: 6px 34px 14px; }
+    .walk-tile { position: absolute; left: 0; top: 0; width: 96px; height: 96px; font-size: 56px; }
+  </style>
+  <div id="root" data-composition-id="walk" data-width="1080" data-height="1920">
+    <div id="walk-ground" class="lc-ground">
+      <div id="walk-stage" class="lc-stage">
+        <div id="walk-stamp" class="lc-stamp">3</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('walk'), S = '#walk-stage';
+      LC.backdrop('#walk-ground', 'dawn');
+      LC.screen(tl, '#walk-ground', { from: 'up' });
+      const vals = [[0, 0, 0, 0], [0, 1, 1, 1], [0, 1, 1, 1], [0, 1, 2, 2], [0, 1, 2, 2], [0, 1, 2, 3]];
+      const g = LC.grid(S, { id: 'walk-g', rows: 6, cols: 4, y: 490, x: 200, size: 120, values: vals,
+        rowLabels: ['""', 'a', 'b', 'c', 'd', 'e'], colLabels: ['""', 'a', 'c', 'e'] });
+      [[0, 0], [0, 1], [0, 2], [0, 3], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0]].forEach(([r, k]) => gsap.set(g.cell(r, k), { backgroundColor: LC.C.sky }));
+      [[1, 1], [3, 2], [5, 3]].forEach(([r, k]) => gsap.set(g.cell(r, k), { backgroundColor: LC.C.teal }));
+
+      // "answer in the bottom-right corner": a ring on (e, e), a red 3 pressed beside it.
+      const ring = LC.cursor(S, g, { id: 'walk-ring', color: LC.C.red });
+      const e = g.pos(5, 3); gsap.set(ring, { x: e.x - 60, y: e.y - 60 });
+      LC.pop(tl, ring, c.t(0) + 0.3);
+      LC.stamp(tl, '#walk-stamp', c.t(0) + 0.9);
+
+      // "walk back through the matches": five ochre arrows; each diagonal out of a match lifts its letter into the word.
+      const path = [[5, 3, 4, 2], [4, 2, 3, 2], [3, 2, 2, 1], [2, 1, 1, 1], [1, 1, 0, 0]];
+      const lift = { 0: ['e', 3, 2], 2: ['c', 2, 1], 4: ['a', 1, 0] }; // step -> [letter, grid column, word slot]
+      const t0 = c.t(1) + 0.3, step = Math.min(0.7, (c.end(1) + 0.8 - t0) / path.length);
+      path.forEach(([r1, c1, r2, c2], k) => {
+        const t = t0 + k * step;
+        LC.draw(tl, LC.link(S, g, { id: 'walk-p' + k, from: [r1, c1], to: [r2, c2], color: LC.C.ochre }), t, { dur: 0.3 });
+        if (!lift[k]) return;
+        const [ch, col, slot] = lift[k];
+        const tile = LC.el('div', 'lc-chip walk-tile', LC.$(S), ch);
+        tile.style.setProperty('--c', LC.C.teal);
+        gsap.set(tile, { x: g.pos(0, col).x - 48, y: 454 - 48 });
+        LC.pop(tl, tile, t + 0.1);
+        tl.to(tile, { x: 700 + slot * 116, y: 640 - 48, duration: 0.55, ease: 'power2.inOut' }, t + 0.45);
+      });
+      window.__timelines['walk'] = tl;
+    })();
+  </script>
+</template>

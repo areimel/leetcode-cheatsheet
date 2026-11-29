@@ -1,0 +1,82 @@
+<!-- II · Match or Drop: equal letters take the diagonal plus one, unequal letters take the better of above and left. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .match-plaque { position: absolute; left: 705px; top: 580px; padding: 14px 34px 18px; font-size: 58px; font-weight: 600; line-height: 1; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="match" data-width="1080" data-height="1920">
+    <div id="match-ground" class="lc-ground">
+      <div id="match-stage" class="lc-stage">
+        <div id="match-p0" class="lc-plaque match-plaque">a = a</div>
+        <div id="match-p1" class="lc-plaque match-plaque">0 + 1</div>
+        <div id="match-p2" class="lc-plaque match-plaque">a &ne; c</div>
+        <div id="match-p3" class="lc-plaque match-plaque">max(0, 1)</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('match'), S = '#match-stage';
+      LC.backdrop('#match-ground', 'night');
+      LC.screen(tl, '#match-ground', { from: 'left' });
+      const vals = [[0, 0, 0, 0], [0, null, null, null], [0, null, null, null], [0, null, null, null], [0, null, null, null], [0, null, null, null]];
+      const g = LC.grid(S, { id: 'match-g', rows: 6, cols: 4, y: 490, x: 200, size: 120, values: vals,
+        rowLabels: ['""', 'a', 'b', 'c', 'd', 'e'], colLabels: ['""', 'a', 'c', 'e'] });
+      const zeros = [[0, 0], [0, 1], [0, 2], [0, 3], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0]];
+      zeros.forEach(([r, k]) => gsap.set(g.cell(r, k), { backgroundColor: LC.C.sky }));
+      gsap.set([...g.rowLabelEls, ...g.colLabelEls], { color: LC.C.paper }); // night ground: light labels
+      const clear = 'rgba(244,236,214,0)';
+      const mark = (t, on, off) => { // on: labels to flood coral, off: labels back to plain
+        if (off.length) tl.to(off, { backgroundColor: clear, color: LC.C.paper, duration: 0.2 }, t);
+        if (on.length) LC.ink(tl, on, t, { bg: LC.C.coral, fg: LC.C.ink });
+      };
+      const cur = LC.cursor(S, g, { id: 'match-cur', color: LC.C.coral });
+      const p = g.pos(1, 1); gsap.set(cur, { x: p.x - 60, y: p.y - 60 });
+      const link = (id, from, to) => LC.link(S, g, { id: 'match-' + id, from, to, color: LC.C.coral });
+      const diag = link('d0', [0, 0], [1, 1]), up = link('up', [0, 2], [1, 2]), left = link('lf', [1, 1], [1, 2]);
+
+      // "compare the last letter": the cursor lands on (a, a), both labels ink, the plaque reads a = a.
+      LC.pop(tl, cur, c.t(0) + 0.1);
+      mark(c.t(0) + 0.3, [g.rowLabelEls[1], g.colLabelEls[1]], []);
+      LC.blurIn(tl, '#match-p0', c.t(0) + 0.5);
+
+      // "match: diagonal, plus one": the arrow comes from ("", ""), the cell takes 1 and goes teal.
+      LC.draw(tl, diag, c.t(1) + 0.15);
+      LC.out(tl, '#match-p0', c.t(1) + 0.4);
+      LC.blurIn(tl, '#match-p1', c.t(1) + 0.55);
+      LC.setGrid(tl, g, 1, 1, 1, c.t(1) + 0.85);
+      LC.ink(tl, g.cell(1, 1), c.t(1) + 0.85, { bg: LC.C.teal, fg: LC.C.ink });
+
+      // "mismatch: better of above and left": cursor to (a, c), two arrows, max(0, 1), cell takes 1.
+      const d = c.end(2) - c.t(2);
+      LC.out(tl, [diag, '#match-p1'], c.t(2));
+      LC.cursorTo(tl, cur, 1, 2, c.t(2) + 0.05);
+      mark(c.t(2) + 0.2, [g.colLabelEls[2]], [g.colLabelEls[1]]);
+      LC.blurIn(tl, '#match-p2', c.t(2) + 0.3);
+      LC.draw(tl, [up, left], c.t(2) + 0.42 * d, { stagger: 0.25 });
+      LC.out(tl, '#match-p2', c.t(2) + 0.68 * d);
+      LC.blurIn(tl, '#match-p3', c.t(2) + 0.7 * d);
+      LC.setGrid(tl, g, 1, 2, 1, c.t(2) + 0.88 * d);
+
+      // "row by row": the cursor runs the rest in row order; matches (c, c) and (e, e) flash a diagonal and go teal.
+      LC.out(tl, [up, left, '#match-p3'], c.t(3));
+      mark(c.t(3), [], [g.rowLabelEls[1], g.colLabelEls[2]]);
+      const table = [[0, 0, 0, 0], [0, 1, 1, 1], [0, 1, 1, 1], [0, 1, 2, 2], [0, 1, 2, 2], [0, 1, 2, 3]];
+      const order = [[1, 3], [2, 1], [2, 2], [2, 3], [3, 1], [3, 2], [3, 3], [4, 1], [4, 2], [4, 3], [5, 1], [5, 2], [5, 3]];
+      const t0 = c.t(3) + 0.2, step = (c.end(3) + 1.4 - t0) / order.length, dur = Math.min(0.4, step * 0.8);
+      order.forEach(([r, k], i) => {
+        const t = t0 + i * step;
+        LC.cursorTo(tl, cur, r, k, t, { dur });
+        LC.setGrid(tl, g, r, k, table[r][k], t + dur);
+        if ((r === 3 && k === 2) || (r === 5 && k === 3)) {
+          const dg = link('dg' + r, [r - 1, k - 1], [r, k]);
+          LC.draw(tl, dg, t + dur * 0.5, { dur: 0.25 });
+          LC.out(tl, dg, t + dur + step * 0.9);
+          LC.ink(tl, g.cell(r, k), t + dur, { bg: LC.C.teal, fg: LC.C.ink });
+        }
+      });
+      LC.out(tl, cur, c.dur - 0.45);
+      window.__timelines['match'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,217 @@
+{
+	"total": 56.82,
+	"scenes": {
+		"hook": {
+			"start": 0,
+			"duration": 13.288,
+			"lines": [
+				{
+					"text": "What's the longest sequence two strings share, in order?",
+					"start": 0.5,
+					"end": 3.61
+				},
+				{
+					"text": "Trying every subsequence explodes.",
+					"start": 4.26,
+					"end": 6.632
+				},
+				{
+					"text": "Give each prefix pair a cell, and you get a table.",
+					"start": 7.282,
+					"end": 10.408
+				},
+				{
+					"text": "Three steps fill it.",
+					"start": 11.258,
+					"end": 12.588
+				}
+			]
+		},
+		"edge": {
+			"start": 13.288,
+			"duration": 8.017,
+			"lines": [
+				{
+					"text": "One: an empty prefix shares nothing.",
+					"start": 0.9,
+					"end": 3.198
+				},
+				{
+					"text": "So the top row and left column are zero.",
+					"start": 3.848,
+					"end": 6.817
+				}
+			]
+		},
+		"match": {
+			"start": 21.305,
+			"duration": 15.688,
+			"lines": [
+				{
+					"text": "Two: compare the last letter of each prefix.",
+					"start": 0.9,
+					"end": 3.571
+				},
+				{
+					"text": "A match takes the diagonal, plus one.",
+					"start": 4.121,
+					"end": 6.619
+				},
+				{
+					"text": "A mismatch takes the better of above and left.",
+					"start": 7.369,
+					"end": 10.346
+				},
+				{
+					"text": "Row by row, the table fills.",
+					"start": 11.196,
+					"end": 13.488
+				}
+			]
+		},
+		"walk": {
+			"start": 36.994,
+			"duration": 9.283,
+			"lines": [
+				{
+					"text": "Three: the answer waits in the bottom-right corner.",
+					"start": 0.9,
+					"end": 3.956
+				},
+				{
+					"text": "Walk back through the matches, and it spells ace.",
+					"start": 4.706,
+					"end": 7.583
+				}
+			]
+		},
+		"recap": {
+			"start": 46.277,
+			"duration": 8.943,
+			"lines": [
+				{
+					"text": "Empty edge.",
+					"start": 0.9,
+					"end": 1.879
+				},
+				{
+					"text": "Match or drop.",
+					"start": 2.229,
+					"end": 3.444
+				},
+				{
+					"text": "Walk back.",
+					"start": 3.794,
+					"end": 4.616
+				},
+				{
+					"text": "Each cell reads above, left and diagonal.",
+					"start": 5.166,
+					"end": 8.243
+				}
+			]
+		}
+	},
+	"lines": [
+		{
+			"text": "What's the longest sequence two strings share, in order?",
+			"start": 0.5,
+			"end": 3.61,
+			"scene": "hook"
+		},
+		{
+			"text": "Trying every subsequence explodes.",
+			"start": 4.26,
+			"end": 6.632,
+			"scene": "hook"
+		},
+		{
+			"text": "Give each prefix pair a cell, and you get a table.",
+			"start": 7.282,
+			"end": 10.408,
+			"scene": "hook"
+		},
+		{
+			"text": "Three steps fill it.",
+			"start": 11.258,
+			"end": 12.588,
+			"scene": "hook"
+		},
+		{
+			"text": "One: an empty prefix shares nothing.",
+			"start": 14.188,
+			"end": 16.487,
+			"scene": "edge"
+		},
+		{
+			"text": "So the top row and left column are zero.",
+			"start": 17.137,
+			"end": 20.105,
+			"scene": "edge"
+		},
+		{
+			"text": "Two: compare the last letter of each prefix.",
+			"start": 22.205,
+			"end": 24.877,
+			"scene": "match"
+		},
+		{
+			"text": "A match takes the diagonal, plus one.",
+			"start": 25.427,
+			"end": 27.924,
+			"scene": "match"
+		},
+		{
+			"text": "A mismatch takes the better of above and left.",
+			"start": 28.674,
+			"end": 31.652,
+			"scene": "match"
+		},
+		{
+			"text": "Row by row, the table fills.",
+			"start": 32.502,
+			"end": 34.794,
+			"scene": "match"
+		},
+		{
+			"text": "Three: the answer waits in the bottom-right corner.",
+			"start": 37.894,
+			"end": 40.95,
+			"scene": "walk"
+		},
+		{
+			"text": "Walk back through the matches, and it spells ace.",
+			"start": 41.7,
+			"end": 44.577,
+			"scene": "walk"
+		},
+		{
+			"text": "Empty edge.",
+			"start": 47.177,
+			"end": 48.156,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Match or drop.",
+			"start": 48.506,
+			"end": 49.721,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Walk back.",
+			"start": 50.071,
+			"end": 50.893,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Each cell reads above, left and diagonal.",
+			"start": 51.443,
+			"end": 54.52,
+			"scene": "recap",
+			"caption": false
+		}
+	]
+}

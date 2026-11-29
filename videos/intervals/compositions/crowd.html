@@ -1,0 +1,95 @@
+<!-- III · Count the crowd: every bar splits into +1 and -1 flags; a sweep rule and tile count them. -->
+<template>
+  <style>
+    .lc-bar-label, .lc-bar .lc-bar-label .lc-gv { font-size: 40px; } .lc-bar .lc-bar-label .lc-gv { inset: 0 auto 0 14px; } .lc-ticknum { font-size: 38px; }
+    #root { position: absolute; inset: 0; }
+    .crowd-flag { position: absolute; box-sizing: border-box; width: 48px; height: 52px; display: flex; align-items: center; justify-content: center;
+      border: 3px solid var(--lc-ink); border-radius: 6px; background: var(--c); color: var(--lc-ink); font: 700 34px/1 var(--lc-serif); }
+    .crowd-flag::after { content: ''; position: absolute; left: 50%; margin-left: -2px; width: 4px; height: 24px; background: var(--lc-ink); }
+    .crowd-flag--up::after { top: 100%; margin-top: 4px; }
+    .crowd-flag--dn::after { bottom: 100%; margin-bottom: 4px; }
+    #crowd-sweep { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+    #crowd-rule { position: absolute; left: -2.5px; top: 495px; width: 5px; height: 610px; background: var(--lc-ink); }
+    #crowd-tile { left: -55px; top: 385px; --s: 110px; }
+    #crowd-tile span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+    #crowd-col { position: absolute; top: 516px; width: 52px; height: 424px; background: var(--lc-ochre); opacity: 0; transform-origin: 50% 0; }
+    #crowd-stamp { left: 790px; top: 440px; font-size: 56px; }
+  </style>
+  <div id="root" data-composition-id="crowd" data-width="1080" data-height="1920">
+    <div id="crowd-ground" class="lc-ground">
+      <div id="crowd-stage" class="lc-stage">
+        <div id="crowd-col"></div>
+        <div id="crowd-sweep"><div id="crowd-rule"></div><div id="crowd-tile" class="lc-node"><span>0</span></div></div>
+        <div id="crowd-stamp" class="lc-stamp">2 rooms</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('crowd');
+      LC.backdrop('#crowd-ground', 'dawn');
+      LC.screen(tl, '#crowd-ground', { from: 'up' });
+            const H = 90, R = (top) => (1027 - top) / 100, laneTop = (l) => 520 + 110 * l;
+      const iv = LC.intervals('#crowd-stage', { id: 'crowd-iv', y: 1105, x: 70, width: 920, min: 0, max: 18, ticks: false, rowGap: 100 });
+      // LC.intervals has no bar-height option (H = 64 is fixed), so each bar is rebuilt 90 px tall via --bh and its parts re-fitted.
+      const mkBar = (s, e, top, o = {}) => {
+        const b = iv.bar({ start: s, end: e, row: R(top), label: `${s}–${e}`, ...o }), len = Math.max(H, iv.x(e) - iv.x(s));
+        b.style.setProperty('--bh', H + 'px');
+        gsap.set(b._iv.mid, { scaleX: len - H }); gsap.set(b._iv.capR, { x: len - H / 2 });
+        return b;
+      };
+      const spans = [[1, 3], [2, 6], [8, 10], [15, 18]];
+      const bars = spans.map(([s, e], l) => mkBar(s, e, laneTop(l)));
+      gsap.set(bars, { opacity: 1 });
+      gsap.set('#crowd-col', { x: iv.x(2), opacity: 0 });
+      gsap.set('#crowd-stamp', { xPercent: -50, yPercent: -50 });
+      gsap.set('#crowd-sweep', { x: iv.x(0), opacity: 0 });
+
+      // "split each into start and end": a +1 flag above the axis at each start, a -1 flag below at each end.
+      tl.to(bars, { opacity: 0.35, duration: 0.4 }, c.t(0) + 0.1);
+      const flags = [];   // [time, flag]
+      const flag = (time, up, top, from, t) => {
+        const f = LC.el('div', `crowd-flag crowd-flag--${up ? 'up' : 'dn'}`, LC.$('#crowd-stage'), up ? '+1' : '−1', { left: iv.x(time) - 24 + 'px', top: top + 'px' });
+        f.style.setProperty('--c', up ? LC.C.teal : LC.C.coral);
+        tl.fromTo(f, { opacity: 0, y: from - top }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }, t);
+        flags.push([time, f]);
+      };
+      spans.forEach(([s, e], l) => {
+        const t = c.t(0) + 0.5 + l * 0.6;
+        flag(s, true, 1025, laneTop(l), t);
+        flag(e, false, 1137, laneTop(l), t + 0.25);
+      });
+
+      // "Starts add one. Ends take one away.": the rule sweeps; each flag inks as it passes and the tile follows.
+      const tile = LC.$('#crowd-tile');
+      tile._cur = tile.firstChild;
+      const setNum = (v, t) => {
+        const old = tile._cur, nu = LC.el('span', '', tile, String(v));
+        gsap.set(nu, { opacity: 0 });
+        tile._cur = nu;
+        tl.fromTo(old, { opacity: 1 }, { opacity: 0, duration: 0.14, immediateRender: false }, t);
+        tl.fromTo(nu, { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.2, immediateRender: false }, t + 0.05);
+      };
+      const T0 = c.t(1), SPAN = 3.8;
+      LC.pop(tl, '#crowd-tile', T0 - 0.05);
+      tl.fromTo('#crowd-sweep', { opacity: 0 }, { opacity: 1, duration: 0.1 }, T0 - 0.05);
+      tl.fromTo('#crowd-sweep', { x: iv.x(0) }, { x: iv.x(18), duration: SPAN, ease: 'none' }, T0);
+      let n = 0;
+      [...flags].sort((a, b) => a[0] - b[0]).forEach(([time, f]) => {
+        const t = T0 + SPAN * (time / 18);
+        n += f.classList.contains('crowd-flag--up') ? 1 : -1;
+        LC.ink(tl, f, t, { bg: LC.C.ink, fg: LC.C.paper });
+        setNum(n, t);
+      });
+
+      // "The peak ... two": an ochre column over 2-3, the rule hops back to 2.5, the tile reads 2.
+      const P = c.t(2);
+      tl.fromTo('#crowd-col', { opacity: 0, scaleY: 0 }, { opacity: 0.6, scaleY: 1, duration: 0.45, ease: 'power2.out' }, P + 0.1);
+      tl.to('#crowd-sweep', { x: iv.x(2.5), duration: 0.6, ease: 'power2.inOut' }, P + 0.1);
+      setNum(2, P + 0.6);
+      LC.ink(tl, tile, P + 0.6, { bg: LC.C.ochre, fg: LC.C.ink });
+      LC.stamp(tl, '#crowd-stamp', P + 1.3);
+      window.__timelines['crowd'] = tl;
+    })();
+  </script>
+</template>

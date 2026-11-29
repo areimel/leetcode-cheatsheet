@@ -1,0 +1,62 @@
+<!-- Hook: houses in a row, the strike on neighbours, the recursion tree that repeats itself, three steps promised. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #hook-seal { position: absolute; right: 96px; top: 118px; }
+    #hook-moves { position: absolute; left: 0; top: 1110px; width: 1080px; display: flex; justify-content: center; gap: 44px; }
+    #hook-pair { position: absolute; width: 215px; height: 110px; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-ground" class="lc-ground">
+      <div id="hook-stage" class="lc-stage">
+        <div id="hook-seal" class="lc-seal">記</div>
+        <div id="hook-pair"></div>
+        <div id="hook-moves">
+          <div class="lc-chip" style="--c: #d9776a">I</div>
+          <div class="lc-chip" style="--c: #6fb0a2">II</div>
+          <div class="lc-chip" style="--c: #d7a03a">III</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('hook'), S = '#hook-stage';
+      LC.backdrop('#hook-ground', 'paper');
+      const houses = LC.cells(S, { id: 'hook-h', values: [2, 7, 9, 3, 1], y: 470, label: 'houses' });
+      const best = LC.cells(S, { id: 'hook-b', values: ['', '', '', '', '', ''], y: 880, x: houses.lx(0) - houses.pitch });
+      LC.hide(best.all());
+      // The tree is built after the best row so its nodes fly over the cells.
+      const T = LC.tree(S, { id: 'hook-t', values: [5, 4, 3, 3, 2, 2, 1], y: 690, levelGap: 150, size: 90 });
+      LC.hide(T.all());
+
+      // "never two side by side": houses 7 and 9 are neighbours, inked coral and struck out.
+      gsap.set('#hook-pair', { left: houses.lx(1), top: houses.y });
+      const pair = [houses.cells[1], houses.cells[2]];
+      LC.ink(tl, pair, c.t(0) + 1.7, { bg: LC.C.coral, fg: LC.C.ink });
+      LC.strike(tl, '#hook-pair', c.t(0) + 2.1);
+      tl.to(pair, { backgroundColor: LC.C.paper, color: LC.C.ink, duration: 0.25 }, c.end(0) + 0.4);
+      LC.out(tl, '#hook-pair', c.end(0) + 0.4);
+
+      // "same question again and again": the tree grows by level, then the repeats are inked.
+      [[0], [1, 2], [3, 4, 5, 6]].forEach((lv, k) => {
+        const t = c.t(1) + 0.1 + k * 0.6;
+        lv.forEach((i) => { if (T.edges[i]) LC.draw(tl, T.edges[i], t); LC.pop(tl, T.nodes[i], t + (T.edges[i] ? 0.2 : 0)); });
+      });
+      LC.ink(tl, [T.nodes[2], T.nodes[3]], c.t(1) + 2.3, { bg: LC.C.ochre, fg: LC.C.ink });
+      LC.ink(tl, [T.nodes[4], T.nodes[5]], c.t(1) + 2.8, { bg: LC.C.lavender, fg: LC.C.ink });
+
+      // "answer each once": every node drops into its own cell, duplicates merge, edges fade.
+      const t2 = c.t(2);
+      LC.pop(tl, best.all(), t2 - 0.1);
+      LC.out(tl, T.edges.filter(Boolean), t2);
+      [5, 4, 3, 3, 2, 2, 1].forEach((k, i) => {
+        const p = T.pos(i);
+        tl.to(T.nodes[i], { x: best.cx(k) - p.x, y: best.y + best.size / 2 - p.y, scale: 1.1, duration: 0.6, ease: 'power3.inOut' }, t2 + 0.15);
+        tl.to(T.nodes[i], { opacity: 0, scale: 0.7, duration: 0.2 }, t2 + 0.75);
+      });
+      tl.fromTo('#hook-moves .lc-chip', { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.24, ease: 'power4.out', stagger: 0.28 }, t2 + 1.2);
+      window.__timelines['hook'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,53 @@
+{
+	"slug": "dp-1d",
+	"title": "1-D Dynamic Programming",
+	"seal": "記",
+	"poster": 30,
+	"scenes": [
+		{
+			"id": "hook",
+			"lead": 0.5,
+			"lines": [
+				{ "text": "Rob houses in a row, never two side by side.", "after": 0.3 },
+				{ "text": "Brute force asks the same question again and again.", "after": 0.6 },
+				{ "text": "Answer each once, in three steps.", "after": 0.4 }
+			]
+		},
+		{
+			"id": "state",
+			"card": { "numeral": "I", "title": "The State", "sub": "1-D DP, step one", "color": "#d9776a" },
+			"lines": [
+				{ "text": "One: say what a cell means." },
+				{ "text": "Best of i: the most from the first i houses.", "after": 0.8 },
+				{ "text": "With no houses, it's zero.", "after": 0.5 }
+			]
+		},
+		{
+			"id": "choice",
+			"card": { "numeral": "II", "title": "The Choice", "sub": "1-D DP, step two", "color": "#6fb0a2" },
+			"lines": [
+				{ "text": "Two: at each house, skip it or rob it.", "after": 0.4 },
+				{ "text": "Robbing adds it to the best from two back.", "after": 0.3 },
+				{ "text": "Keep the bigger, and fill left to right.", "after": 1.6 }
+			]
+		},
+		{
+			"id": "roll",
+			"card": { "numeral": "III", "title": "Two Numbers", "sub": "1-D DP, step three", "color": "#d7a03a" },
+			"lines": [
+				{ "text": "Three: each cell reads just the two before.", "after": 0.6 },
+				{ "text": "So two numbers replace the row.", "after": 0.4 },
+				{ "text": "The answer is twelve: two, nine and one.", "after": 1.0 }
+			]
+		},
+		{
+			"id": "recap",
+			"lines": [
+				{ "text": "The state.", "caption": false },
+				{ "text": "The choice.", "caption": false },
+				{ "text": "Two numbers.", "after": 0.2, "caption": false },
+				{ "text": "Name the cell, then fill it once.", "caption": false }
+			]
+		}
+	]
+}

@@ -1,0 +1,116 @@
+{
+	"slug": "dp-2d",
+	"title": "2-D Dynamic Programming",
+	"seal": "表",
+	"poster": 47,
+	"scenes": [
+		{
+			"id": "hook",
+			"lead": 0.5,
+			"lines": [
+				{
+					"text": "What's the longest sequence two strings share, in order?",
+					"after": 0.3
+				},
+				{
+					"text": "Trying every subsequence explodes.",
+					"after": 0.3
+				},
+				{
+					"text": "Give each prefix pair a cell, and you get a table.",
+					"after": 0.5
+				},
+				{
+					"text": "Three steps fill it."
+				}
+			]
+		},
+		{
+			"id": "edge",
+			"card": {
+				"numeral": "I",
+				"title": "The Empty Edge",
+				"sub": "2-D DP, step one",
+				"color": "#d9776a"
+			},
+			"lines": [
+				{
+					"text": "One: an empty prefix shares nothing.",
+					"after": 0.3
+				},
+				{
+					"text": "So the top row and left column are zero.",
+					"after": 0.5
+				}
+			]
+		},
+		{
+			"id": "match",
+			"card": {
+				"numeral": "II",
+				"title": "Match or Drop",
+				"sub": "2-D DP, step two",
+				"color": "#6fb0a2"
+			},
+			"lines": [
+				{
+					"text": "Two: compare the last letter of each prefix.",
+					"after": 0.2
+				},
+				{
+					"text": "A match takes the diagonal, plus one.",
+					"after": 0.4
+				},
+				{
+					"text": "A mismatch takes the better of above and left.",
+					"after": 0.5
+				},
+				{
+					"text": "Row by row, the table fills.",
+					"after": 1.5
+				}
+			]
+		},
+		{
+			"id": "walk",
+			"card": {
+				"numeral": "III",
+				"title": "Walk Back",
+				"sub": "2-D DP, step three",
+				"color": "#d7a03a"
+			},
+			"lines": [
+				{
+					"text": "Three: the answer waits in the bottom-right corner.",
+					"after": 0.4
+				},
+				{
+					"text": "Walk back through the matches, and it spells ace.",
+					"after": 1.0
+				}
+			]
+		},
+		{
+			"id": "recap",
+			"lines": [
+				{
+					"text": "Empty edge.",
+					"caption": false
+				},
+				{
+					"text": "Match or drop.",
+					"caption": false
+				},
+				{
+					"text": "Walk back.",
+					"after": 0.2,
+					"caption": false
+				},
+				{
+					"text": "Each cell reads above, left and diagonal.",
+					"caption": false
+				}
+			]
+		}
+	]
+}

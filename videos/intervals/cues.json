@@ -1,0 +1,217 @@
+{
+	"total": 57.533,
+	"scenes": {
+		"hook": {
+			"start": 0,
+			"duration": 11.616,
+			"lines": [
+				{
+					"text": "Four meetings, in no order. Which overlap?",
+					"start": 0.5,
+					"end": 3.448
+				},
+				{
+					"text": "Checking every pair costs n squared.",
+					"start": 4.098,
+					"end": 6.61
+				},
+				{
+					"text": "Sort once, sweep once. Three ideas do the rest.",
+					"start": 7.46,
+					"end": 10.616
+				}
+			]
+		},
+		"sort": {
+			"start": 11.616,
+			"duration": 10.791,
+			"lines": [
+				{
+					"text": "One: sort by start.",
+					"start": 0.9,
+					"end": 2.392
+				},
+				{
+					"text": "Now overlaps sit right next door.",
+					"start": 3.342,
+					"end": 5.731
+				},
+				{
+					"text": "One check: does the next start by the time this ends?",
+					"start": 6.381,
+					"end": 9.491
+				}
+			]
+		},
+		"merge": {
+			"start": 22.407,
+			"duration": 11.5,
+			"lines": [
+				{
+					"text": "Two: to merge, keep one running interval.",
+					"start": 0.9,
+					"end": 3.526
+				},
+				{
+					"text": "Overlap? Stretch its end to the later one.",
+					"start": 3.876,
+					"end": 6.691
+				},
+				{
+					"text": "No overlap? Start a new one.",
+					"start": 7.441,
+					"end": 9.6
+				}
+			]
+		},
+		"crowd": {
+			"start": 33.907,
+			"duration": 13.777,
+			"lines": [
+				{
+					"text": "Three: to count rooms, split each into start and end.",
+					"start": 0.9,
+					"end": 4.195
+				},
+				{
+					"text": "Starts add one. Ends take one away.",
+					"start": 4.945,
+					"end": 7.523
+				},
+				{
+					"text": "The peak count is the rooms you need: two.",
+					"start": 9.473,
+					"end": 12.277
+				}
+			]
+		},
+		"recap": {
+			"start": 47.684,
+			"duration": 8.25,
+			"lines": [
+				{
+					"text": "Sort by start.",
+					"start": 0.9,
+					"end": 2.045
+				},
+				{
+					"text": "Stretch the end.",
+					"start": 2.395,
+					"end": 3.498
+				},
+				{
+					"text": "Count the crowd.",
+					"start": 3.848,
+					"end": 4.959
+				},
+				{
+					"text": "Sort once, then never look back.",
+					"start": 5.509,
+					"end": 7.55
+				}
+			]
+		}
+	},
+	"lines": [
+		{
+			"text": "Four meetings, in no order. Which overlap?",
+			"start": 0.5,
+			"end": 3.448,
+			"scene": "hook"
+		},
+		{
+			"text": "Checking every pair costs n squared.",
+			"start": 4.098,
+			"end": 6.61,
+			"scene": "hook"
+		},
+		{
+			"text": "Sort once, sweep once. Three ideas do the rest.",
+			"start": 7.46,
+			"end": 10.616,
+			"scene": "hook"
+		},
+		{
+			"text": "One: sort by start.",
+			"start": 12.516,
+			"end": 14.008,
+			"scene": "sort"
+		},
+		{
+			"text": "Now overlaps sit right next door.",
+			"start": 14.958,
+			"end": 17.347,
+			"scene": "sort"
+		},
+		{
+			"text": "One check: does the next start by the time this ends?",
+			"start": 17.997,
+			"end": 21.107,
+			"scene": "sort"
+		},
+		{
+			"text": "Two: to merge, keep one running interval.",
+			"start": 23.307,
+			"end": 25.933,
+			"scene": "merge"
+		},
+		{
+			"text": "Overlap? Stretch its end to the later one.",
+			"start": 26.283,
+			"end": 29.098,
+			"scene": "merge"
+		},
+		{
+			"text": "No overlap? Start a new one.",
+			"start": 29.848,
+			"end": 32.007,
+			"scene": "merge"
+		},
+		{
+			"text": "Three: to count rooms, split each into start and end.",
+			"start": 34.807,
+			"end": 38.102,
+			"scene": "crowd"
+		},
+		{
+			"text": "Starts add one. Ends take one away.",
+			"start": 38.852,
+			"end": 41.43,
+			"scene": "crowd"
+		},
+		{
+			"text": "The peak count is the rooms you need: two.",
+			"start": 43.38,
+			"end": 46.184,
+			"scene": "crowd"
+		},
+		{
+			"text": "Sort by start.",
+			"start": 48.584,
+			"end": 49.728,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Stretch the end.",
+			"start": 50.078,
+			"end": 51.181,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Count the crowd.",
+			"start": 51.531,
+			"end": 52.642,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Sort once, then never look back.",
+			"start": 53.192,
+			"end": 55.233,
+			"scene": "recap",
+			"caption": false
+		}
+	]
+}

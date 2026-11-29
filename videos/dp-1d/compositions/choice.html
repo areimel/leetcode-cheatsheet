@@ -1,0 +1,77 @@
+<!-- II · The Choice: at each house, skip it (copy best[i-1]) or rob it (best[i-2] + house); keep the bigger. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .ch-chip { position: absolute; white-space: nowrap; font: 600 38px/1 var(--lc-serif); padding: 8px 22px 10px; border-radius: 8px; }
+    .ch-math { font-family: var(--lc-mono); font-size: 36px; font-weight: 500; }
+  </style>
+  <div id="root" data-composition-id="choice" data-width="1080" data-height="1920">
+    <div id="choice-ground" class="lc-ground"><div id="choice-stage" class="lc-stage"></div></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('choice'), S = '#choice-stage', st = LC.$(S);
+      LC.backdrop('#choice-ground', 'dusk');
+      LC.screen(tl, '#choice-ground', { from: 'up' });
+      const houses = LC.cells(S, { id: 'choice-h', values: [2, 7, 9, 3, 1], y: 470, label: 'houses' });
+      const best = LC.cells(S, { id: 'choice-b', values: [0, 2, 7, '', '', ''], y: 880, x: houses.lx(0) - houses.pitch, label: 'best' });
+      const ring = LC.token(S, { id: 'choice-ring', color: LC.C.red, size: 110 });
+      tl.set(ring, { x: houses.cx(2) - ring._half, y: houses.y + 55 - ring._half }, 0);
+      LC.hide(ring);
+
+      // Local pieces (kit need): a curved "comes from" arrow along a row, and a centred label plaque.
+      const arc = (id, x1, x2, h, color) => {
+        const y = best.y - 14, mx = (x1 + x2) / 2, cy = y - 2 * h, a = Math.atan2(y - cy, x2 - mx);
+        const hd = [-0.5, 0.5].map((d) => `${x2 - 28 * Math.cos(a + d)},${y - 28 * Math.sin(a + d)}`);
+        const el = LC.el('div', '', st, `<svg viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute;left:0;top:0;fill:none;stroke:${color};stroke-width:8;stroke-linecap:round;stroke-linejoin:round">` +
+          `<path pathLength="1" style="stroke-dasharray:1 1" d="M${x1},${y} Q${mx},${cy} ${x2},${y}"/><path d="M${hd[0]} L${x2},${y} L${hd[1]}"/></svg>`, { position: 'absolute', left: '0px', top: '0px' });
+        el.id = id;
+        const [p, hp] = el.querySelectorAll('path');
+        return { el, in: (t) => { tl.fromTo(p, { opacity: 0, strokeDashoffset: 1 }, { opacity: 1, strokeDashoffset: 0, duration: 0.35, ease: 'power2.out' }, t); tl.fromTo(hp, { opacity: 0 }, { opacity: 1, duration: 0.1 }, t + 0.3); } };
+      };
+      const plaque = (id, text, x, y, color, math) => {
+        const e = LC.el('div', 'lc-plaque ch-chip' + (math ? ' ch-math' : ''), st, text, { left: x + 'px', top: y + 'px', borderColor: color });
+        e.id = id; gsap.set(e, { xPercent: -50, opacity: 0 }); return e;
+      };
+      const val = [0, 2, 7, 11, 11, 12], h = [2, 7, 9, 3, 1];
+      const steps = [3, 4, 5].map((k) => ({ k, skip: arc(`choice-s${k}`, best.cx(k - 1), best.cx(k) - 16, 62, LC.C.teal), rob: arc(`choice-r${k}`, best.cx(k - 2), best.cx(k) + 16, 118, LC.C.coral) }));
+
+      // "skip it or rob it": ring on house 9, two arrows into best[3], each tagged.
+      const s3 = steps[0];
+      LC.pop(tl, ring, c.t(0) + 0.1);
+      s3.skip.in(c.t(0) + 0.7);
+      const skipTag = plaque('choice-skip', 'skip', (best.cx(2) + best.cx(3)) / 2 + 20, 700, LC.C.teal);
+      LC.blurIn(tl, skipTag, c.t(0) + 1.0);
+      s3.rob.in(c.t(0) + 1.3);
+      const robTag = plaque('choice-rob', 'rob', best.cx(2) - 190, 650, LC.C.coral);
+      LC.blurIn(tl, robTag, c.t(0) + 1.6);
+
+      // "robbing adds it to the best from two back": the house inks coral, the sums replace the tags.
+      LC.ink(tl, houses.cells[2], c.t(1) + 0.1, { bg: LC.C.coral, fg: LC.C.ink });
+      const robSum = plaque('choice-robsum', '2 + 9 = 11', best.cx(2) - 190, 650, LC.C.coral, true);
+      const skipSum = plaque('choice-skipsum', '7', (best.cx(2) + best.cx(3)) / 2 + 20, 700, LC.C.teal, true);
+      LC.out(tl, robTag, c.t(1) + 0.3); LC.blurIn(tl, robSum, c.t(1) + 0.4);
+      LC.out(tl, skipTag, c.t(1) + 1.4); LC.blurIn(tl, skipSum, c.t(1) + 1.5);
+
+      // "keep the bigger, fill left to right": best[3] takes 11; then the ring walks on, house by house.
+      const t = c.t(2);
+      LC.setCell(tl, best, 3, 11, t + 0.2);
+      LC.ink(tl, best.cells[3], t + 0.2, { bg: LC.C.coral, fg: LC.C.ink });
+      tl.to(best.cells[3], { backgroundColor: LC.C.paper, color: LC.C.ink, duration: 0.3 }, t + 0.8);
+      tl.to(houses.cells[2], { backgroundColor: LC.C.paper, color: LC.C.ink, duration: 0.3 }, t + 0.8);
+      let prev = [s3.skip.el, s3.rob.el, robSum, skipSum];
+      LC.out(tl, prev, t + 0.7);
+      [[1, 'max(11, 7 + 3)', 11], [2, 'max(11, 11 + 1)', 12]].forEach(([n, text, v]) => {
+        const k = n + 3, s = steps[n], t0 = t + 0.9 + (n - 1) * 1.6;
+        LC.tokenTo(tl, ring, { x: houses.cx(k - 1), y: houses.y + 55 }, t0, { dur: 0.4 });
+        s.skip.in(t0 + 0.45); s.rob.in(t0 + 0.6);
+        const m = plaque(`choice-m${k}`, text, best.cx(k - 1) - 10, 690, LC.C.indigo, true);
+        LC.blurIn(tl, m, t0 + 0.8);
+        LC.setCell(tl, best, k, v, t0 + 1.2);
+        LC.out(tl, [s.skip.el, s.rob.el, m], t0 + 1.55);
+      });
+      LC.out(tl, ring, t + 4.0);
+      window.__timelines['choice'] = tl;
+    })();
+  </script>
+</template>
