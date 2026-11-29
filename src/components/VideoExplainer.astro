@@ -1,0 +1,51 @@
+---
+/**
+ * Short explainer video for a page, if one has been rendered.
+ * Looks for public/videos/<slug>.mp4 (+ .jpg poster), written by `npm run video -- render <slug>`.
+ * Renders nothing when the page has no video, so it is safe on every page.
+ */
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+
+interface Props {
+	/** Pattern slug for an overview page, problem slug for a problem page. */
+	slug: string;
+	title: string;
+}
+const { slug, title } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const hasVideo = existsSync(join(process.cwd(), 'public', 'videos', `${slug}.mp4`));
+---
+
+{
+	hasVideo && (
+		<figure class="video-explainer not-content">
+			<video controls playsinline preload="none" poster={`${base}/videos/${slug}.jpg`} aria-label={`${title}: video explainer`}>
+				<source src={`${base}/videos/${slug}.mp4`} type="video/mp4" />
+			</video>
+			<figcaption>{title} in under a minute</figcaption>
+		</figure>
+	)
+}
+
+<style>
+	.video-explainer {
+		margin: 1.25rem 0 0;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.5rem;
+	}
+	.video-explainer video {
+		/* The videos are vertical (9:16): cap the height so the article stays in view. */
+		width: min(100%, 18rem);
+		aspect-ratio: 9 / 16;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+		background: var(--sl-color-gray-6);
+	}
+	.video-explainer figcaption {
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-3);
+	}
+</style>
