@@ -7,7 +7,8 @@ Demo: `videos/demo-extras/` (throwaway; contact sheet in `docs/demo-extras.jpg`)
 Changes any element's text. At build time it appends a new absolutely-centred `<span>` (the element's existing
 content becomes the first span); at `t` the old span fades out and the new one fades in. Never rewrites textContent
 at runtime, so scrubbing backwards is exact. Call in time order per element. `el` needs a size (a tile, plaque, chip);
-a static element is made `position: relative`. `mode: 'pop'` scales the new text in instead of dropping it. `style`
+a static element is made `position: relative`. Because the spans are absolute, a box sized only by its text
+collapses after the first swap: give a plaque an explicit `width` and `height` (or line-height) before swapping it. `mode: 'pop'` scales the new text in instead of dropping it. `style`
 is CSS for the span (`{ fontSize: '40px' }`). `LC.setCell` and `LC.setGrid` are this function.
 ```js
 LC.swap(tl, '#s-count', 3, c.t(1));      // count tile 2 -> 3

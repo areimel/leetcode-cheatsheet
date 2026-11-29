@@ -16,9 +16,10 @@ The article and solution paths below use the bare LeetCode slug.
 
 ## Film shape (fixed for problem videos)
 `hook` (no card) → I **Key insight** → II **Walk the example** → III **Watch out** → `recap`.
-40-55 s, 90-110 spoken words, 12-16 lines, each ≤ 12 words.
+40-55 s (Hard problems may run to ~58 s), 90-110 spoken words, 12-16 lines, each ≤ 12 words.
 - **hook**: frame 0 shows the example input. Line 1-2 say what the problem asks; then why brute
-  force wastes, with its cost ("n squared"); then promise the fix in one line.
+  force wastes, with its cost ("n squared"). If the article frames the waste differently (Trapping Rain
+  Water: prefix arrays cost O(n) space), use the article's framing, never an invented brute force; then promise the fix in one line.
 - **I Key insight**: the one observation from "Key insight" that removes the waste.
 - **II Walk the example**: one small input travels through the real algorithm, one hero move per
   step, ending on the answer stamp. Use the article's own example when it fits on screen (≤ 8
@@ -33,6 +34,8 @@ The article and solution paths below use the bare LeetCode slug.
 - Grounds: hook `paper`, I `dawn`, II `dusk`, III `night`, recap `paper` (or rotate, but vary them).
 - Colour roles as the overview: indigo = the pointer/current item, ochre = looked up / being
   compared, teal = recorded / kept, red = wrong, brute force, or the final answer stamp.
+- Pointer tags keep the overview's colours (two-pointers: `left` red, `right` indigo), even though red also
+  means wrong; mark wrong values with a strike or stamp so the two never blur.
 - Seal: one common kanji for the problem's core idea, different from the pattern's seal and from
   the other problems in the pattern. Say its meaning in `STORYLINES.md`.
 - Problem videos are short and specific: one worked example, no "next time" teasers, no mention
@@ -41,3 +44,5 @@ The article and solution paths below use the bare LeetCode slug.
 ## Pipeline
 Same commands, with the problem id: `npm run video -- new|voice|check|snap problems/<slug>`. The
 render lands at `public/videos/problems/<slug>.mp4` and appears on the problem page automatically.
+Voice lines are cached per text, so re-running `voice` after a trim is fast; seven first-time `voice` runs in
+parallel share the CPU and take ~10 min each.

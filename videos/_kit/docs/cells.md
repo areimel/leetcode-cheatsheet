@@ -39,3 +39,4 @@ Key | value table, 96 px rows, all pre-created and empty. `x,y` = top-left (titl
 - `M.put(tl, key, value, t)` fills the next row (text sharpens in).
 - `M.hit(tl, key, t, { color })` flashes the row ochre for ~1 s and pops it slightly. Throws if the key was never put.
 Returns `{ rows:[{el,k,v,key}], put, hit, cx, el }`.
+- To change a value already put (a "last seen" index moving on): `LC.swap(tl, M.rows[i].v, newValue, t)`.
