@@ -1,0 +1,217 @@
+{
+	"total": 54.899,
+	"scenes": {
+		"hook": {
+			"start": 0,
+			"duration": 11.5,
+			"lines": [
+				{
+					"text": "Each slot wants the product of all the others.",
+					"start": 0.3,
+					"end": 2.996
+				},
+				{
+					"text": "Brute force multiplies the rest, slot by slot: O(n²).",
+					"start": 3.446,
+					"end": 7.633
+				},
+				{
+					"text": "No division allowed. Two passes do it.",
+					"start": 8.083,
+					"end": 10.8
+				}
+			]
+		},
+		"split": {
+			"start": 11.5,
+			"duration": 6.961,
+			"lines": [
+				{
+					"text": "Each slot is its left product times its right.",
+					"start": 0.7,
+					"end": 3.741
+				},
+				{
+					"text": "Both are running products.",
+					"start": 4.291,
+					"end": 5.961
+				}
+			]
+		},
+		"walk": {
+			"start": 18.462,
+			"duration": 17.669,
+			"lines": [
+				{
+					"text": "Pass one, left to right: store the left product.",
+					"start": 0.7,
+					"end": 3.603
+				},
+				{
+					"text": "One, one, two, six.",
+					"start": 4.053,
+					"end": 5.598
+				},
+				{
+					"text": "Pass two, right to left, keeps a running right product.",
+					"start": 6.848,
+					"end": 10.25
+				},
+				{
+					"text": "Multiply each slot by it as you go.",
+					"start": 10.7,
+					"end": 13.397
+				},
+				{
+					"text": "Out come 24, 12, 8, 6.",
+					"start": 14.047,
+					"end": 16.669
+				}
+			]
+		},
+		"order": {
+			"start": 36.131,
+			"duration": 8.746,
+			"lines": [
+				{
+					"text": "Swap the two lines and a number counts itself.",
+					"start": 0.7,
+					"end": 3.71
+				},
+				{
+					"text": "Write the slot first, then update the running product.",
+					"start": 4.36,
+					"end": 7.546
+				}
+			]
+		},
+		"recap": {
+			"start": 44.877,
+			"duration": 8.422,
+			"lines": [
+				{
+					"text": "Left times right.",
+					"start": 0.9,
+					"end": 2.186
+				},
+				{
+					"text": "Two passes.",
+					"start": 2.536,
+					"end": 3.542
+				},
+				{
+					"text": "Write, then update.",
+					"start": 3.892,
+					"end": 5.217
+				},
+				{
+					"text": "O(n) time, O(1) space.",
+					"start": 5.567,
+					"end": 8.122
+				}
+			]
+		}
+	},
+	"lines": [
+		{
+			"text": "Each slot wants the product of all the others.",
+			"start": 0.3,
+			"end": 2.996,
+			"scene": "hook"
+		},
+		{
+			"text": "Brute force multiplies the rest, slot by slot: O(n²).",
+			"start": 3.446,
+			"end": 7.633,
+			"scene": "hook"
+		},
+		{
+			"text": "No division allowed. Two passes do it.",
+			"start": 8.083,
+			"end": 10.8,
+			"scene": "hook"
+		},
+		{
+			"text": "Each slot is its left product times its right.",
+			"start": 12.2,
+			"end": 15.242,
+			"scene": "split"
+		},
+		{
+			"text": "Both are running products.",
+			"start": 15.792,
+			"end": 17.462,
+			"scene": "split"
+		},
+		{
+			"text": "Pass one, left to right: store the left product.",
+			"start": 19.162,
+			"end": 22.065,
+			"scene": "walk"
+		},
+		{
+			"text": "One, one, two, six.",
+			"start": 22.515,
+			"end": 24.059,
+			"scene": "walk"
+		},
+		{
+			"text": "Pass two, right to left, keeps a running right product.",
+			"start": 25.309,
+			"end": 28.712,
+			"scene": "walk"
+		},
+		{
+			"text": "Multiply each slot by it as you go.",
+			"start": 29.162,
+			"end": 31.859,
+			"scene": "walk"
+		},
+		{
+			"text": "Out come 24, 12, 8, 6.",
+			"start": 32.509,
+			"end": 35.131,
+			"scene": "walk"
+		},
+		{
+			"text": "Swap the two lines and a number counts itself.",
+			"start": 36.831,
+			"end": 39.841,
+			"scene": "order"
+		},
+		{
+			"text": "Write the slot first, then update the running product.",
+			"start": 40.491,
+			"end": 43.677,
+			"scene": "order"
+		},
+		{
+			"text": "Left times right.",
+			"start": 45.777,
+			"end": 47.063,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Two passes.",
+			"start": 47.413,
+			"end": 48.419,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Write, then update.",
+			"start": 48.769,
+			"end": 50.094,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "O(n) time, O(1) space.",
+			"start": 50.444,
+			"end": 52.999,
+			"scene": "recap",
+			"caption": false
+		}
+	]
+}

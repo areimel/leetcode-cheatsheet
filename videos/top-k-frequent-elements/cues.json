@@ -1,0 +1,217 @@
+{
+	"total": 55.075,
+	"scenes": {
+		"hook": {
+			"start": 0,
+			"duration": 12.533,
+			"lines": [
+				{
+					"text": "Find the two most frequent numbers.",
+					"start": 0.5,
+					"end": 2.552
+				},
+				{
+					"text": "Counting them with a map is easy.",
+					"start": 3.002,
+					"end": 5.382
+				},
+				{
+					"text": "Sorting those counts costs O(n log n).",
+					"start": 5.932,
+					"end": 8.694
+				},
+				{
+					"text": "Two ideas get it down to O(n).",
+					"start": 9.244,
+					"end": 11.833
+				}
+			]
+		},
+		"count": {
+			"start": 12.533,
+			"duration": 8.611,
+			"lines": [
+				{
+					"text": "A count never exceeds n, the array length.",
+					"start": 0.7,
+					"end": 3.512
+				},
+				{
+					"text": "So bucket f holds every number seen f times.",
+					"start": 4.162,
+					"end": 7.711
+				}
+			]
+		},
+		"walk": {
+			"start": 21.145,
+			"duration": 11.1,
+			"lines": [
+				{
+					"text": "Walk the buckets from n down, skipping empties.",
+					"start": 0.7,
+					"end": 3.704
+				},
+				{
+					"text": "Bucket 3 holds 1. Take it.",
+					"start": 4.254,
+					"end": 6.539
+				},
+				{
+					"text": "Bucket 2 holds 2. That is k, so stop.",
+					"start": 7.09,
+					"end": 10.1
+				}
+			]
+		},
+		"extra": {
+			"start": 32.245,
+			"duration": 11.747,
+			"lines": [
+				{
+					"text": "Make n + 1 buckets, not n.",
+					"start": 0.7,
+					"end": 3.14
+				},
+				{
+					"text": "Two fours need bucket 2. Only 0 and 1 exist.",
+					"start": 3.69,
+					"end": 7.472
+				},
+				{
+					"text": "Add one more, index n, and it fits.",
+					"start": 8.122,
+					"end": 10.747
+				}
+			]
+		},
+		"recap": {
+			"start": 43.993,
+			"duration": 9.482,
+			"lines": [
+				{
+					"text": "Count as index.",
+					"start": 0.7,
+					"end": 2.186
+				},
+				{
+					"text": "Walk n down.",
+					"start": 2.536,
+					"end": 3.717
+				},
+				{
+					"text": "Make n + 1 buckets.",
+					"start": 4.067,
+					"end": 6.027
+				},
+				{
+					"text": "O(n) time, O(n) space.",
+					"start": 6.577,
+					"end": 8.982
+				}
+			]
+		}
+	},
+	"lines": [
+		{
+			"text": "Find the two most frequent numbers.",
+			"start": 0.5,
+			"end": 2.552,
+			"scene": "hook"
+		},
+		{
+			"text": "Counting them with a map is easy.",
+			"start": 3.002,
+			"end": 5.382,
+			"scene": "hook"
+		},
+		{
+			"text": "Sorting those counts costs O(n log n).",
+			"start": 5.932,
+			"end": 8.694,
+			"scene": "hook"
+		},
+		{
+			"text": "Two ideas get it down to O(n).",
+			"start": 9.244,
+			"end": 11.833,
+			"scene": "hook"
+		},
+		{
+			"text": "A count never exceeds n, the array length.",
+			"start": 13.233,
+			"end": 16.045,
+			"scene": "count"
+		},
+		{
+			"text": "So bucket f holds every number seen f times.",
+			"start": 16.695,
+			"end": 20.245,
+			"scene": "count"
+		},
+		{
+			"text": "Walk the buckets from n down, skipping empties.",
+			"start": 21.845,
+			"end": 24.849,
+			"scene": "walk"
+		},
+		{
+			"text": "Bucket 3 holds 1. Take it.",
+			"start": 25.399,
+			"end": 27.684,
+			"scene": "walk"
+		},
+		{
+			"text": "Bucket 2 holds 2. That is k, so stop.",
+			"start": 28.234,
+			"end": 31.245,
+			"scene": "walk"
+		},
+		{
+			"text": "Make n + 1 buckets, not n.",
+			"start": 32.945,
+			"end": 35.385,
+			"scene": "extra"
+		},
+		{
+			"text": "Two fours need bucket 2. Only 0 and 1 exist.",
+			"start": 35.935,
+			"end": 39.718,
+			"scene": "extra"
+		},
+		{
+			"text": "Add one more, index n, and it fits.",
+			"start": 40.368,
+			"end": 42.993,
+			"scene": "extra"
+		},
+		{
+			"text": "Count as index.",
+			"start": 44.693,
+			"end": 46.178,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Walk n down.",
+			"start": 46.528,
+			"end": 47.71,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Make n + 1 buckets.",
+			"start": 48.06,
+			"end": 50.019,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "O(n) time, O(n) space.",
+			"start": 50.569,
+			"end": 52.975,
+			"scene": "recap",
+			"caption": false
+		}
+	]
+}

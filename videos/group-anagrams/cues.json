@@ -1,0 +1,217 @@
+{
+	"total": 54.361,
+	"scenes": {
+		"hook": {
+			"start": 0,
+			"duration": 14.454,
+			"lines": [
+				{
+					"text": "Group the words made from the same letters.",
+					"start": 0.5,
+					"end": 3.194
+				},
+				{
+					"text": "Brute force compares every word with every other.",
+					"start": 3.644,
+					"end": 6.759
+				},
+				{
+					"text": "That is O(n²) comparisons, mostly wasted.",
+					"start": 7.209,
+					"end": 10.454
+				},
+				{
+					"text": "One shared key groups them in one pass.",
+					"start": 11.004,
+					"end": 13.754
+				}
+			]
+		},
+		"key": {
+			"start": 14.454,
+			"duration": 7.6,
+			"lines": [
+				{
+					"text": "One: anagrams should share a single key.",
+					"start": 0.9,
+					"end": 3.597
+				},
+				{
+					"text": "Sorted letters work. Counts skip the sort.",
+					"start": 4.147,
+					"end": 6.8
+				}
+			]
+		},
+		"walk": {
+			"start": 22.054,
+			"duration": 14.784,
+			"lines": [
+				{
+					"text": "Two: eat counts as a1 e1 t1. New group.",
+					"start": 0.9,
+					"end": 4.652
+				},
+				{
+					"text": "Tea has the same key, so it joins.",
+					"start": 5.202,
+					"end": 7.638
+				},
+				{
+					"text": "Tan gets a new key, a new group.",
+					"start": 8.188,
+					"end": 10.532
+				},
+				{
+					"text": "Ate and nat join; bat opens a third.",
+					"start": 11.082,
+					"end": 13.884
+				}
+			]
+		},
+		"trap": {
+			"start": 36.838,
+			"duration": 7.855,
+			"lines": [
+				{
+					"text": "Three: a Python list cannot be a key.",
+					"start": 0.9,
+					"end": 3.414
+				},
+				{
+					"text": "Join counts without commas and they collide.",
+					"start": 3.964,
+					"end": 6.855
+				}
+			]
+		},
+		"recap": {
+			"start": 44.693,
+			"duration": 8.069,
+			"lines": [
+				{
+					"text": "Share a key.",
+					"start": 0.9,
+					"end": 1.841
+				},
+				{
+					"text": "Walk the words.",
+					"start": 2.191,
+					"end": 3.211
+				},
+				{
+					"text": "Guard the key.",
+					"start": 3.561,
+					"end": 4.607
+				},
+				{
+					"text": "Time and space: n times k.",
+					"start": 5.057,
+					"end": 7.369
+				}
+			]
+		}
+	},
+	"lines": [
+		{
+			"text": "Group the words made from the same letters.",
+			"start": 0.5,
+			"end": 3.194,
+			"scene": "hook"
+		},
+		{
+			"text": "Brute force compares every word with every other.",
+			"start": 3.644,
+			"end": 6.759,
+			"scene": "hook"
+		},
+		{
+			"text": "That is O(n²) comparisons, mostly wasted.",
+			"start": 7.209,
+			"end": 10.454,
+			"scene": "hook"
+		},
+		{
+			"text": "One shared key groups them in one pass.",
+			"start": 11.004,
+			"end": 13.754,
+			"scene": "hook"
+		},
+		{
+			"text": "One: anagrams should share a single key.",
+			"start": 15.354,
+			"end": 18.05,
+			"scene": "key"
+		},
+		{
+			"text": "Sorted letters work. Counts skip the sort.",
+			"start": 18.6,
+			"end": 21.254,
+			"scene": "key"
+		},
+		{
+			"text": "Two: eat counts as a1 e1 t1. New group.",
+			"start": 22.954,
+			"end": 26.706,
+			"scene": "walk"
+		},
+		{
+			"text": "Tea has the same key, so it joins.",
+			"start": 27.256,
+			"end": 29.692,
+			"scene": "walk"
+		},
+		{
+			"text": "Tan gets a new key, a new group.",
+			"start": 30.242,
+			"end": 32.587,
+			"scene": "walk"
+		},
+		{
+			"text": "Ate and nat join; bat opens a third.",
+			"start": 33.137,
+			"end": 35.938,
+			"scene": "walk"
+		},
+		{
+			"text": "Three: a Python list cannot be a key.",
+			"start": 37.738,
+			"end": 40.252,
+			"scene": "trap"
+		},
+		{
+			"text": "Join counts without commas and they collide.",
+			"start": 40.802,
+			"end": 43.693,
+			"scene": "trap"
+		},
+		{
+			"text": "Share a key.",
+			"start": 45.593,
+			"end": 46.534,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Walk the words.",
+			"start": 46.884,
+			"end": 47.904,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Guard the key.",
+			"start": 48.254,
+			"end": 49.3,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Time and space: n times k.",
+			"start": 49.75,
+			"end": 52.061,
+			"scene": "recap",
+			"caption": false
+		}
+	]
+}

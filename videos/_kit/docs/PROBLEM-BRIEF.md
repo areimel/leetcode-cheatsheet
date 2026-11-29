@@ -1,0 +1,38 @@
+# Addendum: problem videos
+
+The story, build, QA and polish briefs were written for pattern overviews. For a **problem**
+video (`<slug>` = the LeetCode slug, e.g. `group-anagrams`) read them with these changes.
+
+## Source
+- The article is `src/content/docs/patterns/<pattern>/<slug>.mdx`, and the code is
+  `solutions/<slug>/solution.py`. Every claim, value, step and Big-O comes from them.
+- The pattern's overview video (`videos/<pattern>/`) is the closest reference: same pieces,
+  same colour roles, same feel. Read its `SPEC.md`, `lib.js` and scenes before your own.
+
+## Film shape (fixed for problem videos)
+`hook` (no card) → I **Key insight** → II **Walk the example** → III **Watch out** → `recap`.
+40-55 s, 90-110 spoken words, 12-16 lines, each ≤ 12 words.
+- **hook**: frame 0 shows the example input. Line 1-2 say what the problem asks; then why brute
+  force wastes, with its cost ("n squared"); then promise the fix in one line.
+- **I Key insight**: the one observation from "Key insight" that removes the waste.
+- **II Walk the example**: one small input travels through the real algorithm, one hero move per
+  step, ending on the answer stamp. Use the article's own example when it fits on screen (≤ 8
+  cells); otherwise a smaller one. Work every step by hand against `solution.py`.
+- **III Watch out**: one bullet from "Watch out for", shown failing (red strike) then fixed.
+- **recap**: three rows (the chapter ideas in 2-4 words each), then a last line with the
+  time and space from the frontmatter (`caption: false` on recap lines).
+- Cards: `{ numeral, title, sub, color }` with `sub` = "<problem title>, idea one|two|three".
+  Card titles are short and concrete ("Sorted Letters Key", not "Key Insight").
+
+## Look (consistency inside one pattern)
+- Grounds: hook `paper`, I `dawn`, II `dusk`, III `night`, recap `paper` (or rotate, but vary them).
+- Colour roles as the overview: indigo = the pointer/current item, ochre = looked up / being
+  compared, teal = recorded / kept, red = wrong, brute force, or the final answer stamp.
+- Seal: one common kanji for the problem's core idea, different from the pattern's seal and from
+  the other problems in the pattern. Say its meaning in `STORYLINES.md`.
+- Problem videos are short and specific: one worked example, no "next time" teasers, no mention
+  of other problems except a variation named in the article.
+
+## Pipeline
+Same commands, with the problem slug: `npm run video -- voice|check|snap <slug>`. The render
+lands at `public/videos/<slug>.mp4` and appears on the problem page automatically.

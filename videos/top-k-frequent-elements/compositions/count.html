@@ -1,0 +1,38 @@
+<!-- I · Count Is an Index: a count never exceeds n, so bucket f holds the numbers seen f times. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #count-n { left: 500px; top: 560px; }
+  </style>
+  <div id="root" data-composition-id="count" data-width="1080" data-height="1920">
+    <div id="count-ground" class="lc-ground">
+      <div id="count-stage" class="lc-stage">
+        <div id="count-n" class="lc-code topk-q">count ≤ <em>n = 6</em></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('count'), S = '#count-stage', T = LC.topK;
+      LC.backdrop('#count-ground', 'dawn');
+      LC.screen(tl, '#count-ground', { from: 'left' });
+      const map = T.countMap(S, 'count', { x: 70, y: 440, filled: true, w: 200 });
+      const B = T.buckets(S, 'count', { y: 900 });
+      gsap.set(B.cells, { backgroundColor: LC.C.paper, color: LC.C.ink });
+      LC.hide(['#count-n', ...B.all()]);
+
+      // "a count never exceeds n": the limit, then the empty bucket row 0..n drops in.
+      LC.pop(tl, '#count-n', c.t(0) + 0.3);
+      LC.pop(tl, B.all(), c.t(0) + 1.0, { stagger: 0.08 });
+
+      // "bucket f holds every number seen f times": each count lands in the bucket of that index.
+      [[1, 3], [2, 2], [3, 1]].forEach(([num, freq], k) => {
+        const t = c.t(1) + 0.9 + k * 0.9;
+        map.hit(tl, num, t);
+        LC.setCell(tl, B, freq, num, t + 0.3);
+        LC.ink(tl, B.cells[freq], t + 0.3, T.TEAL);
+      });
+      window.__timelines['count'] = tl;
+    })();
+  </script>
+</template>

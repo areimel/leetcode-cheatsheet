@@ -1,0 +1,129 @@
+{
+	"slug": "two-sum",
+	"title": "Two Sum",
+	"seal": "補",
+	"poster": 32,
+	"scenes": [
+		{
+			"id": "hook",
+			"lead": 0.5,
+			"lines": [
+				{
+					"text": "Find two numbers that add up to 9.",
+					"say": "Find two numbers that add up to nine.",
+					"after": 0.1
+				},
+				{
+					"text": "Brute force tries all six pairs, and the answer comes last.",
+					"after": 0.1
+				},
+				{
+					"text": "That costs O(n²). A map needs one pass.",
+					"say": "That costs n squared. A map needs one pass."
+				}
+			]
+		},
+		{
+			"id": "partner",
+			"card": {
+				"numeral": "I",
+				"title": "The Known Partner",
+				"sub": "Two Sum, idea one",
+				"color": "#d9776a"
+			},
+			"lines": [
+				{
+					"text": "Each number has one partner: target minus itself.",
+					"after": 0.1
+				},
+				{
+					"text": "For 2, that is 7. Ask a map, don't rescan.",
+					"say": "For two, that is seven. Ask a map, don't rescan.",
+					"after": 0.2
+				}
+			],
+			"tail": 0.4
+		},
+		{
+			"id": "walk",
+			"card": {
+				"numeral": "II",
+				"title": "One Pass",
+				"sub": "Two Sum, idea two",
+				"color": "#6fb0a2"
+			},
+			"lines": [
+				{
+					"text": "Walk once. Ask the map, then record.",
+					"after": 0.1
+				},
+				{
+					"text": "11, 15 and 2 find nothing. Record each.",
+					"say": "Eleven, fifteen and two find nothing. Record each.",
+					"after": 0.2
+				},
+				{
+					"text": "7 needs 2, and the map has it.",
+					"say": "Seven needs two, and the map has it.",
+					"after": 0.1
+				},
+				{
+					"text": "Return indices 2 and 3.",
+					"say": "Return indices two and three.",
+					"after": 0.2
+				}
+			],
+			"tail": 0.4
+		},
+		{
+			"id": "trap",
+			"card": {
+				"numeral": "III",
+				"title": "Ask Before Storing",
+				"sub": "Two Sum, idea three",
+				"color": "#d7a03a"
+			},
+			"lines": [
+				{
+					"text": "Try 3, 5, 1 with target 6.",
+					"say": "Try three, five, one with target six.",
+					"after": 0.1
+				},
+				{
+					"text": "Store 3 first, and it pairs with itself.",
+					"say": "Store three first, and it pairs with itself.",
+					"after": 0.2
+				},
+				{
+					"text": "Ask first, then store.",
+					"after": 0.3
+				}
+			],
+			"tail": 0.4
+		},
+		{
+			"id": "recap",
+			"lines": [
+				{
+					"text": "Name the partner.",
+					"caption": false,
+					"after": 0.1
+				},
+				{
+					"text": "Walk once.",
+					"caption": false
+				},
+				{
+					"text": "Ask, then store.",
+					"after": 0.1,
+					"caption": false
+				},
+				{
+					"text": "O(n) time, O(n) space.",
+					"say": "O of n time, O of n space.",
+					"caption": false
+				}
+			]
+		}
+	]
+}

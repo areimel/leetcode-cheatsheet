@@ -1,0 +1,50 @@
+<!-- II · Walk Buckets Down: from n down, take numbers, stop when there are k. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #walk-ans { left: 650px; top: 915px; }
+  </style>
+  <div id="root" data-composition-id="walk" data-width="1080" data-height="1920">
+    <div id="walk-ground" class="lc-ground">
+      <div id="walk-stage" class="lc-stage">
+        <div id="walk-q1" class="lc-code topk-q" style="left: 340px; top: 1070px">have <em>1</em> of k = 2</div>
+        <div id="walk-q2" class="lc-code topk-q" style="left: 340px; top: 1070px">have <em>2</em> of k = 2</div>
+        <div id="walk-ans" class="lc-stamp topk-stamp">[1, 2]</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('walk'), S = '#walk-stage', T = LC.topK;
+      LC.backdrop('#walk-ground', 'dusk');
+      LC.screen(tl, '#walk-ground', { from: 'down' });
+      const B = T.buckets(S, 'walk', { y: 600, filled: true });
+      const ans = T.answer(S, 'walk', 900);
+      const f = LC.tag(S, B, { id: 'walk-f', text: 'f', color: LC.C.indigo, at: 6 });
+      LC.hide([f, '#walk-q1', '#walk-q2', '#walk-ans']);
+
+      // "from n down, skipping empties": f starts at 6 and walks over empty buckets 5, 4.
+      const L = c.end(0) - c.t(0);
+      LC.pop(tl, f, c.t(0) + 0.1);
+      LC.hop(tl, f, B.tx(5), c.t(0) + L * 0.4);
+      LC.hop(tl, f, B.tx(4), c.t(0) + L * 0.7);
+
+      // "bucket three holds one": take it.
+      LC.hop(tl, f, B.tx(3), c.t(1));
+      LC.ink(tl, B.cells[3], c.t(1) + 0.4, T.OCHRE);
+      LC.setCell(tl, ans, 0, 1, c.t(1) + 0.7);
+      LC.ink(tl, ans.cells[0], c.t(1) + 0.7, T.TEAL);
+      LC.pop(tl, '#walk-q1', c.t(1) + 0.8);
+
+      // "bucket two holds two. That is k": take it, stop, stamp the answer.
+      LC.hop(tl, f, B.tx(2), c.t(2));
+      LC.ink(tl, B.cells[2], c.t(2) + 0.4, T.OCHRE);
+      LC.setCell(tl, ans, 1, 2, c.t(2) + 0.7);
+      LC.ink(tl, ans.cells[1], c.t(2) + 0.7, T.TEAL);
+      LC.out(tl, '#walk-q1', c.t(2) + 0.8);
+      LC.pop(tl, '#walk-q2', c.t(2) + 0.95);
+      LC.stamp(tl, '#walk-ans', c.end(2) - 0.35);
+      window.__timelines['walk'] = tl;
+    })();
+  </script>
+</template>

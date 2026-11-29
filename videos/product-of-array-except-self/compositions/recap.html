@@ -1,0 +1,46 @@
+<!-- Recap: the three ideas named with a small picture each, then time and space. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #recap-title { position: absolute; left: 80px; top: 290px; width: 640px; }
+    #recap-seal { position: absolute; left: 800px; top: 334px; width: 132px; height: 132px; font-size: 88px; }
+    .recap-row { position: absolute; left: 70px; display: flex; align-items: center; gap: 30px; }
+    .recap-row p { font: 500 56px/1 var(--lc-serif); letter-spacing: 0.02em; white-space: nowrap; }
+    .recap-mini { left: 660px; font-size: 40px; padding: 12px 24px 14px; }
+  </style>
+  <div id="root" data-composition-id="recap" data-width="1080" data-height="1920">
+    <div id="recap-ground" class="lc-ground">
+      <div id="recap-stage" class="lc-stage">
+        <h1 id="recap-title" class="lc-title">O(n) time<br />O(1) space</h1>
+        <div id="recap-seal" class="lc-seal">積</div>
+        <div id="recap-r0" class="recap-row" style="top: 560px"><div class="lc-chip" style="--c: #d9776a">I</div><p>Left times right</p></div>
+        <div id="recap-r1" class="recap-row" style="top: 770px"><div class="lc-chip" style="--c: #6fb0a2">II</div><p>Two passes</p></div>
+        <div id="recap-r2" class="recap-row" style="top: 980px"><div class="lc-chip" style="--c: #d7a03a">III</div><p>Write, then update</p></div>
+        <div id="recap-m0" class="lc-code recap-mini" style="top: 556px">left × <em>right</em></div>
+        <div id="recap-m1" class="lc-code recap-mini" style="top: 766px"><em>→</em> then <em>←</em></div>
+        <div id="recap-m2" class="lc-code recap-mini" style="top: 976px">slot = <em>prefix</em></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('recap'), S = '#recap-stage', P = LC.productExceptSelf;
+      LC.backdrop('#recap-ground', 'paper');
+      LC.screen(tl, '#recap-ground', { from: 'up' });
+      const row = LC.cells(S, { id: 'recap-result', values: [24, 12, 8, 6], x: P.X, y: 1130, size: P.SIZE });
+      LC.hide(['#recap-seal', '#recap-title', ...row.all()]);
+
+      // One row per idea: chip and name slide in, then its small picture pops under it.
+      ['#recap-m0', '#recap-m1', '#recap-m2'].forEach((p, k) => {
+        tl.fromTo(`#recap-r${k}`, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: 'expo.out' }, c.t(k));
+        LC.pop(tl, p, c.t(k) + 0.25);
+      });
+
+      // "O of n time, O of one space": title, the finished row, the seal pressed on the sun.
+      LC.blurIn(tl, '#recap-title', c.t(3), { dur: 0.3 });
+      LC.pop(tl, row.all(), c.t(3) + 0.5, { stagger: 0.09 });
+      LC.stamp(tl, '#recap-seal', c.end(3) - 0.25, { from: 16, to: 5 });
+      window.__timelines['recap'] = tl;
+    })();
+  </script>
+</template>

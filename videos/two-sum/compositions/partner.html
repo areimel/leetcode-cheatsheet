@@ -1,0 +1,36 @@
+<!-- I · The Known Partner: every number has one partner, target minus itself. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="partner" data-width="1080" data-height="1920">
+    <div id="partner-ground" class="lc-ground">
+      <div id="partner-stage" class="lc-stage">
+        <div id="partner-q" class="lc-code ts-q"><em>partner</em> = 9 − num</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('partner'), S = '#partner-stage', T = LC.twoSum;
+      LC.backdrop('#partner-ground', 'dawn');
+      LC.screen(tl, '#partner-ground', { from: 'left' });
+      const { nums, wants, seen, i } = T.setup(S, 'partner', { wants: 'one', seen: 3, tag: true, tagAt: 2 });
+      LC.hide(['#partner-q', i, seen.titleEl, ...seen.el, ...wants.all()]);
+
+      // "target minus itself": the rule is named.
+      LC.pop(tl, '#partner-q', c.t(0) + 0.5);
+
+      // "For 2, that is 7": i lands on 2 and its partner drops in below.
+      LC.pop(tl, i, c.t(1) + 0.05);
+      LC.pop(tl, wants.all(), c.t(1) + 0.5);
+      LC.ink(tl, wants.cells[0], c.t(1) + 0.9, T.TEAL);
+      LC.swap(tl, '#partner-q', '9 − 2 = 7', c.t(1) + 0.9);
+
+      // "Ask a map": the empty map arrives and the partner is held up to it.
+      LC.pop(tl, [seen.titleEl, ...seen.el], c.t(1) + 1.9);
+      LC.ink(tl, wants.cells[0], c.t(1) + 2.1, T.OCHRE);
+      window.__timelines['partner'] = tl;
+    })();
+  </script>
+</template>

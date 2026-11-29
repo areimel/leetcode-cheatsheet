@@ -1,0 +1,123 @@
+{
+	"slug": "product-of-array-except-self",
+	"title": "Product of Array Except Self",
+	"seal": "積",
+	"poster": 33,
+	"scenes": [
+		{
+			"id": "hook",
+			"lead": 0.3,
+			"lines": [
+				{
+					"text": "Each slot wants the product of all the others.",
+					"after": 0.1
+				},
+				{
+					"text": "Brute force multiplies the rest, slot by slot: O(n²).",
+					"say": "Brute force multiplies the rest, slot by slot: n squared.",
+					"after": 0.1
+				},
+				{
+					"text": "No division allowed. Two passes do it."
+				}
+			]
+		},
+		{
+			"id": "split",
+			"card": {
+				"numeral": "I",
+				"title": "Left Times Right",
+				"sub": "product except self, idea one",
+				"color": "#d9776a"
+			},
+			"lines": [
+				{
+					"text": "Each slot is its left product times its right.",
+					"after": 0.2
+				},
+				{
+					"text": "Both are running products.",
+					"after": 0.3
+				}
+			],
+			"lead": 0.7
+		},
+		{
+			"id": "walk",
+			"card": {
+				"numeral": "II",
+				"title": "Two Passes",
+				"sub": "product except self, idea two",
+				"color": "#6fb0a2"
+			},
+			"lines": [
+				{
+					"text": "Pass one, left to right: store the left product.",
+					"after": 0.1
+				},
+				{
+					"text": "One, one, two, six.",
+					"after": 0.9
+				},
+				{
+					"text": "Pass two, right to left, keeps a running right product.",
+					"after": 0.1
+				},
+				{
+					"text": "Multiply each slot by it as you go.",
+					"after": 0.3
+				},
+				{
+					"text": "Out come 24, 12, 8, 6.",
+					"say": "Out come twenty-four, twelve, eight, six.",
+					"after": 0.3
+				}
+			],
+			"lead": 0.7
+		},
+		{
+			"id": "order",
+			"card": {
+				"numeral": "III",
+				"title": "Write, Then Update",
+				"sub": "product except self, idea three",
+				"color": "#d7a03a"
+			},
+			"lines": [
+				{
+					"text": "Swap the two lines and a number counts itself.",
+					"after": 0.3
+				},
+				{
+					"text": "Write the slot first, then update the running product.",
+					"after": 0.5
+				}
+			],
+			"lead": 0.7
+		},
+		{
+			"id": "recap",
+			"lines": [
+				{
+					"text": "Left times right.",
+					"caption": false
+				},
+				{
+					"text": "Two passes.",
+					"caption": false
+				},
+				{
+					"text": "Write, then update.",
+					"after": 0.0,
+					"caption": false
+				},
+				{
+					"text": "O(n) time, O(1) space.",
+					"say": "O of n time, O of one space.",
+					"caption": false
+				}
+			],
+			"tail": 0.3
+		}
+	]
+}

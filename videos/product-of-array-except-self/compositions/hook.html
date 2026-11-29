@@ -1,0 +1,57 @@
+<!-- Hook: every slot wants the product of the others; brute force and division both fail; two passes promised. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #hook-seal { position: absolute; right: 96px; top: 118px; }
+    #hook-big { left: 0; right: 0; margin: 0 auto; width: fit-content; top: 800px; font-size: 110px; padding: 10px 40px 16px; }
+    #hook-chips { position: absolute; left: 54px; top: 1100px; display: flex; gap: 24px; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-ground" class="lc-ground">
+      <div id="hook-stage" class="lc-stage">
+        <div id="hook-seal" class="lc-seal">積</div>
+        <div id="hook-big" class="lc-stamp">O(n²)</div>
+        <div id="hook-chips">
+          <div class="lc-chip" style="--c: #d9776a">I</div>
+          <div class="lc-chip" style="--c: #6fb0a2">II</div>
+          <div class="lc-chip" style="--c: #d7a03a">III</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('hook'), S = '#hook-stage', P = LC.productExceptSelf;
+      LC.backdrop('#hook-ground', 'paper');
+      const { nums, i } = P.setup(S, 'hook', {});
+      const tag = LC.tag(S, nums, { id: 'hook-i', text: 'i', color: LC.C.indigo, at: 0 });
+      const q = P.code(S, 'hook-q', '<em>2</em> × <em>3</em> × <em>4</em> = <em>24</em>', 54, 980, 760);
+      LC.hide([tag, '#hook-big', '#hook-chips .lc-chip']);
+
+      // "wants the product of all the others": i on slot 0, the other three inked as the factors.
+      LC.pop(tl, tag, c.t(0) + 0.2);
+      LC.ink(tl, nums.cells.slice(1), c.t(0) + 0.9, P.OCHRE);
+      LC.pop(tl, q, c.t(0) + 1.4);
+
+      // "slot by slot": i walks the row; each stop re-multiplies the other three.
+      const L1 = c.end(1) - c.t(1), stops = [[1, '<em>1</em> × <em>3</em> × <em>4</em> = <em>12</em>'], [2, '<em>1</em> × <em>2</em> × <em>4</em> = <em>8</em>'], [3, '<em>1</em> × <em>2</em> × <em>3</em> = <em>6</em>']];
+      stops.forEach(([k, txt], n) => {
+        const t = c.t(1) + 0.5 + n * (L1 - 1.4) / 2;
+        LC.hop(tl, tag, nums.tx(k), t);
+        LC.ink(tl, nums.cells[k - 1], t + 0.25, P.OCHRE);
+        LC.ink(tl, nums.cells[k], t + 0.25, P.PAPER);
+        LC.swap(tl, q, txt, t + 0.3);
+      });
+      LC.stamp(tl, '#hook-big', c.end(1) - 0.45);
+
+      // "No division allowed": the shortcut appears and is struck out.
+      LC.out(tl, '#hook-big', c.t(2));
+      LC.ink(tl, nums.cells.slice(0, 3), c.t(2), P.PAPER);
+      LC.swap(tl, q, '<em>24</em> ÷ nums[<em>i</em>]', c.t(2) + 0.1);
+      LC.strike(tl, q, c.t(2) + 0.9);
+      // "Two passes do it": the three ideas stamped in.
+      tl.fromTo('#hook-chips .lc-chip', { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.24, ease: 'power4.out', stagger: 0.28 }, c.t(2) + 1.7);
+      window.__timelines['hook'] = tl;
+    })();
+  </script>
+</template>

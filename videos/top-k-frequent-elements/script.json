@@ -1,0 +1,132 @@
+{
+	"slug": "top-k-frequent-elements",
+	"title": "Top K Frequent Elements",
+	"seal": "頻",
+	"poster": 31.5,
+	"scenes": [
+		{
+			"id": "hook",
+			"lead": 0.5,
+			"lines": [
+				{
+					"text": "Find the two most frequent numbers.",
+					"after": 0.1
+				},
+				{
+					"text": "Counting them with a map is easy.",
+					"after": 0.2
+				},
+				{
+					"text": "Sorting those counts costs O(n log n).",
+					"say": "Sorting those counts costs n log n.",
+					"after": 0.2
+				},
+				{
+					"text": "Two ideas get it down to O(n).",
+					"say": "Two ideas get it down to O of n."
+				}
+			]
+		},
+		{
+			"id": "count",
+			"card": {
+				"numeral": "I",
+				"title": "Count Is an Index",
+				"sub": "top k frequent elements, idea one",
+				"color": "#d9776a"
+			},
+			"lines": [
+				{
+					"text": "A count never exceeds n, the array length.",
+					"after": 0.3
+				},
+				{
+					"text": "So bucket f holds every number seen f times.",
+					"after": 0.4
+				}
+			],
+			"lead": 0.7,
+			"tail": 0.5
+		},
+		{
+			"id": "walk",
+			"card": {
+				"numeral": "II",
+				"title": "Walk Buckets Down",
+				"sub": "top k frequent elements, idea two",
+				"color": "#6fb0a2"
+			},
+			"lines": [
+				{
+					"text": "Walk the buckets from n down, skipping empties.",
+					"after": 0.2
+				},
+				{
+					"text": "Bucket 3 holds 1. Take it.",
+					"say": "Bucket three holds one. Take it.",
+					"after": 0.2
+				},
+				{
+					"text": "Bucket 2 holds 2. That is k, so stop.",
+					"say": "Bucket two holds two. That is k, so stop.",
+					"after": 0.5
+				}
+			],
+			"lead": 0.7,
+			"tail": 0.5
+		},
+		{
+			"id": "extra",
+			"card": {
+				"numeral": "III",
+				"title": "One Extra Bucket",
+				"sub": "top k frequent elements, idea three",
+				"color": "#d7a03a"
+			},
+			"lines": [
+				{
+					"text": "Make n + 1 buckets, not n.",
+					"say": "Make n plus one buckets, not n.",
+					"after": 0.2
+				},
+				{
+					"text": "Two fours need bucket 2. Only 0 and 1 exist.",
+					"say": "Two fours need bucket two. Only zero and one exist.",
+					"after": 0.3
+				},
+				{
+					"text": "Add one more, index n, and it fits.",
+					"after": 0.5
+				}
+			],
+			"lead": 0.7,
+			"tail": 0.5
+		},
+		{
+			"id": "recap",
+			"lines": [
+				{
+					"text": "Count as index.",
+					"caption": false
+				},
+				{
+					"text": "Walk n down.",
+					"caption": false
+				},
+				{
+					"text": "Make n + 1 buckets.",
+					"say": "Make n plus one buckets.",
+					"after": 0.2,
+					"caption": false
+				},
+				{
+					"text": "O(n) time, O(n) space.",
+					"say": "O of n time, O of n space.",
+					"caption": false
+				}
+			],
+			"lead": 0.7,
+			"tail": 0.5
+		}
+	]
+}

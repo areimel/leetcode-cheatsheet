@@ -81,6 +81,7 @@ Signature is always `(tl, target, time, options)`.
 | `docs/grid.md` | `LC.grid`, `LC.setGrid`, `LC.cursor`/`cursorTo`, `LC.link`, `LC.intervals` with `bar`/`barTo` |
 | `docs/extras.md` | `LC.swap` (any text change), `LC.arc`/`arcDraw` (curved "comes from" arrow), `LC.bars` + `LC.water`/`waterTo` (bar chart row with water) |
 | `docs/STORY-BRIEF.md`, `docs/BUILD-BRIEF.md` | Briefs for the agents that write and build a video |
+| `docs/PROBLEM-BRIEF.md` | Addendum for problem videos (source article, film shape, look) |
 
 ## Rules
 

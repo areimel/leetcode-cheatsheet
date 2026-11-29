@@ -1,0 +1,33 @@
+<!-- I · Left Times Right: slot 2's answer is the product left of it times the product right of it. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="split" data-width="1080" data-height="1920">
+    <div id="split-ground" class="lc-ground"><div id="split-stage" class="lc-stage"></div></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('split'), S = '#split-stage', P = LC.productExceptSelf;
+      LC.backdrop('#split-ground', 'dawn');
+      LC.screen(tl, '#split-ground', { from: 'left' });
+      const { nums, i } = P.setup(S, 'split', { tag: 2 });
+      const ans = P.code(S, 'split-ans', '<em>answer</em> = left × right', 54, 790, 760);
+      const left = P.code(S, 'split-left', 'left = <em>1</em> × <em>2</em> = <em>2</em>', 54, 910, 760);
+      const right = P.code(S, 'split-right', 'right = <em>4</em>', 54, 1030, 760);
+      LC.hide(i);
+
+      // "left product times its right": i on slot 2, the left cells teal, the right cell ochre.
+      LC.pop(tl, i, c.t(0) + 0.2);
+      LC.ink(tl, nums.cells[0], c.t(0) + 1.3, P.TEAL);
+      LC.ink(tl, nums.cells[1], c.t(0) + 1.5, P.TEAL);
+      LC.ink(tl, nums.cells[3], c.t(0) + 2.0, P.OCHRE);
+      LC.pop(tl, ans, c.t(0) + 2.4);
+
+      // "running products": the left and the right are each worked out.
+      LC.pop(tl, left, c.t(1) + 0.1);
+      LC.pop(tl, right, c.t(1) + 0.8);
+      window.__timelines['split'] = tl;
+    })();
+  </script>
+</template>

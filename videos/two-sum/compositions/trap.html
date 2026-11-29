@@ -1,0 +1,57 @@
+<!-- III · Ask Before Storing: storing 3 first makes it pair with itself. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="trap" data-width="1080" data-height="1920">
+    <div id="trap-ground" class="lc-ground">
+      <div id="trap-stage" class="lc-stage">
+        <div id="trap-q" class="lc-code ts-q"><em>6 − 3</em> = 3</div>
+        <div id="trap-q2" class="lc-code ts-q"><em>ask</em> → store</div>
+        <div id="trap-ans" class="lc-stamp ts-ans">[1, 2]</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('trap'), S = '#trap-stage', T = LC.twoSum;
+      LC.backdrop('#trap-ground', 'night');
+      LC.screen(tl, '#trap-ground', { from: 'right' });
+      const { nums, i } = T.setup(S, 'trap', { values: [3, 5, 1], label: 'nums<br/>target 6', tag: true });
+      const bad = LC.map(S, { id: 'trap-bad', rows: 1, title: 'seen', ...T.MAP });
+      const good = LC.map(S, { id: 'trap-good', rows: 2, title: 'seen', ...T.MAP });
+      const loop = LC.arc(S, { id: 'trap-loop', from: { x: nums.cx(0) - 45, y: 432 }, to: { x: nums.cx(0) + 45, y: 432 }, height: 110, color: LC.C.red });
+      LC.hide(['#trap-q', '#trap-q2', '#trap-ans', i, bad.titleEl, ...bad.el, good.titleEl, ...good.el, ...nums.all()]);
+
+      // "Try 3, 5, 1 with target 6": the row lands, i on 3, its partner is 3.
+      LC.pop(tl, nums.all(), c.t(0) + 0.1, { stagger: 0.2 });
+      LC.pop(tl, i, c.t(0) + 1.0);
+      LC.pop(tl, '#trap-q', c.t(0) + 1.6);
+
+      // "Store 3 first": it is recorded, then the lookup finds itself.
+      LC.pop(tl, [bad.titleEl, ...bad.el], c.t(1) - 0.2);
+      bad.put(tl, 3, 0, c.t(1) + 0.3);
+      LC.ink(tl, nums.cells[0], c.t(1) + 0.3, T.TEAL);
+      bad.hit(tl, 3, c.t(1) + 1.1);
+      LC.arcDraw(tl, loop, c.t(1) + 1.1, { dur: 0.4 });
+      LC.swap(tl, '#trap-q', '[0, 0]', c.t(1) + 1.6);
+      LC.ink(tl, nums.cells[0], c.t(1) + 1.6, T.RED);
+      LC.strike(tl, '#trap-q', c.t(1) + 2.1);
+
+      // "Ask first, then store": the wrong run clears and the right run goes through, inside the line.
+      LC.out(tl, ['#trap-q', loop, bad.titleEl, ...bad.el], c.t(2));
+      LC.ink(tl, nums.cells[0], c.t(2), T.PAPER);
+      LC.pop(tl, ['#trap-q2', good.titleEl, ...good.el], c.t(2) + 0.2);
+      good.put(tl, 3, 0, c.t(2) + 0.45);
+      LC.ink(tl, nums.cells[0], c.t(2) + 0.45, T.TEAL);
+      LC.hop(tl, i, nums.tx(1), c.t(2) + 0.65);
+      good.put(tl, 5, 1, c.t(2) + 0.9);
+      LC.ink(tl, nums.cells[1], c.t(2) + 0.9, T.TEAL);
+      LC.hop(tl, i, nums.tx(2), c.t(2) + 1.1);
+      good.hit(tl, 5, c.t(2) + 1.4);
+      LC.ink(tl, nums.cells.slice(1), c.t(2) + 1.4, T.OCHRE);
+      LC.stamp(tl, '#trap-ans', c.t(2) + 1.6);
+      window.__timelines['trap'] = tl;
+    })();
+  </script>
+</template>

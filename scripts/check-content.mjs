@@ -76,6 +76,12 @@ if (expectAt !== -1 && problems.length !== Number(process.argv[expectAt + 1])) {
 const noVideo = PATTERNS.filter(({ slug }) => !existsSync(join(ROOT, 'public', 'videos', `${slug}.mp4`)));
 noVideo.forEach(({ slug }) => console.log(`WARN patterns/${slug}: no overview video (npm run video -- render ${slug})`));
 console.log(`${PATTERNS.length - noVideo.length}/${PATTERNS.length} pattern overview videos present`);
+// A problem slug equal to a pattern slug (binary-search) shares that file name, so its page shows
+// the overview video; it does not count as a problem video.
+const patternSlugs = new Set(PATTERNS.map(({ slug }) => slug));
+problems.filter((slug) => patternSlugs.has(slug)).forEach((slug) => console.log(`WARN ${slug}: problem slug equals a pattern slug; its page shows the overview video`));
+const withVideo = problems.filter((slug) => !patternSlugs.has(slug) && existsSync(join(ROOT, 'public', 'videos', `${slug}.mp4`)));
+console.log(`${withVideo.length}/${problems.length} problem videos present`);
 
 errors.forEach((error) => console.log(`FAIL ${error}`));
 console.log(`\n${problems.length} problem(s) checked, ${errors.length} issue(s)`);

@@ -1,0 +1,48 @@
+<!-- II · One Pass: ask the map, then record; 7 finds 2 at index 2. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="walk" data-width="1080" data-height="1920">
+    <div id="walk-ground" class="lc-ground">
+      <div id="walk-stage" class="lc-stage">
+        <div id="walk-q" class="lc-code ts-q"><em>ask</em> → record</div>
+        <div id="walk-ans" class="lc-stamp ts-ans">[2, 3]</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('walk'), S = '#walk-stage', T = LC.twoSum;
+      LC.backdrop('#walk-ground', 'dusk');
+      LC.screen(tl, '#walk-ground', { from: 'down' });
+      const { nums, wants, seen, i } = T.setup(S, 'walk', { wants: 'teal', seen: 3, tag: true });
+      LC.hide(['#walk-q', '#walk-ans', i]);
+
+      // "Walk once. Ask the map, then record.": i starts at 11, the two verbs are named.
+      LC.pop(tl, i, c.t(0) + 0.1);
+      LC.pop(tl, '#walk-q', c.t(0) + 1.0);
+
+      // "11, 15 and 2 find nothing": ask (ochre), nothing there, then record (teal).
+      [[11, 0], [15, 1], [2, 2]].forEach(([v, k], n) => {
+        const t = c.t(1) + 0.1 + n * 1.05;
+        if (n) LC.hop(tl, i, nums.tx(k), t - 0.1);
+        LC.ink(tl, wants.cells[k], t + 0.25, T.OCHRE);
+        LC.ink(tl, wants.cells[k], t + 0.6, T.TEAL);
+        seen.put(tl, v, k, t + 0.6);
+        LC.ink(tl, nums.cells[k], t + 0.6, T.TEAL);
+      });
+
+      // "7 needs 2": the question hits row 2.
+      LC.hop(tl, i, nums.tx(3), c.t(2));
+      LC.ink(tl, wants.cells[3], c.t(2) + 0.4, T.OCHRE);
+      LC.swap(tl, '#walk-q', '2 in seen?', c.t(2) + 0.4);
+      seen.hit(tl, 2, c.t(2) + 1.0);
+
+      // "Return indices 2 and 3": the pair is inked and the answer pressed.
+      LC.ink(tl, nums.cells.slice(2), c.t(3) + 0.1, T.OCHRE);
+      LC.stamp(tl, '#walk-ans', c.t(3) + 0.5);
+      window.__timelines['walk'] = tl;
+    })();
+  </script>
+</template>

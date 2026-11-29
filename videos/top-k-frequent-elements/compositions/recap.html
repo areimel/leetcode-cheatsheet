@@ -1,0 +1,50 @@
+<!-- Recap: the three ideas, then the cost. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #recap-title { position: absolute; left: 108px; top: 300px; width: 640px; }
+    #recap-seal { position: absolute; left: 800px; top: 334px; width: 132px; height: 132px; font-size: 88px; }
+    .recap-row { position: absolute; left: 70px; display: flex; align-items: center; gap: 30px; }
+    .recap-row p { font: 500 54px/1 var(--lc-serif); letter-spacing: 0.02em; white-space: nowrap; }
+    .recap-top { left: 0; right: 0; margin: 0 auto; width: fit-content; top: 1290px; font-size: 48px; padding: 12px 28px 14px; }
+    .recap-mini { left: 680px; font-size: 38px; padding: 12px 22px 14px; }
+  </style>
+  <div id="root" data-composition-id="recap" data-width="1080" data-height="1920">
+    <div id="recap-ground" class="lc-ground">
+      <div id="recap-stage" class="lc-stage">
+        <h1 id="recap-title" class="lc-title">O(n) time<br />O(n) space</h1>
+        <div id="recap-seal" class="lc-seal">頻</div>
+        <div id="recap-r0" class="recap-row" style="top: 590px"><div class="lc-chip" style="--c: #d9776a">I</div><p>Count as index</p></div>
+        <div id="recap-r1" class="recap-row" style="top: 770px"><div class="lc-chip" style="--c: #6fb0a2">II</div><p>Walk n down</p></div>
+        <div id="recap-r2" class="recap-row" style="top: 950px"><div class="lc-chip" style="--c: #d7a03a">III</div><p>n + 1 buckets</p></div>
+        <div id="recap-m0" class="lc-code recap-mini" style="top: 598px">buckets[<em>f</em>]</div>
+        <div id="recap-m1" class="lc-code recap-mini" style="top: 778px"><em>n</em> → 1</div>
+        <div id="recap-top" class="lc-code recap-top">top 2 → <em>[1, 2]</em></div>
+        <div id="recap-m2" class="lc-code recap-mini" style="top: 958px">buckets[<em>n</em>]</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('recap'), S = '#recap-stage', T = LC.topK;
+      LC.backdrop('#recap-ground', 'paper');
+      LC.screen(tl, '#recap-ground', { from: 'up' });
+      const row = LC.cells(S, { id: 'recap-nums', values: T.NUMS, y: 1100, size: 140, index: false });
+      LC.hide(['#recap-top', '#recap-seal', '#recap-title', ...row.all()]);
+
+      // One row per idea: chip and name slide in, then its small picture pops beside it.
+      ['#recap-m0', '#recap-m1', '#recap-m2'].forEach((p, k) => {
+        tl.fromTo(`#recap-r${k}`, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: 'expo.out' }, c.t(k));
+        LC.pop(tl, p, c.t(k) + 0.2);
+      });
+
+      // "O(n) time, O(n) space": title, the numbers row with the answer inked, then the seal.
+      LC.blurIn(tl, '#recap-title', c.t(3), { dur: 0.3 });
+      LC.pop(tl, row.all(), c.t(3) + 0.5, { stagger: 0.09 });
+      LC.ink(tl, row.cells.slice(0, 5), c.t(3) + 1.2, T.TEAL);
+      LC.pop(tl, '#recap-top', c.t(3) + 1.5);
+      LC.stamp(tl, '#recap-seal', c.end(3) - 0.25, { from: 16, to: 5 });
+      window.__timelines['recap'] = tl;
+    })();
+  </script>
+</template>

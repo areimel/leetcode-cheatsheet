@@ -1,0 +1,32 @@
+<!-- I · Find the Start: put the numbers in a set; a start is a number whose x − 1 is missing. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="start" data-width="1080" data-height="1920">
+    <div id="start-ground" class="lc-ground">
+      <div id="start-stage" class="lc-stage"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('start'), S = '#start-stage', A = LC.longestConsecutive;
+      LC.backdrop('#start-ground', 'dawn');
+      LC.screen(tl, '#start-ground', { from: 'left' });
+      const { nums, set, x } = A.setup(S, 'start', { set: true, tag: 3 });
+      const q = A.plaque(S, 'start-q', A.Q, { top: 1000 });
+      LC.hide([x, ...set.all()]);
+
+      // "Put every number in a set": the set row drops in under the array, one cell at a time.
+      const L0 = c.end(0) - c.t(0);
+      LC.pop(tl, set.all(), c.t(0) + 0.15, { stagger: Math.min(0.28, (L0 - 0.5) / 7) });
+
+      // "starts a run if x − 1 is missing": x lands on 1, the question, then the answer.
+      LC.pop(tl, x, c.t(1) + 0.1);
+      LC.pop(tl, q, c.t(1) + 0.5);
+      LC.swap(tl, q, '<em>0</em> in set? no → start', c.t(1) + 1.6);
+      LC.ink(tl, set.cells[3], c.t(1) + 1.7, { bg: LC.C.indigo, fg: LC.C.paper });
+      window.__timelines['start'] = tl;
+    })();
+  </script>
+</template>

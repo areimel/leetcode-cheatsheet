@@ -1,0 +1,47 @@
+<!-- Hook: brute force draws all six pairs and the answer is last; a map is promised. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #hook-seal { position: absolute; right: 96px; top: 118px; }
+    #hook-big { left: 600px; top: 990px; font-size: 84px; padding: 10px 34px 14px; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-ground" class="lc-ground">
+      <div id="hook-stage" class="lc-stage">
+        <div id="hook-seal" class="lc-seal">補</div>
+        <div id="hook-big" class="lc-stamp">O(n²)</div>
+        <div id="hook-q" class="lc-code ts-q"><em>target</em> = 9</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('hook'), S = '#hook-stage', T = LC.twoSum;
+      LC.backdrop('#hook-ground', 'paper');
+      T.css();
+      const { nums, seen } = T.setup(S, 'hook', { size: 190, x: 266, y: 560, seen: 3 });
+      LC.hide(['#hook-big', '#hook-q', seen.titleEl, ...seen.el]);
+
+      // "add up to nine": the target is named.
+      LC.pop(tl, '#hook-q', c.t(0) + 1.0);
+
+      // "all six pairs": six arcs, nearest pairs first; the last one is the answer.
+      const pairs = [[0, 1, 60], [0, 2, 130], [0, 3, 200], [1, 2, 60], [1, 3, 130], [2, 3, 60]];
+      pairs.forEach(([a, b, h], k) => {
+        const last = k === 5, t = c.t(1) + 0.1 + k * 0.6;
+        const arc = LC.arc(S, { id: 'hook-arc' + k, from: { x: nums.cx(a), y: 550 }, to: { x: nums.cx(b), y: 550 }, height: h, head: false, color: last ? LC.C.red : LC.C.ochre });
+        LC.arcDraw(tl, arc, t, { dur: 0.4 });
+        LC.swap(tl, '#hook-q', 'pairs: ' + (k + 1), t + 0.2);
+        if (last) LC.ink(tl, nums.cells.slice(2), t + 0.3, T.RED);
+      });
+
+      // "O(n²)", then "a map": the waste leaves, the empty map arrives.
+      LC.out(tl, '#hook-q', c.t(2) + 0.1);
+      LC.stamp(tl, '#hook-big', c.t(2) + 0.3);
+      LC.out(tl, ['#hook-big', ...[0, 1, 2, 3, 4, 5].map((k) => '#hook-arc' + k)], c.t(2) + 1.9);
+      LC.ink(tl, nums.cells.slice(2), c.t(2) + 1.9, T.PAPER);
+      LC.pop(tl, [seen.titleEl, ...seen.el], c.t(2) + 2.0);
+      window.__timelines['hook'] = tl;
+    })();
+  </script>
+</template>

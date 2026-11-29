@@ -1,0 +1,217 @@
+{
+	"total": 54.192,
+	"scenes": {
+		"hook": {
+			"start": 0,
+			"duration": 11.719,
+			"lines": [
+				{
+					"text": "Find two numbers that add up to 9.",
+					"start": 0.5,
+					"end": 3.028
+				},
+				{
+					"text": "Brute force tries all six pairs, and the answer comes last.",
+					"start": 3.478,
+					"end": 7.341
+				},
+				{
+					"text": "That costs O(n²). A map needs one pass.",
+					"start": 7.791,
+					"end": 11.019
+				}
+			]
+		},
+		"partner": {
+			"start": 11.719,
+			"duration": 8.769,
+			"lines": [
+				{
+					"text": "Each number has one partner: target minus itself.",
+					"start": 0.9,
+					"end": 4.411
+				},
+				{
+					"text": "For 2, that is 7. Ask a map, don't rescan.",
+					"start": 4.861,
+					"end": 8.169
+				}
+			]
+		},
+		"walk": {
+			"start": 20.487,
+			"duration": 13.534,
+			"lines": [
+				{
+					"text": "Walk once. Ask the map, then record.",
+					"start": 0.9,
+					"end": 3.592
+				},
+				{
+					"text": "11, 15 and 2 find nothing. Record each.",
+					"start": 4.042,
+					"end": 7.367
+				},
+				{
+					"text": "7 needs 2, and the map has it.",
+					"start": 7.917,
+					"end": 10.257
+				},
+				{
+					"text": "Return indices 2 and 3.",
+					"start": 10.707,
+					"end": 12.934
+				}
+			]
+		},
+		"trap": {
+			"start": 34.022,
+			"duration": 9.963,
+			"lines": [
+				{
+					"text": "Try 3, 5, 1 with target 6.",
+					"start": 0.9,
+					"end": 3.74
+				},
+				{
+					"text": "Store 3 first, and it pairs with itself.",
+					"start": 4.19,
+					"end": 6.978
+				},
+				{
+					"text": "Ask first, then store.",
+					"start": 7.528,
+					"end": 9.263
+				}
+			]
+		},
+		"recap": {
+			"start": 43.985,
+			"duration": 8.606,
+			"lines": [
+				{
+					"text": "Name the partner.",
+					"start": 0.9,
+					"end": 2.1
+				},
+				{
+					"text": "Walk once.",
+					"start": 2.55,
+					"end": 3.41
+				},
+				{
+					"text": "Ask, then store.",
+					"start": 3.76,
+					"end": 5.051
+				},
+				{
+					"text": "O(n) time, O(n) space.",
+					"start": 5.501,
+					"end": 7.906
+				}
+			]
+		}
+	},
+	"lines": [
+		{
+			"text": "Find two numbers that add up to 9.",
+			"start": 0.5,
+			"end": 3.028,
+			"scene": "hook"
+		},
+		{
+			"text": "Brute force tries all six pairs, and the answer comes last.",
+			"start": 3.478,
+			"end": 7.341,
+			"scene": "hook"
+		},
+		{
+			"text": "That costs O(n²). A map needs one pass.",
+			"start": 7.791,
+			"end": 11.019,
+			"scene": "hook"
+		},
+		{
+			"text": "Each number has one partner: target minus itself.",
+			"start": 12.619,
+			"end": 16.13,
+			"scene": "partner"
+		},
+		{
+			"text": "For 2, that is 7. Ask a map, don't rescan.",
+			"start": 16.58,
+			"end": 19.887,
+			"scene": "partner"
+		},
+		{
+			"text": "Walk once. Ask the map, then record.",
+			"start": 21.387,
+			"end": 24.079,
+			"scene": "walk"
+		},
+		{
+			"text": "11, 15 and 2 find nothing. Record each.",
+			"start": 24.529,
+			"end": 27.855,
+			"scene": "walk"
+		},
+		{
+			"text": "7 needs 2, and the map has it.",
+			"start": 28.405,
+			"end": 30.744,
+			"scene": "walk"
+		},
+		{
+			"text": "Return indices 2 and 3.",
+			"start": 31.194,
+			"end": 33.422,
+			"scene": "walk"
+		},
+		{
+			"text": "Try 3, 5, 1 with target 6.",
+			"start": 34.922,
+			"end": 37.762,
+			"scene": "trap"
+		},
+		{
+			"text": "Store 3 first, and it pairs with itself.",
+			"start": 38.212,
+			"end": 41,
+			"scene": "trap"
+		},
+		{
+			"text": "Ask first, then store.",
+			"start": 41.55,
+			"end": 43.285,
+			"scene": "trap"
+		},
+		{
+			"text": "Name the partner.",
+			"start": 44.885,
+			"end": 46.085,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Walk once.",
+			"start": 46.535,
+			"end": 47.396,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Ask, then store.",
+			"start": 47.746,
+			"end": 49.036,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "O(n) time, O(n) space.",
+			"start": 49.486,
+			"end": 51.892,
+			"scene": "recap",
+			"caption": false
+		}
+	]
+}

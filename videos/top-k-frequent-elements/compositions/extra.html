@@ -1,0 +1,43 @@
+<!-- III · One Extra Bucket: a count of n needs index n, so make n + 1 buckets. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #extra-slot { position: absolute; left: 585px; top: 790px; width: 170px; height: 170px; box-sizing: border-box; border: 6px dashed var(--lc-red); border-radius: 12px; }
+    #extra-q { left: 540px; top: 1040px; }
+  </style>
+  <div id="root" data-composition-id="extra" data-width="1080" data-height="1920">
+    <div id="extra-ground" class="lc-ground">
+      <div id="extra-stage" class="lc-stage">
+        <div id="extra-slot"></div>
+        <div id="extra-q" class="lc-code topk-q">buckets[<em>2</em>]</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('extra'), S = '#extra-stage', T = LC.topK;
+      LC.backdrop('#extra-ground', 'night');
+      LC.screen(tl, '#extra-ground', { from: 'right' });
+      const nums = LC.cells(S, { id: 'extra-nums', values: [4, 4], x: 290, y: 450, size: 170, label: 'nums' });
+      const two = LC.cells(S, { id: 'extra-two', values: ['', ''], x: 290, y: 790, size: 170, label: 'n = 2<br/>buckets' });
+      const three = LC.cells(S, { id: 'extra-three', values: ['', '', ''], x: 290, y: 790, size: 170, label: 'n + 1 = 3<br/>buckets' });
+      LC.hide(['#extra-slot', '#extra-q', ...nums.all(), ...two.all(), ...three.all()]);
+
+      // "n plus one, not n": the [4, 4] input, then only n = 2 buckets.
+      LC.pop(tl, nums.all(), c.t(0) + 0.2, { stagger: 0.06 });
+      LC.pop(tl, two.all(), c.t(0) + 1.0, { stagger: 0.06 });
+
+      // "two fours need bucket two": the slot that is missing, and the failing lookup.
+      LC.pop(tl, '#extra-slot', c.t(1) + 0.6);
+      LC.pop(tl, '#extra-q', c.t(1) + 1.2);
+      LC.strike(tl, '#extra-q', c.t(1) + 2.0);
+
+      // "add one more": index n now exists, and 4 goes in it.
+      LC.out(tl, ['#extra-q', '#extra-slot', ...two.all()], c.t(2));
+      LC.pop(tl, three.all(), c.t(2) + 0.25, { stagger: 0.06 });
+      LC.setCell(tl, three, 2, 4, c.t(2) + 0.9);
+      LC.ink(tl, three.cells[2], c.t(2) + 0.9, T.TEAL);
+      window.__timelines['extra'] = tl;
+    })();
+  </script>
+</template>

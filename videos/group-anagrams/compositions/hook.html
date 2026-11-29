@@ -1,0 +1,63 @@
+<!-- Hook: grouped words, brute force compares every pair (n squared), then a map with three ideas is promised. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #hook-seal { position: absolute; right: 96px; top: 118px; }
+    #hook-big { left: 0; right: 0; margin: 0 auto; width: fit-content; top: 960px; font-size: 96px; padding: 10px 34px 14px; }
+    #hook-chips { position: absolute; left: 0; right: 0; top: 700px; display: flex; gap: 40px; justify-content: center; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-ground" class="lc-ground">
+      <div id="hook-stage" class="lc-stage">
+        <div id="hook-seal" class="lc-seal">組</div>
+        <div id="hook-big" class="lc-stamp">O(n²)</div>
+        <div id="hook-chips">
+          <div class="lc-chip" style="--c: #d9776a">I</div>
+          <div class="lc-chip" style="--c: #6fb0a2">II</div>
+          <div class="lc-chip" style="--c: #d7a03a">III</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('hook'), S = '#hook-stage', G = LC.groupAnagrams;
+      LC.backdrop('#hook-ground', 'paper');
+      const row = G.row(S, 'hook-words');
+      const groups = G.map(S, 'hook-groups');
+      const pair = G.plaque(S, 'hook-pair', '<em>eat</em> vs <em>tea</em>', { top: 790, width: 600 });
+      const i = LC.tag(S, row, { id: 'hook-i', text: 'i', color: LC.C.indigo, at: 0 });
+      const j = LC.tag(S, row, { id: 'hook-j', text: 'j', color: LC.C.red, dir: 'down', at: 1 });
+      LC.hide([pair, i, j, '#hook-big', '#hook-chips .lc-chip', groups.titleEl, ...groups.el]);
+
+      // "Group the words": the six cells ink in the three answer groups, one hue each.
+      G.WORDS.forEach((w, k) => LC.ink(tl, row.cells[k], c.t(0) + 0.5 + k * 0.14, G.hue(k)));
+
+      // "compares every word with every other": i and j appear, j sweeps right and each cell it touches flashes ochre.
+      const L1 = c.end(1) - c.t(1);
+      row.cells.forEach((cell, k) => LC.ink(tl, cell, c.t(1), G.PAPER));
+      LC.pop(tl, [i, j, pair], c.t(1) + 0.1);
+      LC.ink(tl, row.cells[1], c.t(1) + 0.3, { bg: LC.C.ochre, fg: LC.C.ink });
+      LC.ink(tl, row.cells[1], c.t(1) + 0.7, G.PAPER);
+      [2, 3, 4, 5].forEach((k, n) => {
+        const t = c.t(1) + 0.3 + (n + 1) * (L1 - 0.9) / 4.4;
+        LC.hop(tl, j, row.tx(k), t, { height: -40 });
+        LC.swap(tl, pair, `<em>eat</em> vs <em>${G.WORDS[k]}</em>`, t + 0.3);
+        LC.ink(tl, row.cells[k], t + 0.3, { bg: LC.C.ochre, fg: LC.C.ink });
+        LC.ink(tl, row.cells[k], t + 0.7, G.PAPER);
+      });
+
+      // "O(n²)": the next sweep starts and the cost is pressed at the centre.
+      LC.hop(tl, i, row.tx(1), c.t(2) + 0.1);
+      LC.hop(tl, j, row.tx(2), c.t(2) + 0.1, { height: -40 });
+      LC.swap(tl, pair, '<em>tea</em> vs <em>tan</em>', c.t(2) + 0.4);
+      LC.stamp(tl, '#hook-big', c.t(2) + 0.5);
+
+      // "Three ideas make one pass enough": the waste leaves, the empty map and the three chips arrive.
+      LC.out(tl, [i, j, pair, '#hook-big'], c.t(3));
+      LC.pop(tl, [groups.titleEl, ...groups.el], c.t(3) + 0.15);
+      tl.fromTo('#hook-chips .lc-chip', { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.24, ease: 'power4.out', stagger: 0.28 }, c.t(3) + 0.8);
+      window.__timelines['hook'] = tl;
+    })();
+  </script>
+</template>

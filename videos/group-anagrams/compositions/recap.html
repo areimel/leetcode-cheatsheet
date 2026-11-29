@@ -1,0 +1,48 @@
+<!-- Recap: the three ideas in a column, then the cost and the finished row. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #recap-title { position: absolute; left: 108px; top: 300px; width: 640px; }
+    #recap-seal { position: absolute; left: 784px; top: 334px; width: 132px; height: 132px; font-size: 88px; }
+    .recap-row { position: absolute; left: 70px; display: flex; align-items: center; gap: 30px; }
+    .recap-row p { font: 500 56px/1 var(--lc-serif); letter-spacing: 0.02em; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="recap" data-width="1080" data-height="1920">
+    <div id="recap-ground" class="lc-ground">
+      <div id="recap-stage" class="lc-stage">
+        <h1 id="recap-title" class="lc-title">O(n·k) time<br />O(n·k) space</h1>
+        <div id="recap-seal" class="lc-seal">組</div>
+        <div id="recap-r0" class="recap-row" style="top: 590px"><div class="lc-chip" style="--c: #d9776a">I</div><p>Share a key</p></div>
+        <div id="recap-r1" class="recap-row" style="top: 770px"><div class="lc-chip" style="--c: #6fb0a2">II</div><p>Walk the words</p></div>
+        <div id="recap-r2" class="recap-row" style="top: 950px"><div class="lc-chip" style="--c: #d7a03a">III</div><p>Guard the key</p></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('recap'), S = '#recap-stage', G = LC.groupAnagrams;
+      LC.backdrop('#recap-ground', 'paper');
+      LC.screen(tl, '#recap-ground', { from: 'up' });
+      const m = [
+        G.plaque(S, 'recap-m0', '<em>a1 e1 t1</em>', { top: 596, left: 650, width: 360, height: 80, size: 40 }),
+        G.plaque(S, 'recap-m1', '<em>key</em> → words', { top: 776, left: 650, width: 360, height: 80, size: 40 }),
+        G.plaque(S, 'recap-m2', '<em>(1, 0, 0, …)</em>', { top: 956, left: 650, width: 360, height: 80, size: 40 }),
+      ];
+      const row = G.row(S, 'recap-words', { y: 1100, label: undefined });
+      LC.hide([...m, '#recap-seal', '#recap-title', ...row.all()]);
+
+      // One row per idea: chip and name slide in, then its small picture pops beside it.
+      m.forEach((p, k) => {
+        tl.fromTo(`#recap-r${k}`, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: 'expo.out' }, c.t(k));
+        LC.pop(tl, p, c.t(k) + 0.2);
+      });
+
+      // "Time and space": the cost, the grouped row, then the seal pressed on the sun.
+      LC.blurIn(tl, '#recap-title', c.t(3), { dur: 0.3 });
+      LC.pop(tl, row.all(), c.t(3) + 0.5, { stagger: 0.09 });
+      G.WORDS.forEach((w, k) => LC.ink(tl, row.cells[k], c.t(3) + 1.2, G.hue(k)));
+      LC.stamp(tl, '#recap-seal', c.end(3) - 0.25, { from: 16, to: 5 });
+      window.__timelines['recap'] = tl;
+    })();
+  </script>
+</template>

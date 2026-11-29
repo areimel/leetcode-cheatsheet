@@ -1,0 +1,57 @@
+<!-- II · Two Passes: left products into result, then right products multiplied in. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #walk-ans { left: 0; right: 0; margin: 0 auto; width: fit-content; top: 1040px; font-size: 72px; padding: 10px 34px 14px; }
+  </style>
+  <div id="root" data-composition-id="walk" data-width="1080" data-height="1920">
+    <div id="walk-ground" class="lc-ground"><div id="walk-stage" class="lc-stage"><div id="walk-ans" class="lc-stamp">[24, 12, 8, 6]</div></div></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('walk'), S = '#walk-stage', P = LC.productExceptSelf;
+      LC.backdrop('#walk-ground', 'dusk');
+      LC.screen(tl, '#walk-ground', { from: 'down' });
+      const { nums, result, i } = P.setup(S, 'walk', { tag: 0, result: [1, 1, 1, 1] });
+      const q = P.code(S, 'walk-q', 'prefix = <em>1</em>', 54, 1010, 640);
+      LC.hide([i, '#walk-ans', ...result.all()]);
+
+      // "Pass one": the result row appears, i starts on slot 0, prefix = 1.
+      LC.pop(tl, result.all(), c.t(0) + 0.8, { stagger: 0.08 });
+      LC.pop(tl, i, c.t(0) + 1.6);
+      LC.pop(tl, q, c.t(0) + 2.0);
+
+      // "One, one, two, six": at each stop the plaque shows the value BEFORE the write, the slot is
+      // written, then the plaque updates (prefix *= nums[i]): write first, then update.
+      const TE = P.TEAL, OC = P.OCHRE, t1 = c.t(1);
+      LC.ink(tl, result.cells[0], t1 + 0.1, TE);                       // prefix 1 -> slot 0 = 1 (nums[0] = 1: prefix stays 1)
+      [[1, 1, 2], [2, 2, 6], [3, 6, 24]].forEach(([k, pre, post], n) => {
+        const h = t1 + 0.3 + n * 0.72;                                  // hop start; lands at h + 0.42
+        LC.hop(tl, i, nums.tx(k), h);
+        if (k > 1) LC.setCell(tl, result, k, pre, h + 0.42);           // slot = prefix (value before update)
+        LC.ink(tl, result.cells[k], h + 0.42, TE);
+        LC.swap(tl, q, `prefix = <em>${post}</em>`, h + 0.67);          // then prefix *= nums[i]
+      });
+
+      // "Pass two": a fresh running product, the row goes back to paper.
+      LC.swap(tl, q, 'suffix = <em>1</em>', c.t(2) + 0.3);
+      LC.ink(tl, result.cells, c.t(2) + 0.6, P.PAPER);
+
+      // "Multiply each slot by it": at each stop result[i] *= suffix (suffix before update), then suffix *= nums[i].
+      const t3 = c.t(3);
+      LC.ink(tl, result.cells[3], t3 + 0.1, OC);                       // 6 x 1 = 6
+      LC.swap(tl, q, 'suffix = <em>4</em>', t3 + 0.35);
+      [[2, 8, 12], [1, 12, 24], [0, 24, 24]].forEach(([k, val, post], n) => {
+        const h = t3 + 0.4 + n * 0.72;
+        LC.hop(tl, i, nums.tx(k), h);
+        LC.setCell(tl, result, k, val, h + 0.42); LC.ink(tl, result.cells[k], h + 0.42, OC);
+        if (k > 0) LC.swap(tl, q, `suffix = <em>${post}</em>`, h + 0.67);
+      });
+
+      // "Out come 24, 12, 8, 6": the answer stamped.
+      LC.out(tl, [i, q], c.t(4));
+      LC.stamp(tl, '#walk-ans', c.t(4) + 0.5);
+      window.__timelines['walk'] = tl;
+    })();
+  </script>
+</template>

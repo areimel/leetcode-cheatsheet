@@ -2,13 +2,14 @@
 (function () {
   const hidden = { opacity: 0 };
 
+  // pop and stamp reset filter, so a piece that left with LC.out (blur) comes back sharp.
   /** Paper piece lands: quick scale-up with a small overshoot. */
   LC.pop = (tl, el, t, o = {}) =>
-    tl.fromTo(el, { ...hidden, scale: 0.55 }, { opacity: 1, scale: 1, duration: o.dur || 0.42, ease: 'back.out(1.7)', stagger: o.stagger || 0 }, t);
+    tl.fromTo(el, { ...hidden, scale: 0.55, filter: 'blur(0px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: o.dur || 0.42, ease: 'back.out(1.7)', stagger: o.stagger || 0 }, t);
 
   /** Seal or stamp pressed onto the paper: arrives large, lands hard. */
   LC.stamp = (tl, el, t, o = {}) =>
-    tl.fromTo(el, { ...hidden, scale: 1.7, rotation: o.from ?? -10 }, { opacity: 1, scale: 1, rotation: o.to ?? -4, duration: 0.24, ease: 'power4.out' }, t);
+    tl.fromTo(el, { ...hidden, scale: 1.7, rotation: o.from ?? -10, filter: 'blur(0px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', rotation: o.to ?? -4, duration: 0.24, ease: 'power4.out' }, t);
 
   /** Ink line drawn left to right (arrows, rules). The clip follows the element's own rotation. */
   LC.draw = (tl, el, t, o = {}) =>

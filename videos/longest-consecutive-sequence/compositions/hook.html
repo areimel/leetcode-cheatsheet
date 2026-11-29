@@ -1,0 +1,47 @@
+<!-- Hook: the run 1-2-3-4 hides in the array; counting from every number re-walks it, O(n²). -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #hook-seal { position: absolute; right: 96px; top: 118px; }
+    #hook-big { left: 650px; top: 960px; font-size: 96px; padding: 10px 34px 14px; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-ground" class="lc-ground">
+      <div id="hook-stage" class="lc-stage">
+        <div id="hook-seal" class="lc-seal">連</div>
+        <div id="hook-big" class="lc-stamp">O(n²)</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('hook'), S = '#hook-stage', A = LC.longestConsecutive;
+      LC.backdrop('#hook-ground', 'paper');
+      const { nums } = A.setup(S, 'hook', { y: 500 });
+      const q = A.plaque(S, 'hook-q', A.Q, { top: 1050 });
+      const from1 = LC.cells(S, { id: 'hook-from1', values: [1, 2, 3, 4], x: A.X, y: 770, size: A.SIZE, index: false, label: 'from 1' });
+      const from2 = LC.cells(S, { id: 'hook-from2', values: [2, 3, 4], x: A.X, y: 930, size: A.SIZE, index: false, label: 'from 2' });
+      from1.label.style.fontSize = from2.label.style.fontSize = '40px';
+      gsap.set(from1.cells, { backgroundColor: LC.C.teal });
+      gsap.set(from2.cells, { backgroundColor: LC.C.red, color: LC.C.paper });
+      LC.hide([...from1.all(), ...from2.all(), '#hook-big']);
+
+      // "longest run": 1, 2, 3, 4 light up in value order across the scattered row.
+      const L0 = A.len(c, 0);
+      A.RUN.forEach((k, n) => LC.ink(tl, nums.cells[k], c.t(0) + 0.3 + n * Math.min(0.4, L0 / 6), A.TEAL));
+
+      // "re-walks runs": counting from 1 walks 1-4; counting from 2 walks 2, 3, 4 again.
+      const L1 = A.len(c, 1);
+      LC.pop(tl, from1.all(), c.t(1) + 0.1, { stagger: 0.18 });
+      LC.pop(tl, from2.all(), c.t(1) + L1 * 0.55, { stagger: 0.18 });
+
+      // "n squared": the cost is pressed beside the repeated row.
+      LC.stamp(tl, '#hook-big', c.t(2) + 0.4);
+
+      // "One check": the waste leaves, the question that removes it appears.
+      LC.out(tl, ['#hook-big', ...from1.all(), ...from2.all(), from1.label, from2.label], c.t(3));
+      LC.pop(tl, q, c.t(3) + 0.3);
+      window.__timelines['hook'] = tl;
+    })();
+  </script>
+</template>

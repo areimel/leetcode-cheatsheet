@@ -1,0 +1,121 @@
+{
+	"slug": "group-anagrams",
+	"title": "Group Anagrams",
+	"seal": "組",
+	"poster": 36.3,
+	"scenes": [
+		{
+			"id": "hook",
+			"lead": 0.5,
+			"lines": [
+				{
+					"text": "Group the words made from the same letters.",
+					"after": 0.1
+				},
+				{
+					"text": "Brute force compares every word with every other.",
+					"after": 0.1
+				},
+				{
+					"text": "That is O(n²) comparisons, mostly wasted.",
+					"say": "That is n squared comparisons, mostly wasted.",
+					"after": 0.2
+				},
+				{
+					"text": "One shared key groups them in one pass."
+				}
+			]
+		},
+		{
+			"id": "key",
+			"card": {
+				"numeral": "I",
+				"title": "One Shared Key",
+				"sub": "group anagrams, idea one",
+				"color": "#d9776a"
+			},
+			"lines": [
+				{
+					"text": "One: anagrams should share a single key.",
+					"after": 0.2
+				},
+				{
+					"text": "Sorted letters work. Counts skip the sort.",
+					"after": 0.3
+				}
+			],
+			"tail": 0.5
+		},
+		{
+			"id": "walk",
+			"card": {
+				"numeral": "II",
+				"title": "Walk the Words",
+				"sub": "group anagrams, idea two",
+				"color": "#6fb0a2"
+			},
+			"lines": [
+				{
+					"text": "Two: eat counts as a1 e1 t1. New group.",
+					"say": "Two: eat counts as a one, e one, t one. New group.",
+					"after": 0.2
+				},
+				{
+					"text": "Tea has the same key, so it joins.",
+					"after": 0.2
+				},
+				{
+					"text": "Tan gets a new key, a new group.",
+					"after": 0.2
+				},
+				{
+					"text": "Ate and nat join; bat opens a third.",
+					"after": 0.4
+				}
+			],
+			"tail": 0.5
+		},
+		{
+			"id": "trap",
+			"card": {
+				"numeral": "III",
+				"title": "Safe Keys",
+				"sub": "group anagrams, idea three",
+				"color": "#d7a03a"
+			},
+			"lines": [
+				{
+					"text": "Three: a Python list cannot be a key.",
+					"after": 0.2
+				},
+				{
+					"text": "Join counts without commas and they collide.",
+					"after": 0.5
+				}
+			],
+			"tail": 0.5
+		},
+		{
+			"id": "recap",
+			"lines": [
+				{
+					"text": "Share a key.",
+					"caption": false
+				},
+				{
+					"text": "Walk the words.",
+					"caption": false
+				},
+				{
+					"text": "Guard the key.",
+					"after": 0.1,
+					"caption": false
+				},
+				{
+					"text": "Time and space: n times k.",
+					"caption": false
+				}
+			]
+		}
+	]
+}

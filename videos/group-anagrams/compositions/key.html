@@ -1,0 +1,38 @@
+<!-- I · One Shared Key: anagrams share a key, sorted letters or counts. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #key-note { position: absolute; left: 480px; top: 1030px; width: 520px; font: 500 36px/1.2 var(--lc-serif); color: var(--lc-ink); }
+  </style>
+  <div id="root" data-composition-id="key" data-width="1080" data-height="1920">
+    <div id="key-ground" class="lc-ground">
+      <div id="key-stage" class="lc-stage"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('key'), S = '#key-stage', G = LC.groupAnagrams;
+      LC.backdrop('#key-ground', 'dawn');
+      LC.screen(tl, '#key-ground', { from: 'left' });
+      const row = G.row(S, 'key-words');
+      const same = G.plaque(S, 'key-same', '<em>same letters</em> = same key', { top: 730, width: 860, size: 48 });
+      const lSorted = G.label(S, 'key-lsorted', 'sorted letters', 72, 880);
+      const sorted = G.plaque(S, 'key-sorted', 'eat → <em>aet</em>', { top: 940, left: 72, width: 360 });
+      const lCounts = G.label(S, 'key-lcounts', 'letter counts', 480, 880);
+      const counts = G.plaque(S, 'key-counts', 'eat → <em>a1 e1 t1</em>', { top: 940, left: 480, width: 520 });
+      const note = LC.el('div', '', LC.$(S), 'the other 23 letters count 0.<br/>The code uses this key.');
+      note.id = 'key-note';
+      LC.hide([same, lSorted, sorted, lCounts, counts, note]);
+
+      // "anagrams should share a single key": the three anagrams of eat ink teal, the rule pops.
+      [0, 1, 3].forEach((k, n) => LC.ink(tl, row.cells[k], c.t(0) + 0.5 + n * 0.14, G.HUES[0]));
+      LC.pop(tl, same, c.t(0) + 1.2);
+
+      // "Sorted letters work. Counts skip the sort.": the two keys for eat, side by side.
+      LC.pop(tl, [lSorted, sorted], c.t(1) + 0.1);
+      LC.pop(tl, [lCounts, counts], c.t(1) + 1.5);
+      LC.blurIn(tl, note, c.t(1) + 2.0);
+      window.__timelines['key'] = tl;
+    })();
+  </script>
+</template>

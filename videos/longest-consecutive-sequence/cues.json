@@ -1,0 +1,217 @@
+{
+	"total": 54.654,
+	"scenes": {
+		"hook": {
+			"start": 0,
+			"duration": 12.31,
+			"lines": [
+				{
+					"text": "Find the longest run of consecutive numbers.",
+					"start": 0.5,
+					"end": 3.437
+				},
+				{
+					"text": "Counting from every number re-walks runs.",
+					"start": 4.087,
+					"end": 6.766
+				},
+				{
+					"text": "That drifts to O(n²).",
+					"start": 7.316,
+					"end": 8.942
+				},
+				{
+					"text": "One check removes the waste.",
+					"start": 9.592,
+					"end": 11.61
+				}
+			]
+		},
+		"start": {
+			"start": 12.31,
+			"duration": 8.031,
+			"lines": [
+				{
+					"text": "Put every number in a set.",
+					"start": 0.9,
+					"end": 2.795
+				},
+				{
+					"text": "Start a run only if x − 1 is missing.",
+					"start": 3.545,
+					"end": 6.731
+				}
+			]
+		},
+		"walk": {
+			"start": 20.341,
+			"duration": 16.327,
+			"lines": [
+				{
+					"text": "100 starts: no 99. A run of one.",
+					"start": 0.9,
+					"end": 4.48
+				},
+				{
+					"text": "4 has a 3, skip. 200 starts.",
+					"start": 5.23,
+					"end": 8.041
+				},
+				{
+					"text": "1 starts. Walk 2, 3, 4. Stop at 5.",
+					"start": 8.791,
+					"end": 12.016
+				},
+				{
+					"text": "Best is 4. Skip 3 and 2.",
+					"start": 12.866,
+					"end": 15.027
+				}
+			]
+		},
+		"watch": {
+			"start": 36.668,
+			"duration": 8.159,
+			"lines": [
+				{
+					"text": "Skip the check, and 2 re-walks 3 and 4.",
+					"start": 0.9,
+					"end": 3.614
+				},
+				{
+					"text": "On 1 to n, that is O(n²).",
+					"start": 4.464,
+					"end": 6.759
+				}
+			]
+		},
+		"recap": {
+			"start": 44.827,
+			"duration": 8.227,
+			"lines": [
+				{
+					"text": "Find the start.",
+					"start": 0.9,
+					"end": 1.949
+				},
+				{
+					"text": "Walk the run.",
+					"start": 2.299,
+					"end": 3.265
+				},
+				{
+					"text": "Keep the check.",
+					"start": 3.615,
+					"end": 4.572
+				},
+				{
+					"text": "O(n) time, O(n) space.",
+					"start": 5.122,
+					"end": 7.527
+				}
+			]
+		}
+	},
+	"lines": [
+		{
+			"text": "Find the longest run of consecutive numbers.",
+			"start": 0.5,
+			"end": 3.437,
+			"scene": "hook"
+		},
+		{
+			"text": "Counting from every number re-walks runs.",
+			"start": 4.087,
+			"end": 6.766,
+			"scene": "hook"
+		},
+		{
+			"text": "That drifts to O(n²).",
+			"start": 7.316,
+			"end": 8.942,
+			"scene": "hook"
+		},
+		{
+			"text": "One check removes the waste.",
+			"start": 9.592,
+			"end": 11.61,
+			"scene": "hook"
+		},
+		{
+			"text": "Put every number in a set.",
+			"start": 13.21,
+			"end": 15.105,
+			"scene": "start"
+		},
+		{
+			"text": "Start a run only if x − 1 is missing.",
+			"start": 15.855,
+			"end": 19.041,
+			"scene": "start"
+		},
+		{
+			"text": "100 starts: no 99. A run of one.",
+			"start": 21.241,
+			"end": 24.821,
+			"scene": "walk"
+		},
+		{
+			"text": "4 has a 3, skip. 200 starts.",
+			"start": 25.571,
+			"end": 28.382,
+			"scene": "walk"
+		},
+		{
+			"text": "1 starts. Walk 2, 3, 4. Stop at 5.",
+			"start": 29.132,
+			"end": 32.357,
+			"scene": "walk"
+		},
+		{
+			"text": "Best is 4. Skip 3 and 2.",
+			"start": 33.207,
+			"end": 35.368,
+			"scene": "walk"
+		},
+		{
+			"text": "Skip the check, and 2 re-walks 3 and 4.",
+			"start": 37.568,
+			"end": 40.282,
+			"scene": "watch"
+		},
+		{
+			"text": "On 1 to n, that is O(n²).",
+			"start": 41.132,
+			"end": 43.427,
+			"scene": "watch"
+		},
+		{
+			"text": "Find the start.",
+			"start": 45.727,
+			"end": 46.776,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Walk the run.",
+			"start": 47.126,
+			"end": 48.092,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Keep the check.",
+			"start": 48.442,
+			"end": 49.399,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "O(n) time, O(n) space.",
+			"start": 49.949,
+			"end": 52.354,
+			"scene": "recap",
+			"caption": false
+		}
+	]
+}

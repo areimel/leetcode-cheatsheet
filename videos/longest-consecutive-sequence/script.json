@@ -1,0 +1,125 @@
+{
+	"slug": "longest-consecutive-sequence",
+	"title": "Longest Consecutive Sequence",
+	"seal": "連",
+	"poster": 32,
+	"scenes": [
+		{
+			"id": "hook",
+			"lead": 0.5,
+			"lines": [
+				{
+					"text": "Find the longest run of consecutive numbers.",
+					"after": 0.3
+				},
+				{
+					"text": "Counting from every number re-walks runs.",
+					"after": 0.2
+				},
+				{
+					"text": "That drifts to O(n²).",
+					"say": "That drifts to n squared.",
+					"after": 0.3
+				},
+				{
+					"text": "One check removes the waste."
+				}
+			]
+		},
+		{
+			"id": "start",
+			"card": {
+				"numeral": "I",
+				"title": "Find the Start",
+				"sub": "longest consecutive sequence, idea one",
+				"color": "#d9776a"
+			},
+			"lines": [
+				{
+					"text": "Put every number in a set.",
+					"after": 0.4
+				},
+				{
+					"text": "Start a run only if x − 1 is missing.",
+					"say": "Start a run only if x minus one is missing.",
+					"after": 0.6
+				}
+			]
+		},
+		{
+			"id": "walk",
+			"card": {
+				"numeral": "II",
+				"title": "Walk the Runs",
+				"sub": "longest consecutive sequence, idea two",
+				"color": "#6fb0a2"
+			},
+			"lines": [
+				{
+					"text": "100 starts: no 99. A run of one.",
+					"say": "One hundred starts: no ninety-nine. A run of one.",
+					"after": 0.4
+				},
+				{
+					"text": "4 has a 3, skip. 200 starts.",
+					"say": "Four has a three, skip. Two hundred starts.",
+					"after": 0.4
+				},
+				{
+					"text": "1 starts. Walk 2, 3, 4. Stop at 5.",
+					"say": "One starts. Walk two, three, four. Stop at five.",
+					"after": 0.5
+				},
+				{
+					"text": "Best is 4. Skip 3 and 2.",
+					"say": "Best is four. Skip three and two.",
+					"after": 0.6
+				}
+			]
+		},
+		{
+			"id": "watch",
+			"card": {
+				"numeral": "III",
+				"title": "Keep the Check",
+				"sub": "longest consecutive sequence, idea three",
+				"color": "#d7a03a"
+			},
+			"lines": [
+				{
+					"text": "Skip the check, and 2 re-walks 3 and 4.",
+					"say": "Skip the check, and two re-walks three and four.",
+					"after": 0.5
+				},
+				{
+					"text": "On 1 to n, that is O(n²).",
+					"say": "On one to n, that is n squared.",
+					"after": 0.7
+				}
+			]
+		},
+		{
+			"id": "recap",
+			"lines": [
+				{
+					"text": "Find the start.",
+					"caption": false
+				},
+				{
+					"text": "Walk the run.",
+					"caption": false
+				},
+				{
+					"text": "Keep the check.",
+					"after": 0.2,
+					"caption": false
+				},
+				{
+					"text": "O(n) time, O(n) space.",
+					"say": "O of n time, O of n space.",
+					"caption": false
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,38 @@
+<!-- III · Write, Then Update: swapping the two lines makes slot 1 count nums[1] itself. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="order" data-width="1080" data-height="1920">
+    <div id="order-ground" class="lc-ground"><div id="order-stage" class="lc-stage"></div></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('order'), S = '#order-stage', P = LC.productExceptSelf;
+      LC.backdrop('#order-ground', 'night');
+      LC.screen(tl, '#order-ground', { from: 'right' });
+      const { nums, result, i } = P.setup(S, 'order', { tag: 1, result: [1], resultX: P.X + P.SIZE, resultLabel: 'result[1]' });
+      const pre = P.code(S, 'order-pre', 'prefix = <em>1</em>', 660, 810, 370);
+      const wrong = P.code(S, 'order-wrong', '<span>prefix *= nums[i]\nresult[i] = prefix</span>', 54, 1010, 470);
+      const right = P.code(S, 'order-right', '<span><em>result[i] = prefix</em>\nprefix *= nums[i]</span>', 556, 1010, 470);
+      for (const e of [wrong, right]) { e.style.height = '140px'; e.style.fontSize = '34px'; e.style.whiteSpace = 'pre'; }
+      pre.style.fontSize = '40px';
+      LC.hide([i, ...result.all()]);
+
+      // "Swap the two lines": prefix grows first, then the slot copies it, so it includes nums[1].
+      LC.pop(tl, [i, ...result.all()], c.t(0) + 0.2);
+      LC.pop(tl, pre, c.t(0) + 0.6);
+      LC.pop(tl, wrong, c.t(0) + 1.0);
+      LC.swap(tl, pre, 'prefix = <em>2</em>', c.t(0) + 1.8);
+      LC.setCell(tl, result, 0, 2, c.t(0) + 2.3); LC.ink(tl, result.cells[0], c.t(0) + 2.3, P.RED);
+      LC.strike(tl, wrong, c.t(0) + 2.7);
+
+      // "Write the slot first, then update": the right order beside it gives 1, then prefix becomes 2.
+      LC.swap(tl, pre, 'prefix = <em>1</em>', c.t(1) + 0.2);
+      LC.pop(tl, right, c.t(1) + 0.4);
+      LC.setCell(tl, result, 0, 1, c.t(1) + 1.2); LC.ink(tl, result.cells[0], c.t(1) + 1.2, P.TEAL);
+      LC.swap(tl, pre, 'prefix = <em>2</em>', c.t(1) + 2.2);
+      window.__timelines['order'] = tl;
+    })();
+  </script>
+</template>

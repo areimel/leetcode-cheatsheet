@@ -1,0 +1,48 @@
+<!-- Recap: the three ideas, then time and space. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #recap-title { position: absolute; left: 108px; top: 300px; width: 640px; }
+    #recap-seal { position: absolute; left: 784px; top: 334px; width: 132px; height: 132px; font-size: 88px; }
+    .recap-row { position: absolute; left: 70px; display: flex; align-items: center; gap: 30px; }
+    .recap-row p { font: 500 56px/1 var(--lc-serif); letter-spacing: 0.02em; white-space: nowrap; }
+    .recap-mini { left: 660px; font-size: 40px; padding: 12px 24px 14px; }
+    #recap-cx { left: 0; right: 0; margin: 0 auto; width: fit-content; top: 1110px; font-size: 52px; }
+  </style>
+  <div id="root" data-composition-id="recap" data-width="1080" data-height="1920">
+    <div id="recap-ground" class="lc-ground">
+      <div id="recap-stage" class="lc-stage">
+        <h1 id="recap-title" class="lc-title">Two Sum</h1>
+        <div id="recap-seal" class="lc-seal">補</div>
+        <div id="recap-r0" class="recap-row" style="top: 590px"><div class="lc-chip" style="--c: #d9776a">I</div><p>Name the partner</p></div>
+        <div id="recap-r1" class="recap-row" style="top: 770px"><div class="lc-chip" style="--c: #6fb0a2">II</div><p>Walk once</p></div>
+        <div id="recap-r2" class="recap-row" style="top: 950px"><div class="lc-chip" style="--c: #d7a03a">III</div><p>Ask, then store</p></div>
+        <div id="recap-m0" class="lc-code recap-mini" style="top: 600px"><em>9 − num</em></div>
+        <div id="recap-m2" class="lc-code recap-mini" style="top: 960px"><em>ask</em> → store</div>
+        <div id="recap-cx" class="lc-code"><em>O(n)</em> time · <em>O(n)</em> space</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('recap'), S = '#recap-stage';
+      LC.backdrop('#recap-ground', 'paper');
+      LC.screen(tl, '#recap-ground', { from: 'up' });
+      const row = LC.cells(S, { id: 'recap-nums', values: LC.twoSum.NUMS, x: 660, y: 770, size: 90, index: false });
+      LC.hide(['#recap-seal', '#recap-title', '#recap-cx', ...row.all()]);
+
+      // One row per idea: chip and name slide in, then its small picture pops beside it.
+      [['#recap-m0'], row.all(), ['#recap-m2']].forEach((p, k) => {
+        tl.fromTo(`#recap-r${k}`, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: 'expo.out' }, c.t(k));
+        LC.pop(tl, p, c.t(k) + 0.2, { stagger: 0.08 });
+      });
+      LC.ink(tl, row.cells.slice(2), c.t(1) + 0.9, LC.twoSum.OCHRE);
+
+      // "O(n) time, O(n) space": title, the cost, then the seal pressed on the sun.
+      LC.blurIn(tl, '#recap-title', c.t(3), { dur: 0.3 });
+      LC.pop(tl, '#recap-cx', c.t(3) + 0.4);
+      LC.stamp(tl, '#recap-seal', c.end(3) - 0.25, { from: 16, to: 5 });
+      window.__timelines['recap'] = tl;
+    })();
+  </script>
+</template>
