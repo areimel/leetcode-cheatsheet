@@ -1,0 +1,73 @@
+<!-- Recap: the three moves named with a small picture each, then the one line to remember. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #recap-title { position: absolute; left: 108px; top: 300px; width: 720px; font-size: 76px; white-space: nowrap; }
+    #recap-seal { position: absolute; left: 850px; top: 334px; width: 120px; height: 120px; font-size: 80px; }
+    .recap-row { position: absolute; left: 108px; display: flex; align-items: center; gap: 30px; }
+    .recap-row p { font: 500 60px/1 var(--lc-serif); letter-spacing: 0.02em; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="recap" data-width="1080" data-height="1920">
+    <div id="recap-ground" class="lc-ground">
+      <div id="recap-stage" class="lc-stage">
+        <h1 id="recap-title" class="lc-title">Each step discards<br />what can't win</h1>
+        <div id="recap-seal" class="lc-seal">両</div>
+        <div id="recap-r0" class="recap-row" style="top: 590px"><div class="lc-chip" style="--c: #d9776a">I</div><p>Both ends</p></div>
+        <div id="recap-r1" class="recap-row" style="top: 770px"><div class="lc-chip" style="--c: #6fb0a2">II</div><p>The move rule</p></div>
+        <div id="recap-r2" class="recap-row" style="top: 950px"><div class="lc-chip" style="--c: #d7a03a">III</div><p>Until they meet</p></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('recap');
+      LC.backdrop('#recap-ground', 'paper');
+      LC.screen(tl, '#recap-ground', { from: 'left' });
+      // Local to this film (kit need): bar-chart walls, a water rectangle and a swappable area plaque.
+      const H = [1, 8, 6, 2, 5, 4, 8, 3, 7];
+      function walls(S, id, B = 860, U = 36) {
+        const host = LC.$(S), W = { B, U, bars: [], vals: [], cx: (i) => 160 + i * 95 };
+        H.forEach((h, i) => {
+          const x = 110 + i * 95 + 'px';
+          const b = LC.el('div', 'lc-cell', host, '', { left: x, top: B - h * U + 'px', width: '100px', height: h * U + 'px', borderRadius: '6px 6px 0 0' });
+          b.id = `${id}-w${i}`; W.bars.push(b);
+          W.vals.push(LC.el('div', '', host, h, { position: 'absolute', left: x, width: '100px', textAlign: 'center', top: B + 12 + 'px', font: '600 40px/1 var(--lc-serif)', color: 'var(--lc-ink)' }));
+        });
+        W.L = { y: B - 304, size: 0, tx: (i) => W.cx(i) - 70 };   // row-like objects for LC.tag
+        W.R = { y: B + 50, size: 0, tx: (i) => W.cx(i) - 70 };
+        W.water = LC.el('div', '', host, '', { position: 'absolute', left: '0px', top: B - U + 'px', width: '95px', height: U + 'px', background: LC.C.teal, transformOrigin: '0% 100%' });
+        const g = (l, r) => ({ x: W.cx(l), scaleX: r - l, scaleY: Math.min(H[l], H[r]) });
+        gsap.set(W.water, { ...g(0, 8), autoAlpha: 0 });
+        W.placeWater = (l, r) => gsap.set(W.water, { ...g(l, r), autoAlpha: 0.6 });
+        W.showWater = (tl, l, r, t) => tl.fromTo(W.water, { ...g(l, r), scaleY: 0.01, autoAlpha: 0 }, { ...g(l, r), autoAlpha: 0.6, duration: 0.4, ease: 'power2.out' }, t);
+        W.moveWater = (tl, l, r, t, d = 0.35) => tl.to(W.water, { ...g(l, r), duration: d, ease: 'power2.inOut' }, t);
+        return W;
+      }
+      function plaque(S, id, html, o = {}) {
+        const w = LC.el('div', '', LC.$(S), '', { position: 'absolute', left: '0px', top: (o.top || 1060) + 'px', width: '1080px', display: 'flex', justifyContent: 'center' });
+        w.id = id; LC.el('div', 'lc-code', w, html, { position: 'static', ...o.style });
+        gsap.set(w, { opacity: 0 }); return w;
+      }
+      // A small row of five heights beside each name, marked to match its move.
+      const mini = (id, y) => LC.cells('#recap-stage', { id, values: [3, 8, 5, 4, 7], y, x: 700, size: 62, index: false });
+      const m = [mini('recap-m0', 605), mini('recap-m1', 785), mini('recap-m2', 965)];
+      gsap.set([m[0].cells[0], m[0].cells[4]], { backgroundColor: LC.C.coral });
+      gsap.set(m[1].cells[0], { backgroundColor: LC.C.red });
+      gsap.set(m[2].cells[2], { backgroundColor: LC.C.ochre });
+      LC.strike(tl, m[1].cells[0], c.t(1) + 0.3, { angle: -30 });
+      tl.to(m[1].cells[0], { opacity: 0.35, duration: 0.3 }, c.t(1) + 0.7);
+      m.forEach((r, i) => {
+        tl.fromTo(`#recap-r${i}`, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: 'expo.out' }, c.t(i));
+        LC.pop(tl, r.all(), c.t(i) + 0.12, { stagger: 0.04 });
+      });
+
+      // "Each step discards what can't win": the line lands over the full row of walls, the seal is pressed.
+      const W = walls('#recap-stage', 'recap', 1330, 24);
+      gsap.set([W.bars[1], W.bars[8]], { backgroundColor: LC.C.ochre });
+      LC.blurIn(tl, '#recap-title', c.t(3), { dur: 0.3 });
+      LC.pop(tl, [...W.bars, ...W.vals], c.t(3) + 0.5, { stagger: 0.07 });
+      LC.stamp(tl, '#recap-seal', c.end(3) - 0.25, { from: 16, to: 5 });
+      window.__timelines['recap'] = tl;
+    })();
+  </script>
+</template>

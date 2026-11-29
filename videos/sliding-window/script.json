@@ -1,0 +1,115 @@
+{
+	"slug": "sliding-window",
+	"title": "Sliding Window",
+	"seal": "窓",
+	"poster": 30,
+	"scenes": [
+		{
+			"id": "hook",
+			"lead": 0.5,
+			"lines": [
+				{
+					"text": "Find the longest substring with no repeated letter.",
+					"after": 0.2
+				},
+				{
+					"text": "The slow way restarts at every letter.",
+					"after": 1.0
+				},
+				{
+					"text": "Most of that work was already done.",
+					"after": 0.3
+				},
+				{
+					"text": "A window slides instead, in three steps."
+				}
+			]
+		},
+		{
+			"id": "grow",
+			"card": {
+				"numeral": "I",
+				"title": "Grow the Right",
+				"sub": "sliding window, step one",
+				"color": "#d9776a"
+			},
+			"lines": [
+				{
+					"text": "One: grow. Move the right edge one letter.",
+					"after": 0.3
+				},
+				{
+					"text": "A, B, C: three letters, all different.",
+					"after": 0.7,
+					"say": "Ay, bee, see: three letters, all different."
+				}
+			]
+		},
+		{
+			"id": "shrink",
+			"card": {
+				"numeral": "II",
+				"title": "Shrink the Left",
+				"sub": "sliding window, step two",
+				"color": "#6fb0a2"
+			},
+			"lines": [
+				{
+					"text": "Two: the next A breaks the rule.",
+					"after": 0.3,
+					"say": "Two: the next ay breaks the rule."
+				},
+				{
+					"text": "Shrink from the left until it holds again.",
+					"after": 0.8
+				}
+			]
+		},
+		{
+			"id": "record",
+			"card": {
+				"numeral": "III",
+				"title": "Record the Best",
+				"sub": "sliding window, step three",
+				"color": "#d7a03a"
+			},
+			"lines": [
+				{
+					"text": "Three: record the length once the rule holds.",
+					"after": 0.2
+				},
+				{
+					"text": "Right minus left plus one: three.",
+					"say": "Right minus left, plus one: three.",
+					"after": 0.3
+				},
+				{
+					"text": "The window slides on, and never beats three.",
+					"after": 1.4
+				}
+			]
+		},
+		{
+			"id": "recap",
+			"lines": [
+				{
+					"text": "Grow the right.",
+					"caption": false
+				},
+				{
+					"text": "Shrink the left.",
+					"caption": false
+				},
+				{
+					"text": "Record the best.",
+					"after": 0.2,
+					"caption": false
+				},
+				{
+					"text": "Each letter enters once and leaves at most once.",
+					"caption": false
+				}
+			]
+		}
+	]
+}

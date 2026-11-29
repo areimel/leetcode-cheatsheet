@@ -1,0 +1,8 @@
+# Two Pointers: review
+
+- **Calls made:** storyline A; seal 両; voice Kokoro `bm_george`. The nine walls are drawn as real bars (height proportional to value, shared baseline, value printed under each bar) instead of numbered cells, with a flat teal "water" rectangle from the left wall to the right wall at the shorter wall's height (scale transforms only, origin bottom-left). Area plaque sits at y 1060 (spec said 1040) so it clears the right tag. Bars have no "height" row label or index numbers: the printed value and the tags carry the position. `best 49` uses a dark teal (#1f6f66) so the cream text stays readable. Rule scene pulses the `= 49` plaque twice to fill a 3.4 s still.
+- **Story unchanged:** no `script.json` edits; `poster` stays 33 s (inside rule line 3, `= 49` on screen). Film is 57.9 s (under 58).
+- **Measured:** `check` 0 errors; remaining warnings are `outside_safe_zone` (kept on purpose, plays on the docs site). Worked example checked line by line: 8, 49, 18, 40 (tie, right moves), 16, 15, 4, 6, then meet.
+- **Looked at:** beats sheet, seams, and frames at 10.3, 21.7, 34, 44.4, 46.4, 47.6, 48.9, 57.8 s. Not heard or watched at full speed; the phone sheet was listed but not opened.
+- **Kit need:** `walls()` (bars on a baseline + water rectangle + row-like objects for `LC.tag`) and `plaque()` (cross-fading code plaques) are copied into 5 scenes; they belong in `_kit` as a bar-chart row (`LC.bars`) and a plaque helper.
+- **Weakest shot:** the last meet beat: six hops in about 2.3 s with one plaque swap each is fast; faded coral bars read pinkish. The hook's frame 0 bars sit small against the tall frame.

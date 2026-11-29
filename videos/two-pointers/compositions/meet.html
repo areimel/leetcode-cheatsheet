@@ -1,0 +1,90 @@
+<!-- III · Until They Meet: keep the best, move the shorter wall each time, stop when the pointers meet. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #meet-best { position: absolute; left: 700px; top: 440px; }
+    #meet-best .lc-code { position: static; background: #1f6f66; }
+    #meet-49 { left: 850px; top: 452px; }
+  </style>
+  <div id="root" data-composition-id="meet" data-width="1080" data-height="1920">
+    <div id="meet-ground" class="lc-ground">
+      <div id="meet-stage" class="lc-stage">
+        <div id="meet-best"><div class="lc-code">best 49</div></div>
+        <div id="meet-49" class="lc-stamp">49</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('meet');
+      LC.backdrop('#meet-ground', 'dawn');
+      LC.screen(tl, '#meet-ground', { from: 'down' });
+      // Local to this film (kit need): bar-chart walls, a water rectangle and a swappable area plaque.
+      const H = [1, 8, 6, 2, 5, 4, 8, 3, 7];
+      function walls(S, id, B = 860, U = 36) {
+        const host = LC.$(S), W = { B, U, bars: [], vals: [], cx: (i) => 160 + i * 95 };
+        H.forEach((h, i) => {
+          const x = 110 + i * 95 + 'px';
+          const b = LC.el('div', 'lc-cell', host, '', { left: x, top: B - h * U + 'px', width: '100px', height: h * U + 'px', borderRadius: '6px 6px 0 0' });
+          b.id = `${id}-w${i}`; W.bars.push(b);
+          W.vals.push(LC.el('div', '', host, h, { position: 'absolute', left: x, width: '100px', textAlign: 'center', top: B + 12 + 'px', font: '600 40px/1 var(--lc-serif)', color: 'var(--lc-ink)' }));
+        });
+        W.L = { y: B - 304, size: 0, tx: (i) => W.cx(i) - 70 };   // row-like objects for LC.tag
+        W.R = { y: B + 50, size: 0, tx: (i) => W.cx(i) - 70 };
+        W.water = LC.el('div', '', host, '', { position: 'absolute', left: '0px', top: B - U + 'px', width: '95px', height: U + 'px', background: LC.C.teal, transformOrigin: '0% 100%' });
+        const g = (l, r) => ({ x: W.cx(l), scaleX: r - l, scaleY: Math.min(H[l], H[r]) });
+        gsap.set(W.water, { ...g(0, 8), autoAlpha: 0 });
+        W.placeWater = (l, r) => gsap.set(W.water, { ...g(l, r), autoAlpha: 0.6 });
+        W.showWater = (tl, l, r, t) => tl.fromTo(W.water, { ...g(l, r), scaleY: 0.01, autoAlpha: 0 }, { ...g(l, r), autoAlpha: 0.6, duration: 0.4, ease: 'power2.out' }, t);
+        W.moveWater = (tl, l, r, t, d = 0.35) => tl.to(W.water, { ...g(l, r), duration: d, ease: 'power2.inOut' }, t);
+        return W;
+      }
+      function plaque(S, id, html, o = {}) {
+        const w = LC.el('div', '', LC.$(S), '', { position: 'absolute', left: '0px', top: (o.top || 1060) + 'px', width: '1080px', display: 'flex', justifyContent: 'center' });
+        w.id = id; LC.el('div', 'lc-code', w, html, { position: 'static', ...o.style });
+        gsap.set(w, { opacity: 0 }); return w;
+      }
+      const W = walls('#meet-stage', 'meet');
+      const left = LC.tag('#meet-stage', W.L, { id: 'meet-left', text: 'left', color: LC.C.red, at: 1 });
+      const right = LC.tag('#meet-stage', W.R, { id: 'meet-right', text: 'right', color: LC.C.indigo, dir: 'down', at: 8 });
+      gsap.set([W.bars[1], W.bars[8]], { backgroundColor: LC.C.coral });
+      gsap.set([W.bars[0], W.vals[0]], { opacity: 0.35 });
+      LC.strike(tl, W.bars[0], 0, { angle: -14, dur: 0.01 });
+      W.placeWater(1, 8);
+      const areas = ['min(<em>8</em>, <em>7</em>) × 7 = <em>49</em>', 'min(<em>8</em>, <em>3</em>) × 6 = <em>18</em>', 'min(<em>8</em>, <em>8</em>) × 5 = <em>40</em>',
+        'min(<em>8</em>, <em>4</em>) × 4 = <em>16</em>', 'min(<em>8</em>, <em>5</em>) × 3 = <em>15</em>', 'min(<em>8</em>, <em>2</em>) × 2 = <em>4</em>', 'min(<em>8</em>, <em>6</em>) × 1 = <em>6</em>']
+        .map((h, i) => plaque('#meet-stage', 'meet-a' + i, h));   // a0 = 49 (r=8), a1 = r=7 ... a6 = r=2
+      gsap.set(areas[0], { opacity: 1 });
+      const swap = (i, t) => { LC.out(tl, areas[i - 1], t); if (areas[i]) LC.blurIn(tl, areas[i], t + 0.1); };
+      // Right moves in from r to r-1: the wall it leaves fades, the wall it lands on is inked.
+      const step = (r, t, d) => {
+        LC.hop(tl, right, W.R.tx(r - 1), t, { dur: d, height: -30 });
+        tl.to([W.bars[r], W.vals[r]], { opacity: 0.35, duration: 0.2 }, t + d * 0.5);
+        if (r - 1 > 1) LC.ink(tl, W.bars[r - 1], t + d * 0.6, { bg: LC.C.coral, fg: LC.C.ink });
+        if (r - 1 > 1) W.moveWater(tl, 1, r - 1, t + d * 0.4, d * 0.8);
+      };
+
+      // "keep the best": the running best is stamped onto the page.
+      LC.stamp(tl, '#meet-best', c.t(0) + 0.2, { from: 8, to: -3 });
+
+      // "7 is shorter, so right moves in": wall 8 re-inks red, then right steps to 7 (min 3, 6 apart: 18).
+      LC.ink(tl, W.bars[8], c.t(1) + 0.15, { bg: LC.C.red, fg: LC.C.paper });
+      step(8, c.t(1) + 0.5, 0.42);
+      swap(1, c.t(1) + 0.75);
+
+      // "Nothing beats 49": right marches 7 -> 1, one pair read per hop, best stays 49.
+      const m0 = c.t(2) + 0.05, hop = 0.3, gap = 0.4;
+      for (let r = 7; r >= 2; r--) {
+        const t = m0 + (7 - r) * gap;
+        step(r, t, hop);
+        swap(9 - r, t + hop * 0.7);   // landing on r-1 shows that pair: r=7 -> a2 (40) ... r=2 -> none
+      }
+      // The last hop lands on wall 1: the pointers meet, the water goes.
+      tl.to(W.water, { autoAlpha: 0, duration: 0.25 }, m0 + 5 * gap + hop);
+      const end = m0 + 5 * gap + hop + 0.35;
+      [1, 8].forEach((i) => { tl.to([W.bars[i], W.vals[i]], { opacity: 1, duration: 0.2 }, end); LC.ink(tl, W.bars[i], end, { bg: LC.C.ochre, fg: LC.C.ink }); });
+      LC.stamp(tl, '#meet-49', end + 0.4, { from: -12, to: -6 });
+      window.__timelines['meet'] = tl;
+    })();
+  </script>
+</template>

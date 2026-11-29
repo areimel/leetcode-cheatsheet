@@ -1,0 +1,58 @@
+<!-- Hook: brute force forgets, rescans every pair, then a map is promised in three steps. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #hook-seal { position: absolute; right: 96px; top: 118px; }
+    #hook-big { left: 0; right: 0; margin: 0 auto; width: fit-content; top: 840px; font-size: 76px; padding: 10px 34px 14px; }
+    #hook-chips { position: absolute; left: 70px; top: 1010px; display: flex; gap: 24px; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-ground" class="lc-ground">
+      <div id="hook-stage" class="lc-stage">
+        <div id="hook-seal" class="lc-seal">鍵</div>
+        <div id="hook-big" class="lc-stamp">O(n²)</div>
+        <div id="hook-chips">
+          <div class="lc-chip" style="--c: #d9776a">I</div>
+          <div class="lc-chip" style="--c: #6fb0a2">II</div>
+          <div class="lc-chip" style="--c: #d7a03a">III</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('hook'), S = '#hook-stage';
+      LC.backdrop('#hook-ground', 'paper');
+      const nums = LC.cells(S, { id: 'hook-nums', values: [3, 2, 4], y: 520, size: 140, label: 'nums<br/>target 6' });
+      nums.label.style.top = nums.y + nums.size / 2 - 40 + 'px';
+      const i = LC.tag(S, nums, { id: 'hook-i', text: 'i', color: LC.C.indigo, at: 0 });
+      const j = LC.tag(S, nums, { id: 'hook-j', text: 'j', color: LC.C.red, dir: 'down', at: 0 });
+      const seen = LC.map(S, { id: 'hook-seen', x: 520, y: 930, rows: 2, keyWidth: 230, valWidth: 230, title: 'seen' });
+      LC.hide([i, j, '#hook-big', '#hook-chips .lc-chip', seen.titleEl, ...seen.el]);
+
+      // "forgets every number": i walks the row and leaves no mark behind.
+      const L0 = c.end(0) - c.t(0);
+      LC.pop(tl, i, c.t(0) + 0.1);
+      LC.hop(tl, i, nums.tx(1), c.t(0) + L0 * 0.4);
+      LC.hop(tl, i, nums.tx(2), c.t(0) + L0 * 0.7);
+
+      // "rescans the row": j touches cell 0, then 1, inking each.
+      const L1 = c.end(1) - c.t(1);
+      const ochre = { bg: LC.C.ochre, fg: LC.C.ink };
+      LC.pop(tl, j, c.t(1) + 0.1);
+      LC.ink(tl, nums.cells[0], c.t(1) + 0.3, ochre);
+      LC.hop(tl, j, nums.tx(1), c.t(1) + L1 * 0.5, { height: -40 });
+      LC.ink(tl, nums.cells[1], c.t(1) + L1 * 0.5 + 0.3, ochre);
+
+      // "O(n²)": the cost is pressed at the centre.
+      LC.stamp(tl, '#hook-big', c.t(2) + 0.4);
+
+      // "a map remember instead": the waste leaves, the empty map and the three steps arrive.
+      LC.out(tl, [j, '#hook-big'], c.t(3));
+      LC.ink(tl, nums.cells.slice(0, 2), c.t(3), { bg: LC.C.paper, fg: LC.C.ink });
+      LC.pop(tl, [seen.titleEl, ...seen.el], c.t(3) + 0.15);
+      tl.fromTo('#hook-chips .lc-chip', { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.24, ease: 'power4.out', stagger: 0.28 }, c.t(3) + 0.8);
+      window.__timelines['hook'] = tl;
+    })();
+  </script>
+</template>

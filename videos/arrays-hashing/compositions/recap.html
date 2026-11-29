@@ -1,0 +1,49 @@
+<!-- Recap: the three steps named in a column, then the line to remember. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #recap-title { position: absolute; left: 108px; top: 300px; width: 640px; }
+    #recap-seal { position: absolute; left: 784px; top: 334px; width: 132px; height: 132px; font-size: 88px; }
+    .recap-row { position: absolute; left: 70px; display: flex; align-items: center; gap: 30px; }
+    .recap-row p { font: 500 56px/1 var(--lc-serif); letter-spacing: 0.02em; white-space: nowrap; }
+    .recap-mini { left: 700px; font-size: 40px; padding: 12px 24px 14px; }
+  </style>
+  <div id="root" data-composition-id="recap" data-width="1080" data-height="1920">
+    <div id="recap-ground" class="lc-ground">
+      <div id="recap-stage" class="lc-stage">
+        <h1 id="recap-title" class="lc-title">Trade memory<br />for speed</h1>
+        <div id="recap-seal" class="lc-seal">鍵</div>
+        <div id="recap-r0" class="recap-row" style="top: 590px"><div class="lc-chip" style="--c: #d9776a">I</div><p>Choose the key</p></div>
+        <div id="recap-r1" class="recap-row" style="top: 770px"><div class="lc-chip" style="--c: #6fb0a2">II</div><p>Ask the past</p></div>
+        <div id="recap-r2" class="recap-row" style="top: 950px"><div class="lc-chip" style="--c: #d7a03a">III</div><p>Record the present</p></div>
+        <div id="recap-m0" class="lc-code recap-mini" style="top: 600px"><em>6 − num</em></div>
+        <div id="recap-m1" class="lc-code recap-mini" style="top: 780px"><em>in</em> seen?</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('recap'), S = '#recap-stage';
+      LC.backdrop('#recap-ground', 'paper');
+      LC.screen(tl, '#recap-ground', { from: 'up' });
+      const mini = LC.map(S, { id: 'recap-map', x: 760, y: 950, rows: 1, keyWidth: 90, valWidth: 90 });
+      const row = LC.cells(S, { id: 'recap-nums', values: [3, 2, 4], y: 1130, size: 150 });
+      LC.hide([mini.el, '#recap-seal', '#recap-title', ...row.all()]);
+
+      // One row per step: chip and name slide in, then its small picture pops beside it.
+      const pics = [['#recap-m0'], ['#recap-m1'], mini.el];
+      pics.forEach((p, k) => {
+        tl.fromTo(`#recap-r${k}`, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: 'expo.out' }, c.t(k));
+        LC.pop(tl, p, c.t(k) + 0.2);
+      });
+      mini.put(tl, 3, 0, c.t(2) + 0.7);
+
+      // "Trade memory for speed": title, the finished row, then the seal pressed on the sun.
+      LC.blurIn(tl, '#recap-title', c.t(3), { dur: 0.3 });
+      LC.pop(tl, row.all(), c.t(3) + 0.5, { stagger: 0.09 });
+      LC.ink(tl, row.cells.slice(1), c.t(3) + 1.2, { bg: LC.C.ochre, fg: LC.C.ink });
+      LC.stamp(tl, '#recap-seal', c.end(3) - 0.25, { from: 16, to: 5 });
+      window.__timelines['recap'] = tl;
+    })();
+  </script>
+</template>

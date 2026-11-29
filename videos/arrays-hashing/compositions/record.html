@@ -1,0 +1,61 @@
+<!-- III · Record the Present: store number -> index only after asking; asking first avoids self-matches. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .record-q { left: 70px; top: 990px; }
+    #record-ans { left: 110px; top: 1150px; font-size: 52px; }
+    #record-q3 { font-size: 36px; left: 60px; }
+  </style>
+  <div id="root" data-composition-id="record" data-width="1080" data-height="1920">
+    <div id="record-ground" class="lc-ground">
+      <div id="record-stage" class="lc-stage">
+        <div id="record-q1" class="lc-code record-q"><em>4</em> in seen?</div>
+        <div id="record-q2" class="lc-code record-q"><em>2</em> in seen?</div>
+        <div id="record-q3" class="lc-code record-q"><em>3</em> + <em>3</em> → [0, 0]</div>
+        <div id="record-ans" class="lc-stamp">[1, 2]</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('record'), S = '#record-stage';
+      LC.backdrop('#record-ground', 'night');
+      LC.screen(tl, '#record-ground', { from: 'right' });
+      const nums = LC.cells(S, { id: 'record-nums', values: [3, 2, 4], y: 520, size: 140, label: 'nums<br/>target 6' });
+      nums.label.style.top = nums.y + nums.size / 2 - 40 + 'px';
+      const wants = LC.cells(S, { id: 'record-wants', values: [3, 4, 2], y: 750, size: 140, index: false, label: '6 − num' });
+      gsap.set(wants.cells, { backgroundColor: LC.C.teal });
+      const seen = LC.map(S, { id: 'record-seen', x: 520, y: 930, rows: 2, keyWidth: 230, valWidth: 230, title: 'seen' });
+      const i = LC.tag(S, nums, { id: 'record-i', text: 'i', color: LC.C.indigo, at: 0 });
+      LC.hide(['#record-q1', '#record-q2', '#record-q3', '#record-ans']);
+      const ochre = { bg: LC.C.ochre, fg: LC.C.ink }, teal = { bg: LC.C.teal, fg: LC.C.ink };
+
+      // "record the number and its index": 3 -> 0 goes in, the cell is inked as stored.
+      seen.put(tl, 3, 0, c.t(0) + 0.8);
+      LC.ink(tl, nums.cells[0], c.t(0) + 0.8, teal);
+
+      // "2 wants 4. Not seen": i moves on, the question is asked, then 2 -> 1 is recorded.
+      LC.hop(tl, i, nums.tx(1), c.t(1));
+      LC.ink(tl, wants.cells[1], c.t(1) + 0.5, ochre);
+      LC.pop(tl, '#record-q1', c.t(1) + 0.6);
+      seen.put(tl, 2, 1, c.t(1) + 1.6);
+      LC.ink(tl, nums.cells[1], c.t(1) + 1.6, teal);
+
+      // "4 wants 2, seen at index 1. Done.": the lookup hits and the answer is stamped.
+      LC.hop(tl, i, nums.tx(2), c.t(2));
+      LC.out(tl, '#record-q1', c.t(2) + 0.35);
+      LC.pop(tl, '#record-q2', c.t(2) + 0.5);
+      LC.ink(tl, wants.cells[2], c.t(2) + 0.7, ochre);
+      seen.hit(tl, 2, c.t(2) + 1.4);
+      LC.ink(tl, nums.cells.slice(1), c.t(2) + 1.5, ochre);
+      LC.stamp(tl, '#record-ans', c.end(2) - 0.35);
+
+      // "Ask first, or 3 matches itself": the wrong answer, crossed out.
+      LC.out(tl, ['#record-q2', '#record-ans'], c.t(3));
+      LC.pop(tl, '#record-q3', c.t(3) + 0.3);
+      LC.ink(tl, nums.cells[0], c.t(3) + 1.0, { bg: LC.C.red, fg: LC.C.paper });
+      LC.strike(tl, '#record-q3', c.t(3) + 1.5);
+      window.__timelines['record'] = tl;
+    })();
+  </script>
+</template>

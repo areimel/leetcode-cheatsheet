@@ -1,0 +1,53 @@
+{
+	"slug": "arrays-hashing",
+	"title": "Arrays & Hashing",
+	"seal": "鍵",
+	"poster": 41,
+	"scenes": [
+		{
+			"id": "hook",
+			"lead": 0.5,
+			"lines": [
+				{ "text": "Brute force forgets every number it passes.", "after": 0.1 },
+				{ "text": "Each number rescans the row for its partner.", "after": 0.2 },
+				{ "text": "Every pair, checked again: O(n²).", "say": "Every pair, checked again: n squared.", "after": 0.3 },
+				{ "text": "Three steps let a map remember instead." }
+			]
+		},
+		{
+			"id": "key",
+			"card": { "numeral": "I", "title": "Choose the Key", "sub": "arrays and hashing, step one", "color": "#d9776a" },
+			"lines": [
+				{ "text": "One: choose the key that defines a match.", "after": 0.3 },
+				{ "text": "In Two Sum, each number wants target minus itself.", "after": 0.5 }
+			]
+		},
+		{
+			"id": "ask",
+			"card": { "numeral": "II", "title": "Ask the Past", "sub": "arrays and hashing, step two", "color": "#6fb0a2" },
+			"lines": [
+				{ "text": "Two: before storing anything, ask the map.", "after": 0.3 },
+				{ "text": "Is the partner there? For 3, not yet.", "say": "Is the partner there? For three, not yet.", "after": 0.6 }
+			]
+		},
+		{
+			"id": "record",
+			"card": { "numeral": "III", "title": "Record the Present", "sub": "arrays and hashing, step three", "color": "#d7a03a" },
+			"lines": [
+				{ "text": "Three: record the number and its index.", "after": 0.2 },
+				{ "text": "2 wants 4. Not seen, so record it.", "say": "Two wants four. Not seen, so record it.", "after": 0.3 },
+				{ "text": "4 wants 2, seen at index 1. Done.", "say": "Four wants two, seen at index one. Done.", "after": 0.5 },
+				{ "text": "Ask first, or 3 matches itself.", "say": "Ask first, or three matches itself.", "after": 0.7 }
+			]
+		},
+		{
+			"id": "recap",
+			"lines": [
+				{ "text": "Choose the key.", "caption": false },
+				{ "text": "Ask the past.", "caption": false },
+				{ "text": "Record the present.", "after": 0.2, "caption": false },
+				{ "text": "Trade memory for speed.", "caption": false }
+			]
+		}
+	]
+}

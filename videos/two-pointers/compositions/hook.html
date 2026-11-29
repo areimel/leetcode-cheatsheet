@@ -1,0 +1,80 @@
+<!-- Hook: nine walls, the water rule, brute force restarting, three moves promised. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #hook-seal { position: absolute; right: 96px; top: 118px; }
+    #hook-moves { position: absolute; left: 0; top: 1010px; width: 1080px; display: flex; justify-content: center; gap: 44px; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-ground" class="lc-ground">
+      <div id="hook-stage" class="lc-stage">
+        <div id="hook-seal" class="lc-seal">両</div>
+        <div id="hook-moves">
+          <div class="lc-chip" style="--c: #d9776a">I</div>
+          <div class="lc-chip" style="--c: #6fb0a2">II</div>
+          <div class="lc-chip" style="--c: #d7a03a">III</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('hook');
+      LC.backdrop('#hook-ground', 'paper');
+      // Local to this film (kit need): bar-chart walls, a water rectangle and a swappable area plaque.
+      const H = [1, 8, 6, 2, 5, 4, 8, 3, 7];
+      function walls(S, id, B = 860, U = 36) {
+        const host = LC.$(S), W = { B, U, bars: [], vals: [], cx: (i) => 160 + i * 95 };
+        H.forEach((h, i) => {
+          const x = 110 + i * 95 + 'px';
+          const b = LC.el('div', 'lc-cell', host, '', { left: x, top: B - h * U + 'px', width: '100px', height: h * U + 'px', borderRadius: '6px 6px 0 0' });
+          b.id = `${id}-w${i}`; W.bars.push(b);
+          W.vals.push(LC.el('div', '', host, h, { position: 'absolute', left: x, width: '100px', textAlign: 'center', top: B + 12 + 'px', font: '600 40px/1 var(--lc-serif)', color: 'var(--lc-ink)' }));
+        });
+        W.L = { y: B - 304, size: 0, tx: (i) => W.cx(i) - 70 };   // row-like objects for LC.tag
+        W.R = { y: B + 50, size: 0, tx: (i) => W.cx(i) - 70 };
+        W.water = LC.el('div', '', host, '', { position: 'absolute', left: '0px', top: B - U + 'px', width: '95px', height: U + 'px', background: LC.C.teal, transformOrigin: '0% 100%' });
+        const g = (l, r) => ({ x: W.cx(l), scaleX: r - l, scaleY: Math.min(H[l], H[r]) });
+        gsap.set(W.water, { ...g(0, 8), autoAlpha: 0 });
+        W.placeWater = (l, r) => gsap.set(W.water, { ...g(l, r), autoAlpha: 0.6 });
+        W.showWater = (tl, l, r, t) => tl.fromTo(W.water, { ...g(l, r), scaleY: 0.01, autoAlpha: 0 }, { ...g(l, r), autoAlpha: 0.6, duration: 0.4, ease: 'power2.out' }, t);
+        W.moveWater = (tl, l, r, t, d = 0.35) => tl.to(W.water, { ...g(l, r), duration: d, ease: 'power2.inOut' }, t);
+        return W;
+      }
+      function plaque(S, id, html, o = {}) {
+        const w = LC.el('div', '', LC.$(S), '', { position: 'absolute', left: '0px', top: (o.top || 1060) + 'px', width: '1080px', display: 'flex', justifyContent: 'center' });
+        w.id = id; LC.el('div', 'lc-code', w, html, { position: 'static', ...o.style });
+        gsap.set(w, { opacity: 0 }); return w;
+      }
+      const W = walls('#hook-stage', 'hook');
+
+      // "Nine walls": a ripple runs left to right (frame 0 already shows them).
+      W.bars.forEach((b, i) => {
+        const t = c.t(0) + 0.05 + i * 0.06;
+        tl.to([b, W.vals[i]], { y: -18, duration: 0.12, ease: 'power2.out' }, t);
+        tl.to([b, W.vals[i]], { y: 0, duration: 0.16, ease: 'power2.in' }, t + 0.12);
+      });
+
+      // "gap times the shorter wall": the formula, in words.
+      const rule = plaque('#hook-stage', 'hook-rule', 'gap × <em>shorter wall</em>');
+      LC.pop(tl, rule, c.t(1));
+      LC.out(tl, rule, c.t(2) - 0.1);
+
+      // "tries every pair": a walks one wall, b sweeps the rest; then a steps on and b restarts. That restart is the cost.
+      const a = LC.tag('#hook-stage', W.L, { id: 'hook-a', text: 'a', color: LC.C.lavender, at: 0 });
+      const b = LC.tag('#hook-stage', W.R, { id: 'hook-b', text: 'b', color: LC.C.ochre, dir: 'down', at: 1, light: true });
+      LC.pop(tl, a, c.t(2) + 0.05); LC.pop(tl, b, c.t(2) + 0.15);
+      const t0 = c.t(2) + 0.6, step = Math.min(0.24, (c.end(2) + 0.45 - t0 - 0.5) / 9), d = step * 0.9;
+      for (let k = 0; k < 7; k++) LC.hop(tl, b, W.R.tx(2 + k), t0 + k * step, { dur: d, height: -30 });
+      const t1 = t0 + 7 * step + 0.08;
+      LC.hop(tl, a, W.L.tx(1), t1, { dur: 0.3, height: 30 });
+      LC.slide(tl, b, W.R.tx(2), t1 + 0.3, { dur: 0.2, ease: 'power2.inOut' });
+      for (let k = 0; k < 2; k++) LC.hop(tl, b, W.R.tx(3 + k), t1 + 0.55 + k * step, { dur: d, height: -30 });
+
+      // "three moves": the pointers leave, the three chapter colours are stamped.
+      LC.out(tl, [a, b], c.t(3) - 0.1);
+      tl.fromTo('#hook-moves .lc-chip', { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.24, ease: 'power4.out', stagger: 0.28 }, c.t(3) + 0.35);
+      window.__timelines['hook'] = tl;
+    })();
+  </script>
+</template>

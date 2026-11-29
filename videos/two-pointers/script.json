@@ -1,0 +1,53 @@
+{
+	"slug": "two-pointers",
+	"title": "Two Pointers",
+	"seal": "両",
+	"poster": 33,
+	"scenes": [
+		{
+			"id": "hook",
+			"lead": 0.5,
+			"lines": [
+				{ "text": "Nine walls. Which two hold the most water?", "after": 0.3 },
+				{ "text": "Water is gap times the shorter wall.", "after": 0.3 },
+				{ "text": "Brute force tries every pair, one by one.", "after": 0.5 },
+				{ "text": "Two pointers need one pass and three moves." }
+			]
+		},
+		{
+			"id": "ends",
+			"card": { "numeral": "I", "title": "Both Ends", "sub": "two pointers, move one", "color": "#d9776a" },
+			"lines": [
+				{ "text": "One: start wide, at both ends.", "after": 0.3 },
+				{ "text": "Walls 1 and 7, eight apart: area 8.", "say": "Walls one and seven, eight apart: area eight.", "after": 0.6 }
+			]
+		},
+		{
+			"id": "rule",
+			"card": { "numeral": "II", "title": "The Move Rule", "sub": "two pointers, move two", "color": "#6fb0a2" },
+			"lines": [
+				{ "text": "Two: move the shorter wall inward.", "after": 0.2 },
+				{ "text": "Any pair with it is narrower, no deeper.", "after": 0.4 },
+				{ "text": "Left moves to the 8. Seven apart, height 7: 49.", "say": "Left moves to the eight. Seven apart, height seven: forty-nine.", "after": 0.8 }
+			]
+		},
+		{
+			"id": "meet",
+			"card": { "numeral": "III", "title": "Until They Meet", "sub": "two pointers, move three", "color": "#d7a03a" },
+			"lines": [
+				{ "text": "Three: keep the best, repeat until they meet.", "after": 0.2 },
+				{ "text": "Now 7 is shorter, so right moves in.", "say": "Now seven is shorter, so right moves in.", "after": 0.3 },
+				{ "text": "Nothing beats 49. That's the answer.", "say": "Nothing beats forty-nine. That's the answer.", "after": 1.2 }
+			]
+		},
+		{
+			"id": "recap",
+			"lines": [
+				{ "text": "Both ends.", "caption": false },
+				{ "text": "The move rule.", "caption": false },
+				{ "text": "Until they meet.", "after": 0.2, "caption": false },
+				{ "text": "Each step discards what can't win.", "caption": false }
+			]
+		}
+	]
+}

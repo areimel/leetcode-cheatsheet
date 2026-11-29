@@ -1,0 +1,39 @@
+<!-- II · Ask the Past: before storing anything, look the wanted partner up in the map. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #ask-q { left: 70px; top: 990px; }
+    #ask-no { left: 640px; top: 1042px; font-size: 44px; }
+  </style>
+  <div id="root" data-composition-id="ask" data-width="1080" data-height="1920">
+    <div id="ask-ground" class="lc-ground">
+      <div id="ask-stage" class="lc-stage">
+        <div id="ask-q" class="lc-code"><em>3</em> in seen?</div>
+        <div id="ask-no" class="lc-stamp">not yet</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('ask'), S = '#ask-stage';
+      LC.backdrop('#ask-ground', 'dusk');
+      LC.screen(tl, '#ask-ground', { from: 'down' });
+      const nums = LC.cells(S, { id: 'ask-nums', values: [3, 2, 4], y: 520, size: 140, label: 'nums<br/>target 6' });
+      nums.label.style.top = nums.y + nums.size / 2 - 40 + 'px';
+      const wants = LC.cells(S, { id: 'ask-wants', values: [3, 4, 2], y: 750, size: 140, index: false, label: '6 − num' });
+      gsap.set(wants.cells, { backgroundColor: LC.C.teal });
+      const seen = LC.map(S, { id: 'ask-seen', x: 520, y: 930, rows: 2, keyWidth: 230, valWidth: 230, title: 'seen' });
+      const i = LC.tag(S, nums, { id: 'ask-i', text: 'i', color: LC.C.indigo, at: 0 });
+      LC.hide([i, '#ask-q', '#ask-no']);
+
+      // "ask the map": the first number's wanted partner is looked up before anything is stored.
+      LC.pop(tl, i, c.t(0) + 0.9);
+      LC.ink(tl, wants.cells[0], c.t(0) + 1.3, { bg: LC.C.ochre, fg: LC.C.ink });
+      LC.pop(tl, '#ask-q', c.t(0) + 1.5);
+
+      // "For 3, not yet": the map is empty.
+      LC.stamp(tl, '#ask-no', c.t(1) + 1.2);
+      window.__timelines['ask'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,217 @@
+{
+	"total": 57.893,
+	"scenes": {
+		"hook": {
+			"start": 0,
+			"duration": 14.88,
+			"lines": [
+				{
+					"text": "Nine walls. Which two hold the most water?",
+					"start": 0.5,
+					"end": 3.444
+				},
+				{
+					"text": "Water is gap times the shorter wall.",
+					"start": 4.094,
+					"end": 6.598
+				},
+				{
+					"text": "Brute force tries every pair, one by one.",
+					"start": 7.248,
+					"end": 10.268
+				},
+				{
+					"text": "Two pointers need one pass and three moves.",
+					"start": 11.118,
+					"end": 14.18
+				}
+			]
+		},
+		"ends": {
+			"start": 14.88,
+			"duration": 8.078,
+			"lines": [
+				{
+					"text": "One: start wide, at both ends.",
+					"start": 0.9,
+					"end": 3.068
+				},
+				{
+					"text": "Walls 1 and 7, eight apart: area 8.",
+					"start": 3.718,
+					"end": 6.779
+				}
+			]
+		},
+		"rule": {
+			"start": 22.958,
+			"duration": 12.669,
+			"lines": [
+				{
+					"text": "Two: move the shorter wall inward.",
+					"start": 0.9,
+					"end": 3.01
+				},
+				{
+					"text": "Any pair with it is narrower, no deeper.",
+					"start": 3.56,
+					"end": 6.281
+				},
+				{
+					"text": "Left moves to the 8. Seven apart, height 7: 49.",
+					"start": 7.031,
+					"end": 11.169
+				}
+			]
+		},
+		"meet": {
+			"start": 35.628,
+			"duration": 12.511,
+			"lines": [
+				{
+					"text": "Three: keep the best, repeat until they meet.",
+					"start": 0.9,
+					"end": 3.838
+				},
+				{
+					"text": "Now 7 is shorter, so right moves in.",
+					"start": 4.389,
+					"end": 7.148
+				},
+				{
+					"text": "Nothing beats 49. That's the answer.",
+					"start": 7.798,
+					"end": 10.611
+				}
+			]
+		},
+		"recap": {
+			"start": 48.138,
+			"duration": 8.154,
+			"lines": [
+				{
+					"text": "Both ends.",
+					"start": 0.9,
+					"end": 1.869
+				},
+				{
+					"text": "The move rule.",
+					"start": 2.219,
+					"end": 3.25
+				},
+				{
+					"text": "Until they meet.",
+					"start": 3.6,
+					"end": 4.721
+				},
+				{
+					"text": "Each step discards what can't win.",
+					"start": 5.271,
+					"end": 7.454
+				}
+			]
+		}
+	},
+	"lines": [
+		{
+			"text": "Nine walls. Which two hold the most water?",
+			"start": 0.5,
+			"end": 3.444,
+			"scene": "hook"
+		},
+		{
+			"text": "Water is gap times the shorter wall.",
+			"start": 4.094,
+			"end": 6.598,
+			"scene": "hook"
+		},
+		{
+			"text": "Brute force tries every pair, one by one.",
+			"start": 7.248,
+			"end": 10.268,
+			"scene": "hook"
+		},
+		{
+			"text": "Two pointers need one pass and three moves.",
+			"start": 11.118,
+			"end": 14.18,
+			"scene": "hook"
+		},
+		{
+			"text": "One: start wide, at both ends.",
+			"start": 15.78,
+			"end": 17.947,
+			"scene": "ends"
+		},
+		{
+			"text": "Walls 1 and 7, eight apart: area 8.",
+			"start": 18.597,
+			"end": 21.658,
+			"scene": "ends"
+		},
+		{
+			"text": "Two: move the shorter wall inward.",
+			"start": 23.858,
+			"end": 25.969,
+			"scene": "rule"
+		},
+		{
+			"text": "Any pair with it is narrower, no deeper.",
+			"start": 26.519,
+			"end": 29.239,
+			"scene": "rule"
+		},
+		{
+			"text": "Left moves to the 8. Seven apart, height 7: 49.",
+			"start": 29.989,
+			"end": 34.128,
+			"scene": "rule"
+		},
+		{
+			"text": "Three: keep the best, repeat until they meet.",
+			"start": 36.528,
+			"end": 39.466,
+			"scene": "meet"
+		},
+		{
+			"text": "Now 7 is shorter, so right moves in.",
+			"start": 40.016,
+			"end": 42.776,
+			"scene": "meet"
+		},
+		{
+			"text": "Nothing beats 49. That's the answer.",
+			"start": 43.426,
+			"end": 46.238,
+			"scene": "meet"
+		},
+		{
+			"text": "Both ends.",
+			"start": 49.038,
+			"end": 50.008,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "The move rule.",
+			"start": 50.358,
+			"end": 51.388,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Until they meet.",
+			"start": 51.738,
+			"end": 52.859,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Each step discards what can't win.",
+			"start": 53.409,
+			"end": 55.593,
+			"scene": "recap",
+			"caption": false
+		}
+	]
+}

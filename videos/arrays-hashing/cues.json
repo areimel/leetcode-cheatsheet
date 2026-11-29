@@ -1,0 +1,217 @@
+{
+	"total": 55.449,
+	"scenes": {
+		"hook": {
+			"start": 0,
+			"duration": 13.649,
+			"lines": [
+				{
+					"text": "Brute force forgets every number it passes.",
+					"start": 0.5,
+					"end": 3.11
+				},
+				{
+					"text": "Each number rescans the row for its partner.",
+					"start": 3.56,
+					"end": 6.539
+				},
+				{
+					"text": "Every pair, checked again: O(n²).",
+					"start": 7.089,
+					"end": 9.524
+				},
+				{
+					"text": "Three steps let a map remember instead.",
+					"start": 10.174,
+					"end": 12.949
+				}
+			]
+		},
+		"key": {
+			"start": 13.649,
+			"duration": 8.812,
+			"lines": [
+				{
+					"text": "One: choose the key that defines a match.",
+					"start": 0.9,
+					"end": 3.451
+				},
+				{
+					"text": "In Two Sum, each number wants target minus itself.",
+					"start": 4.101,
+					"end": 7.612
+				}
+			]
+		},
+		"ask": {
+			"start": 22.461,
+			"duration": 8.24,
+			"lines": [
+				{
+					"text": "Two: before storing anything, ask the map.",
+					"start": 0.9,
+					"end": 3.667
+				},
+				{
+					"text": "Is the partner there? For 3, not yet.",
+					"start": 4.317,
+					"end": 6.94
+				}
+			]
+		},
+		"record": {
+			"start": 30.701,
+			"duration": 14.982,
+			"lines": [
+				{
+					"text": "Three: record the number and its index.",
+					"start": 0.9,
+					"end": 3.525
+				},
+				{
+					"text": "2 wants 4. Not seen, so record it.",
+					"start": 4.075,
+					"end": 6.671
+				},
+				{
+					"text": "4 wants 2, seen at index 1. Done.",
+					"start": 7.321,
+					"end": 10.346
+				},
+				{
+					"text": "Ask first, or 3 matches itself.",
+					"start": 11.196,
+					"end": 13.582
+				}
+			]
+		},
+		"recap": {
+			"start": 45.683,
+			"duration": 8.167,
+			"lines": [
+				{
+					"text": "Choose the key.",
+					"start": 0.9,
+					"end": 1.987
+				},
+				{
+					"text": "Ask the past.",
+					"start": 2.337,
+					"end": 3.438
+				},
+				{
+					"text": "Record the present.",
+					"start": 3.788,
+					"end": 5.175
+				},
+				{
+					"text": "Trade memory for speed.",
+					"start": 5.725,
+					"end": 7.467
+				}
+			]
+		}
+	},
+	"lines": [
+		{
+			"text": "Brute force forgets every number it passes.",
+			"start": 0.5,
+			"end": 3.11,
+			"scene": "hook"
+		},
+		{
+			"text": "Each number rescans the row for its partner.",
+			"start": 3.56,
+			"end": 6.539,
+			"scene": "hook"
+		},
+		{
+			"text": "Every pair, checked again: O(n²).",
+			"start": 7.089,
+			"end": 9.524,
+			"scene": "hook"
+		},
+		{
+			"text": "Three steps let a map remember instead.",
+			"start": 10.174,
+			"end": 12.949,
+			"scene": "hook"
+		},
+		{
+			"text": "One: choose the key that defines a match.",
+			"start": 14.549,
+			"end": 17.1,
+			"scene": "key"
+		},
+		{
+			"text": "In Two Sum, each number wants target minus itself.",
+			"start": 17.75,
+			"end": 21.261,
+			"scene": "key"
+		},
+		{
+			"text": "Two: before storing anything, ask the map.",
+			"start": 23.361,
+			"end": 26.128,
+			"scene": "ask"
+		},
+		{
+			"text": "Is the partner there? For 3, not yet.",
+			"start": 26.778,
+			"end": 29.401,
+			"scene": "ask"
+		},
+		{
+			"text": "Three: record the number and its index.",
+			"start": 31.601,
+			"end": 34.225,
+			"scene": "record"
+		},
+		{
+			"text": "2 wants 4. Not seen, so record it.",
+			"start": 34.775,
+			"end": 37.371,
+			"scene": "record"
+		},
+		{
+			"text": "4 wants 2, seen at index 1. Done.",
+			"start": 38.021,
+			"end": 41.047,
+			"scene": "record"
+		},
+		{
+			"text": "Ask first, or 3 matches itself.",
+			"start": 41.897,
+			"end": 44.283,
+			"scene": "record"
+		},
+		{
+			"text": "Choose the key.",
+			"start": 46.583,
+			"end": 47.67,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Ask the past.",
+			"start": 48.02,
+			"end": 49.121,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Record the present.",
+			"start": 49.471,
+			"end": 50.858,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Trade memory for speed.",
+			"start": 51.408,
+			"end": 53.149,
+			"scene": "recap",
+			"caption": false
+		}
+	]
+}

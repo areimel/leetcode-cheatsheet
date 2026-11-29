@@ -1,0 +1,52 @@
+<!-- Recap: the three steps named with a mini picture each, then the one-pass line. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #recap-title { position: absolute; left: 108px; top: 300px; width: 700px; font-size: 62px; }
+    #recap-seal { position: absolute; left: 784px; top: 334px; width: 132px; height: 132px; font-size: 88px; }
+    .recap-row { position: absolute; left: 108px; display: flex; align-items: center; gap: 30px; }
+    .recap-row p { font: 500 60px/1 var(--lc-serif); letter-spacing: 0.02em; white-space: nowrap; }
+    #recap-best { left: 700px; top: 950px; font-size: 32px; padding: 12px 22px 14px; background: #6fb0a2; color: #26221f; }
+  </style>
+  <div id="root" data-composition-id="recap" data-width="1080" data-height="1920">
+    <div id="recap-ground" class="lc-ground">
+      <div id="recap-stage" class="lc-stage">
+        <h1 id="recap-title" class="lc-title">Each letter enters once,<br />leaves at most once</h1>
+        <div id="recap-seal" class="lc-seal">窓</div>
+        <div id="recap-r0" class="recap-row" style="top: 590px"><div class="lc-chip" style="--c: #d9776a">I</div><p>Grow the right</p></div>
+        <div id="recap-r1" class="recap-row" style="top: 770px"><div class="lc-chip" style="--c: #6fb0a2">II</div><p>Shrink the left</p></div>
+        <div id="recap-r2" class="recap-row" style="top: 950px"><div class="lc-chip" style="--c: #d7a03a">III</div><p>Record the best</p></div>
+        <div id="recap-best" class="lc-code">best 3</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('recap');
+      LC.backdrop('#recap-ground', 'paper');
+      LC.screen(tl, '#recap-ground', { from: 'right' });
+      const mini = (id, y) => LC.cells('#recap-stage', { id, values: [...'abca'], y, x: 700, size: 62, index: false });
+      const m0 = mini('recap-m0', 605), m1 = mini('recap-m1', 785);
+      const w0 = LC.window('#recap-stage', m0, { id: 'recap-w0', from: 0, to: 2, color: LC.C.coral });
+      const w1 = LC.window('#recap-stage', m1, { id: 'recap-w1', from: 1, to: 3, color: LC.C.coral });
+      LC.hide([...m0.all(), ...m1.all(), '#recap-best', '#recap-title', '#recap-seal']);
+      [0, 1, 2].forEach((i) => tl.fromTo(`#recap-r${i}`, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: 'expo.out' }, c.t(i)));
+      [[m0, w0], [m1, w1]].forEach(([m, w], i) => {
+        LC.pop(tl, m.all(), c.t(i) + 0.15, { stagger: 0.03 });
+        LC.show(tl, w.el, c.t(i) + 0.5);
+      });
+      tl.to(m1.cells[0], { opacity: 0.35, duration: 0.3 }, c.t(1) + 0.6);
+      LC.pop(tl, '#recap-best', c.t(2) + 0.2);
+
+      // "once in, at most once out": the title, a full row with the window, the seal on the sun.
+      const big = LC.cells('#recap-stage', { id: 'recap-big', values: [...'abcabcbb'], y: 1130, size: 90, index: false });
+      const wb = LC.window('#recap-stage', big, { id: 'recap-wb', from: 0, to: 2, color: LC.C.coral });
+      LC.hide(big.all());
+      LC.blurIn(tl, '#recap-title', c.t(3), { dur: 0.3 });
+      LC.pop(tl, big.all(), c.t(3) + 0.5, { stagger: 0.05 });
+      LC.show(tl, wb.el, c.t(3) + 1.0);
+      LC.stamp(tl, '#recap-seal', c.end(3) - 0.25, { from: 16, to: 5 });
+      window.__timelines['recap'] = tl;
+    })();
+  </script>
+</template>

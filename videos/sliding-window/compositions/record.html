@@ -1,0 +1,65 @@
+<!-- III · Record: write down right - left + 1, then watch the window slide on and never beat it. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #record-label { position: absolute; left: 118px; top: 560px; }
+    #record-best { left: 700px; top: 440px; background: #6fb0a2; color: #26221f; }
+    #record-best em { color: #26221f; font-weight: 700; }
+    #record-len { position: absolute; left: 0; top: 1040px; width: 1080px; display: grid; justify-items: center; }
+    #record-len .lc-code { position: static; grid-area: 1 / 1; }
+    #record-three { position: absolute; left: 846px; top: 452px; }
+  </style>
+  <div id="root" data-composition-id="record" data-width="1080" data-height="1920">
+    <div id="record-ground" class="lc-ground">
+      <div id="record-stage" class="lc-stage">
+        <div id="record-label" class="lc-cells-label">s = "abcabcbb"</div>
+        <div id="record-best" class="lc-code">best <em>3</em></div>
+        <div id="record-len">
+          <div class="lc-code">3 − 1 + 1 = <em>3</em></div>
+          <div class="lc-code">4 − 2 + 1 = <em>3</em></div>
+          <div class="lc-code">5 − 3 + 1 = <em>3</em></div>
+          <div class="lc-code">6 − 5 + 1 = <em>2</em></div>
+          <div class="lc-code">7 − 7 + 1 = <em>1</em></div>
+        </div>
+        <div id="record-three" class="lc-stamp">3</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('record');
+      LC.backdrop('#record-ground', 'dusk');
+      LC.screen(tl, '#record-ground', { from: 'up' });
+      const row = LC.cells('#record-stage', { id: 'record-row', values: [...'abcabcbb'], y: 700 });
+      const win = LC.window('#record-stage', row, { id: 'record-win', from: 1, to: 3, color: LC.C.coral });
+      const right = LC.tag('#record-stage', row, { id: 'record-right', text: 'right', color: LC.C.indigo, dir: 'down', at: 3 });
+      const left = LC.tag('#record-stage', row, { id: 'record-left', text: 'left', color: LC.C.red, at: 1 });
+      gsap.set(win.el, { opacity: 1 });
+      [1, 2, 3].forEach((i) => gsap.set(row.cells[i], { backgroundColor: LC.C.teal }));
+      gsap.set(row.cells[0], { opacity: 0.35 });
+      const TEAL = { bg: LC.C.teal, fg: LC.C.ink }, PAPER = { bg: '#f4ecd6', fg: LC.C.ink };
+      const lens = [...document.querySelectorAll('#record-len .lc-code')];
+      LC.hide(['#record-best', '#record-three', ...lens]);
+
+      // "record the length": the best so far is pinned top right.
+      LC.pop(tl, '#record-best', c.t(0) + 0.9);
+      // "Right minus left plus one": the sum for this window.
+      LC.pop(tl, lens[0], c.t(1) + 0.25);
+
+      // "The window slides on": right and left each step; cells left behind fade.
+      const steps = [[4, 2, [1]], [5, 3, [2]], [6, 5, [3, 4]], [7, 7, [5, 6]]];
+      steps.forEach(([r, l, gone], k) => {
+        const t = c.t(2) + 0.5 + k * 0.7;
+        LC.hop(tl, right, row.tx(r), t, { height: -36, dur: 0.4 });
+        LC.hop(tl, left, row.tx(l), t, { height: 36, dur: 0.4 });
+        LC.windowTo(tl, win, l, r, t, { dur: 0.4 });
+        LC.ink(tl, row.cells[r], t + 0.3, TEAL);
+        gone.forEach((i) => { LC.ink(tl, row.cells[i], t + 0.1, PAPER); tl.to(row.cells[i], { opacity: 0.35, duration: 0.3 }, t + 0.2); });
+        LC.out(tl, lens[k], t + 0.1, { dur: 0.2 });
+        LC.blurIn(tl, lens[k + 1], t + 0.25, { dur: 0.25 });
+      });
+      LC.stamp(tl, '#record-three', c.t(2) + 0.5 + 4 * 0.7 + 0.2, { from: -14, to: -6 });
+      window.__timelines['record'] = tl;
+    })();
+  </script>
+</template>
