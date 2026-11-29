@@ -1,0 +1,39 @@
+/* Reusable pieces: node tile, arrow, tag, plaque, seal, chip, code, stamp. */
+.lc-node {
+  position: absolute; width: var(--s, 110px); height: var(--s, 110px);
+  display: flex; align-items: center; justify-content: center;
+  background: var(--lc-paper-hi); color: var(--lc-ink);
+  border: 5px solid var(--lc-ink); border-radius: 12px;
+  box-shadow: 7px 7px 0 rgba(38, 34, 31, 0.28);
+  font: 600 calc(var(--s, 110px) * 0.56) / 1 var(--lc-serif);
+}
+.lc-node--dummy { border-style: dashed; background: #dcd0b2; font-size: calc(var(--s, 110px) * 0.24); font-style: italic; }
+.lc-null { position: absolute; display: flex; align-items: center; justify-content: center;
+  width: 44px; height: var(--s, 110px); color: var(--lc-line); font: 500 46px/1 var(--lc-serif); }
+
+.lc-arrow { position: absolute; height: 28px; color: var(--lc-line); }
+.lc-arrow svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.lc-arrow line, .lc-arrow path { stroke: currentColor; stroke-width: 5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Pointer tag: a small flag with a stem that touches the node. --up sits above, --down below. */
+.lc-tag { position: absolute; width: 140px; display: flex; flex-direction: column; align-items: center; }
+.lc-tag b { display: block; padding: 4px 14px 7px; border: 4px solid var(--lc-ink); border-radius: 6px;
+  background: var(--c, var(--lc-red)); color: var(--lc-paper-hi); font: 600 38px/1.05 var(--lc-serif); white-space: nowrap; }
+.lc-tag i { display: block; width: 5px; height: 34px; background: var(--lc-ink); }
+.lc-tag--down { flex-direction: column-reverse; }
+.lc-tag--light b { color: var(--lc-ink); }
+
+/* Cream plaque with a double rule: captions, chapter cards, titles. */
+.lc-plaque { background: var(--lc-paper-hi); border: 3px solid var(--lc-ink); outline: 2px solid var(--lc-ink); outline-offset: 5px;
+  box-shadow: 0 8px 0 rgba(38, 34, 31, 0.18); color: var(--lc-ink); font-family: var(--lc-serif); }
+.lc-seal { display: flex; align-items: center; justify-content: center; background: var(--lc-red); color: var(--lc-paper-hi);
+  font: 700 54px/1 var(--lc-kanji); width: 84px; height: 84px; border-radius: 6px; }
+.lc-seal--small { width: 34px; height: 34px; font-size: 22px; border-radius: 3px; }
+.lc-chip { display: flex; align-items: center; justify-content: center; width: 92px; height: 92px;
+  border: 4px solid var(--lc-ink); background: var(--c, var(--lc-coral)); color: var(--lc-ink); font: 600 46px/1 var(--lc-serif); }
+.lc-code { position: absolute; padding: 18px 30px 20px; background: #23305a; color: #f4ecd6; border: 4px solid var(--lc-ink);
+  border-radius: 8px; box-shadow: 7px 7px 0 rgba(38, 34, 31, 0.28); font: 500 44px/1.25 var(--lc-mono); white-space: pre; }
+.lc-code em { font-style: normal; color: #f0c15c; }
+.lc-stamp { position: absolute; padding: 6px 18px 9px; border: 4px solid var(--lc-red); color: var(--lc-red); border-radius: 6px;
+  font: 700 40px/1 var(--lc-serif); letter-spacing: 0.04em; background: rgba(244, 236, 214, 0.85); }
+.lc-title { font: 600 84px/1.05 var(--lc-serif); letter-spacing: 0.01em; color: var(--lc-ink); }

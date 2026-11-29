@@ -1,0 +1,36 @@
+/* LeetCode Cheatsheet video kit: woodblock theme. Palette, grounds, type. 1080x1920. */
+:root {
+  --lc-paper: #eadfc4;
+  --lc-paper-hi: #f4ecd6;
+  --lc-ink: #26221f;
+  --lc-indigo: #2c406e;
+  --lc-sky: #7f9bbd;
+  --lc-red: #b3362b;
+  --lc-coral: #d9776a;
+  --lc-teal: #6fb0a2;
+  --lc-ochre: #d7a03a;
+  --lc-lavender: #9b88c2;
+  --lc-green: #6f9a68;
+  --lc-line: var(--lc-ink); /* arrows and loose labels; grounds override it */
+  --lc-serif: 'EB Garamond', serif;
+  --lc-mono: 'IBM Plex Mono', monospace;
+  --lc-kanji: 'Noto Sans JP', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--lc-paper); }
+
+/* A scene's full-frame ground. Add one lc-ground--<kind>. */
+.lc-ground { position: absolute; inset: 0; overflow: hidden; font-family: var(--lc-serif); color: var(--lc-ink); }
+.lc-ground--paper { background: radial-gradient(120% 80% at 50% 30%, #f1e8cf 0%, #e6dabd 100%); }
+.lc-ground--night { background: radial-gradient(140% 90% at 50% 100%, #5d79a8 0%, #2f4474 45%, #1f2c52 100%); --lc-line: #f4ecd6; }
+.lc-ground--dawn { background: linear-gradient(180deg, #8fa9c6 0%, #b9c7cf 45%, #ecdfc0 78%, #e6d9b8 100%); }
+.lc-ground--dusk { background: linear-gradient(180deg, #a9b3c4 0%, #e3b89a 40%, #f0cfa4 62%, #e9dcbd 100%); }
+
+/* Paper fibre over everything in a ground (last child, multiply). */
+.lc-fibre {
+  position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; opacity: 0.9;
+  background: url('../assets/kit/paper.png') 0 0 / 1080px 1920px;
+}
+.lc-scenery { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+.lc-stage { position: absolute; inset: 0; }
+.lc-abs { position: absolute; }
