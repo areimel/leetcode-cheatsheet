@@ -1,4 +1,4 @@
-# LeetCode Cheatsheet — project conventions
+# LeetCode Study Guide — project conventions
 
 Local Astro Starlight study guide: 50 common LeetCode interview problems, organized by
 pattern, with tested solutions in Python, TypeScript and Java. See `PRD.md` for the why

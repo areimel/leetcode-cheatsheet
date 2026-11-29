@@ -1,4 +1,4 @@
-# Video explainers for the LeetCode cheatsheet
+# Video explainers for the LeetCode Study Guide
 
 ## Context
 

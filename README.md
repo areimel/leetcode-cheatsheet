@@ -1,6 +1,6 @@
-# LeetCode Cheatsheet
+# LeetCode Study Guide
 
-A local study guide for technical interviews: 50 of the most commonly asked LeetCode
+A study guide for technical interviews: 50 of the most commonly asked LeetCode
 problems, organized by pattern, with tested solutions in Python, TypeScript and Java.
 Built with [Astro Starlight](https://starlight.astro.build).
 

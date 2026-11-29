@@ -8,7 +8,7 @@ export default defineConfig({
 	site: 'https://leetcode.alecreimel.com',
 	integrations: [
 		starlight({
-			title: 'LeetCode Cheatsheet',
+			title: 'LeetCode Study Guide',
 			description: '50 common interview problems, organized by pattern.',
 			components: {
 				PageTitle: './src/components/PageTitle.astro',

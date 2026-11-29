@@ -1,4 +1,4 @@
-# PRD — LeetCode Cheatsheet
+# PRD — LeetCode Study Guide
 
 Date: 2026-11-28 · Owner: Alec · Status: approved, in build
 
