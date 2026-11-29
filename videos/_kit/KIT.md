@@ -68,7 +68,7 @@ in JS `LC.C.<name>`. Fonts: `var(--lc-serif)` EB Garamond, `var(--lc-mono)` IBM 
 | `LC.out` `LC.hide` | Exit; hide before a later entrance. |
 | `LC.hop` `LC.slide` `LC.swing` | Move to absolute x along an arc; slide; half-turn an arrow about a node. |
 | `LC.ink` `LC.strike` | Flood a tile with colour; red brush stroke through something wrong. |
-| `LC.el` `LC.$` `LC.rng(seed)` | DOM helpers; seeded random (never `Math.random`). |
+| `LC.el` `LC.$` `LC.rng(seed)` | DOM helpers; seeded random (never `Math.random`). `LC.el(tag, cls, parent, html, style)`: the last argument is CSS only, so `{ id }` there is silently ignored; set `el.id = ...` on the result. |
 
 Signature is always `(tl, target, time, options)`.
 

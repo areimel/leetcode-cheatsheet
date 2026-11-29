@@ -17,16 +17,18 @@ The article and solution paths below use the bare LeetCode slug.
 ## Film shape (fixed for problem videos)
 `hook` (no card) → I **Key insight** → II **Walk the example** → III **Watch out** → `recap`.
 40-55 s (Hard problems may run to ~58 s), 90-110 spoken words, 12-16 lines, each ≤ 12 words.
-- **hook**: frame 0 shows the example input. Line 1-2 say what the problem asks; then why brute
+- **hook**: frame 0 shows the whole example input, including any target value (no pop-in on line 1). Line 1-2 say what the problem asks; then why brute
   force wastes, with its cost ("n squared"). If the article frames the waste differently (Trapping Rain
-  Water: prefix arrays cost O(n) space), use the article's framing, never an invented brute force; then promise the fix in one line.
+  Water: prefix arrays cost O(n) space), use the article's framing, never an invented brute force (Valid Parentheses: counting fails;
+  Min Stack: scanning for the min is O(n)); then promise the fix in one line.
 - **I Key insight**: the one observation from "Key insight" that removes the waste.
 - **II Walk the example**: one small input travels through the real algorithm, one hero move per
   step, ending on the answer stamp. Use the article's own example when it fits on screen (≤ 8
   cells); otherwise a smaller one. Work every step by hand against `solution.py`.
 - **III Watch out**: one bullet from "Watch out for", shown failing (red strike) then fixed.
 - **recap**: three rows (the chapter ideas in 2-4 words each), then a last line with the
-  time and space from the frontmatter (`caption: false` on recap lines).
+  time and space from the frontmatter (`caption: false` on recap lines). A recap picture shows the right
+  idea, never a struck or wrong state, and row I echoes chapter I.
 - Cards: `{ numeral, title, sub, color }` with `sub` = "<problem title>, idea one|two|three".
   Card titles are short and concrete ("Sorted Letters Key", not "Key Insight").
 
