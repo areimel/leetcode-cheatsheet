@@ -1,0 +1,51 @@
+{
+	"slug": "graphs",
+	"title": "Graphs",
+	"seal": "網",
+	"poster": 6,
+	"scenes": [
+		{
+			"id": "hook",
+			"lead": 0.5,
+			"lines": [
+				{ "text": "This grid of oranges is secretly a graph.", "after": 0.4 },
+				{ "text": "Walk it without marking, and you circle forever.", "after": 0.6 },
+				{ "text": "Three ideas make the walk safe and short." }
+			]
+		},
+		{
+			"id": "neighbours",
+			"card": { "numeral": "I", "title": "Spot the Graph", "sub": "graphs, idea one", "color": "#d9776a" },
+			"lines": [
+				{ "text": "One: a cell's neighbours are the four around it.", "after": 0.4 },
+				{ "text": "Rot moves only along those links, once a minute.", "after": 0.8 }
+			]
+		},
+		{
+			"id": "mark",
+			"card": { "numeral": "II", "title": "Mark When You Add", "sub": "graphs, idea two", "color": "#6fb0a2" },
+			"lines": [
+				{ "text": "Two: mark a cell the moment it joins the queue.", "after": 0.6 },
+				{ "text": "Two rotten oranges touch the centre. It joins once.", "after": 1.0 }
+			]
+		},
+		{
+			"id": "minutes",
+			"card": { "numeral": "III", "title": "Levels Are Minutes", "sub": "graphs, idea three", "color": "#d7a03a" },
+			"lines": [
+				{ "text": "Three: each pass over the queue is one minute.", "after": 0.4 },
+				{ "text": "The first arrival at a cell is the shortest way.", "after": 0.6 },
+				{ "text": "The last orange rots at minute four.", "after": 1.0 }
+			]
+		},
+		{
+			"id": "recap",
+			"lines": [
+				{ "text": "Spot the graph.", "caption": false },
+				{ "text": "Mark when you add.", "caption": false },
+				{ "text": "Levels are minutes.", "after": 0.2, "caption": false },
+				{ "text": "Mark once, then spread one ring at a time.", "caption": false }
+			]
+		}
+	]
+}

@@ -1,0 +1,44 @@
+<!-- II · Mark When You Add: a cell is marked the moment it enters the queue, so it enters once. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="mark" data-width="1080" data-height="1920">
+    <div id="mark-ground" class="lc-ground">
+      <div id="mark-stage" class="lc-stage"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('mark'), S = '#mark-stage';
+      LC.backdrop('#mark-ground', 'dusk');
+      LC.screen(tl, '#mark-ground', { from: 'right' });
+      const g = LC.grid(S, { id: 'mk-g', rows: 3, cols: 3, size: 200, y: 440, values: [[2, 1, 1], [1, 1, 0], [0, 1, 1]] });
+      ['RFF', 'FF.', '.FF'].forEach((row, r) => [...row].forEach((s, k) => {
+        if (s !== '.') gsap.set(g.cell(r, k), s === 'R' ? { backgroundColor: LC.C.indigo, color: LC.C.paper } : { backgroundColor: LC.C.ochre, color: LC.C.ink });
+      }));
+      const q = LC.cells(S, { id: 'mk-q', values: ['0,0', ''], y: 1075, size: 120, index: false, label: 'queue' });
+      const link = (id, from, to) => LC.link(S, g, { id, from, to, color: '#f4ecd6' });
+      const l10 = link('mk-a', [1, 0], [1, 1]), l01 = link('mk-b', [0, 1], [1, 1]), l02 = link('mk-c', [0, 1], [0, 2]);
+      const rot = (r, k, t) => { LC.ink(tl, g.cell(r, k), t, { dur: 0.3 }); LC.setGrid(tl, g, r, k, 2, t); };
+
+      // "mark a cell the moment it joins": the queue starts with the rotten corner; it leaves, its two neighbours rot as they join.
+      const L = c.end(0) - c.t(0);
+      LC.pop(tl, q.all(), c.t(0) + 0.15);
+      rot(1, 0, c.t(0) + L * 0.45); LC.setCell(tl, q, 0, '1,0', c.t(0) + L * 0.45);
+      rot(0, 1, c.t(0) + L * 0.8); LC.setCell(tl, q, 1, '0,1', c.t(0) + L * 0.8);
+
+      // "touch the centre. It joins once": (1,0) queues it first; (0,1) finds it already marked.
+      const a = c.t(1) + 0.1;
+      LC.setCell(tl, q, 0, '0,1', a); LC.setCell(tl, q, 1, '', a);
+      LC.draw(tl, l10, a + 0.6);
+      rot(1, 1, a + 0.95); LC.setCell(tl, q, 1, '1,1', a + 0.95);
+      LC.setCell(tl, q, 0, '1,1', a + 1.7); LC.setCell(tl, q, 1, '', a + 1.7);
+      LC.draw(tl, l01, a + 2.1);
+      LC.strike(tl, l01, a + 2.5, { angle: 0 });
+      LC.draw(tl, l02, a + 2.9);
+      rot(0, 2, a + 3.2); LC.setCell(tl, q, 1, '0,2', a + 3.2);
+      window.__timelines['mark'] = tl;
+    })();
+  </script>
+</template>

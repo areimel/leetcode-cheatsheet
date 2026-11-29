@@ -1,0 +1,62 @@
+<!-- Recap: the three ideas as three small pictures, then one trie and the seal. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .lc-node.lc-node--end::after { opacity: var(--ring, 0); }
+    .recap-row { position: absolute; left: 90px; display: flex; align-items: center; gap: 30px; }
+    .recap-row p { font: 500 62px/1 var(--lc-serif); letter-spacing: 0.02em; white-space: nowrap; }
+    #recap-title { position: absolute; left: 0; top: 270px; width: 1080px; text-align: center; }
+    #recap-seal { position: absolute; left: 822px; top: 276px; width: 120px; height: 120px; font-size: 80px; }
+  </style>
+  <div id="root" data-composition-id="recap" data-width="1080" data-height="1920">
+    <div id="recap-ground" class="lc-ground">
+      <div id="recap-stage" class="lc-stage">
+        <h1 id="recap-title" class="lc-title">Tries</h1>
+        <div id="recap-seal" class="lc-seal">字</div>
+        <div id="recap-r0" class="recap-row" style="top: 540px"><div class="lc-chip" style="--c: #d9776a">I</div><p>Shared paths</p></div>
+        <div id="recap-r1" class="recap-row" style="top: 770px"><div class="lc-chip" style="--c: #6fb0a2">II</div><p>Walk the prefix</p></div>
+        <div id="recap-r2" class="recap-row" style="top: 940px"><div class="lc-chip" style="--c: #d7a03a">III</div><p>The word flag</p></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('recap'), S = '#recap-stage';
+      LC.backdrop('#recap-ground', 'paper');
+      LC.screen(tl, '#recap-ground', { from: 'right' });
+      const mini = (id, words, y) => LC.trie(S, { id, words, x: 790, y, size: 56, levelGap: 56, width: 130 });
+      const teal = { bg: LC.C.teal, fg: LC.C.ink }, ochre = { bg: LC.C.ochre, fg: LC.C.ink };
+      const fork = mini('recap-m0', ['car', 'cat'], 470);         // c-a splits to r and t
+      const walk = mini('recap-m1', ['cat'], 700);                 // a path, token on the end
+      const flag = mini('recap-m2', ['c'], 930);                   // one flagged node
+      const tok = LC.token(S, { id: 'recap-tok', size: 30 });
+      tl.set(tok, { x: walk.pos('cat').x - tok._half, y: walk.pos('cat').y - tok._half }, 0);
+      gsap.set(flag.node('c'), { '--ring': 1 });
+      const row = (m, i, extra) => {
+        tl.fromTo(`#recap-r${i}`, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: 'expo.out' }, c.t(i));
+        const nodes = Object.values(m.nodes), edges = Object.values(m.edges);
+        LC.pop(tl, nodes, c.t(i) + 0.12, { stagger: 0.07 });
+        LC.draw(tl, edges, c.t(i) + 0.2, { stagger: 0.07, dur: 0.2 });
+        extra && extra(c.t(i) + 0.6);
+      };
+      row(fork, 0, (t) => ['c', 'ca'].forEach((p) => LC.ink(tl, fork.node(p), t, teal)));
+      row(walk, 1, (t) => { ['c', 'ca', 'cat'].forEach((p) => LC.ink(tl, walk.node(p), t, teal)); LC.pop(tl, tok, t + 0.1); });
+      row(flag, 2, (t) => LC.ink(tl, flag.node('c'), t, ochre));
+      // The root dots of the single-node pictures are not part of the idea: keep the ring row clean.
+
+      // "one walk from the root": rows fold away, the full trie is laid out under the title.
+      const full = LC.trie(S, { id: 'recap-full', words: ['car', 'card', 'care', 'cat', 'dog'], y: 580, size: 72, levelGap: 110 });
+      ['car', 'card', 'care', 'cat', 'dog'].forEach((p) => gsap.set(full.node(p), { '--ring': 1 }));
+      LC.hide(full.all());
+      const t3 = c.t(3);
+      [0, 1, 2].forEach((i) => LC.out(tl, `#recap-r${i}`, t3 - 0.1, { dur: 0.3 }));
+      [fork, walk, flag].forEach((m) => LC.out(tl, [...Object.values(m.nodes), ...Object.values(m.edges)], t3 - 0.1, { dur: 0.3 }));
+      LC.out(tl, tok, t3 - 0.1, { dur: 0.3 });
+      LC.blurIn(tl, '#recap-title', t3 + 0.1, { dur: 0.3 });
+      LC.draw(tl, Object.values(full.edges), t3 + 0.5, { stagger: 0.07, dur: 0.2 });
+      LC.pop(tl, Object.values(full.nodes), t3 + 0.4, { stagger: 0.07 });
+      LC.stamp(tl, '#recap-seal', c.end(3) - 0.25, { from: 16, to: 5 });
+      window.__timelines['recap'] = tl;
+    })();
+  </script>
+</template>

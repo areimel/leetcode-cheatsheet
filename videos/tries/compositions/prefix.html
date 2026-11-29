@@ -1,0 +1,68 @@
+<!-- II · Walk the Prefix: a token follows letters from the root; a missing letter ends the walk. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .lc-node.lc-node--end::after { opacity: 0; } /* word flags are idea III */
+    .prefix-ghost { border-style: dashed; background: #dcd0b2; color: var(--lc-ink); }
+    .prefix-stamp { left: 840px; top: 1110px; font-size: 56px; }
+  </style>
+  <div id="root" data-composition-id="prefix" data-width="1080" data-height="1920">
+    <div id="prefix-ground" class="lc-ground">
+      <div id="prefix-stage" class="lc-stage">
+        <div id="prefix-true" class="lc-stamp prefix-stamp" style="color: var(--lc-teal); border-color: var(--lc-teal)">true</div>
+        <div id="prefix-false" class="lc-stamp prefix-stamp">false</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('prefix'), S = '#prefix-stage';
+      LC.backdrop('#prefix-ground', 'night');
+      LC.screen(tl, '#prefix-ground', { from: 'up' });
+      const T = LC.trie(S, { id: 'prefix-t', words: ['car', 'card', 'care', 'cat', 'dog'], y: 440, levelGap: 130, size: 84 });
+      const teal = { bg: LC.C.teal, fg: LC.C.ink }, cream = { bg: LC.C.paper, fg: LC.C.ink };
+      // Teal copy of an edge, drawn over the ink one when the walk crosses it.
+      const tealEdge = (p) => {
+        const e = T.edge(p), k = e.cloneNode(true);
+        k.id = e.id + '-teal'; k.style.color = LC.C.teal; e.after(k); return k;
+      };
+      const te = { c: tealEdge('c'), a: tealEdge('ca'), d: tealEdge('d') };
+      const L1 = LC.label(S, { id: 'prefix-l1', text: 'prefix  ca', x: 230, y: 480 });
+      const L2 = LC.label(S, { id: 'prefix-l2', text: 'prefix  da', x: 230, y: 480 });
+      LC.hide([L1, L2, '#prefix-true', '#prefix-false']);
+      const tok = LC.token(S, { id: 'prefix-tok', size: 84 });
+      const at = (p) => T.pos(p);
+      tl.set(tok, { x: at('').x - tok._half, y: at('').y - tok._half }, 0);
+
+      // "walk a prefix from the root": token on the root, then c, then a; the two edges turn teal.
+      LC.blurIn(tl, L1, c.t(0) + 0.1);
+      LC.pop(tl, tok, c.t(0) + 0.5);
+      LC.tokenTo(tl, tok, at('c'), c.t(0) + 1.0); LC.draw(tl, te.c, c.t(0) + 1.1, { dur: 0.35 });
+      LC.tokenTo(tl, tok, at('ca'), c.t(0) + 1.6); LC.draw(tl, te.a, c.t(0) + 1.7, { dur: 0.35 });
+
+      // "some word starts that way": everything under a lights up, the answer is stamped.
+      const under = ['car', 'card', 'care', 'cat'];
+      under.forEach((p, k) => LC.ink(tl, T.node(p), c.t(1) + 0.2 + k * 0.15, teal));
+      LC.stamp(tl, '#prefix-true', c.t(1) + 1.2);
+
+      // "a missing letter": clear, ask about "da", try to step from d to a that is not there.
+      const t2 = c.t(2);
+      LC.out(tl, '#prefix-true', t2 - 0.05);
+      LC.out(tl, [te.c, te.a], t2); under.forEach((p, k) => LC.ink(tl, T.node(p), t2, cream));
+      LC.out(tl, L1, t2); LC.blurIn(tl, L2, t2 + 0.15);
+      LC.tokenTo(tl, tok, at(''), t2 + 0.1, { dur: 0.35 });
+      LC.tokenTo(tl, tok, at('d'), t2 + 0.55); LC.draw(tl, te.d, t2 + 0.65, { dur: 0.3 });
+      const o = at('do'), g = LC.el('div', 'lc-node lc-node--round prefix-ghost', LC.$(S), 'a', { left: o.x - 185 - 42 + 'px', top: o.y - 42 + 'px' });
+      g.style.setProperty('--s', '84px');
+      const ge = LC.el('div', 'lc-arrow lc-edge', LC.$(S), '<svg viewBox="0 0 100 28"><line x1="3" y1="14" x2="97" y2="14" stroke-dasharray="14 12"/></svg>');
+      const d = at('d'), gx = o.x - 185, dx = gx - d.x, dy = o.y - d.y, dist = Math.hypot(dx, dy), len = Math.round(dist - 84);
+      Object.assign(ge.style, { left: Math.round(d.x + dx / dist * 42) + 'px', top: Math.round(d.y + dy / dist * 42) - 14 + 'px', width: len + 'px' });
+      gsap.set(ge, { rotation: Math.atan2(dy, dx) * 180 / Math.PI, transformOrigin: '0 50%' });
+      LC.hide([g, ge]);
+      LC.draw(tl, ge, t2 + 1.2, { dur: 0.3 }); LC.pop(tl, g, t2 + 1.35);
+      LC.strike(tl, g, t2 + 1.9);
+      LC.stamp(tl, '#prefix-false', t2 + 2.15);
+      window.__timelines['prefix'] = tl;
+    })();
+  </script>
+</template>

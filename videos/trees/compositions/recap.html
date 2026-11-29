@@ -1,0 +1,55 @@
+<!-- Recap: three ideas in three rows, then the title, the tree and the seal. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .recap-row { position: absolute; left: 108px; display: flex; align-items: center; height: 92px; }
+    .recap-row p { font: 500 60px/1 var(--lc-serif); letter-spacing: 0.02em; white-space: nowrap; }
+    .recap-band { position: absolute; left: 790px; height: 30px; border: 4px solid var(--lc-ink); }
+    #recap-tag { left: 790px; top: 926px; font-size: 40px; padding: 12px 22px 14px; }
+    #recap-title { position: absolute; left: 0; width: 1080px; top: 320px; text-align: center; }
+    #recap-seal { position: absolute; left: 456px; top: 1060px; width: 168px; height: 168px; font-size: 110px; }
+  </style>
+  <div id="root" data-composition-id="recap" data-width="1080" data-height="1920">
+    <div id="recap-ground" class="lc-ground">
+      <div id="recap-stage" class="lc-stage">
+        <h1 id="recap-title" class="lc-title">Trees</h1>
+        <div id="recap-r0" class="recap-row" style="top: 520px"><p>Trust the recursion</p></div>
+        <div id="recap-r1" class="recap-row" style="top: 720px"><p>One level per pass</p></div>
+        <div id="recap-r2" class="recap-row" style="top: 920px"><p>Carry the bounds</p></div>
+        <div id="recap-b0" class="recap-band" style="top: 711px; width: 70px; background: #d9776a"></div>
+        <div id="recap-b1" class="recap-band" style="top: 751px; width: 140px; background: #6fb0a2"></div>
+        <div id="recap-b2" class="recap-band" style="top: 791px; width: 210px; background: #d7a03a"></div>
+        <div id="recap-tag" class="lc-code">(<em>10</em>, <em>15</em>)</div>
+        <div id="recap-seal" class="lc-seal">木</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('recap'), S = '#recap-stage';
+      LC.backdrop('#recap-ground', 'paper');
+      LC.screen(tl, '#recap-ground', { from: 'down' });
+      const rowIn = (i, t) => tl.fromTo(`#recap-r${i}`, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: 'expo.out' }, t);
+
+      // a small picture of each idea, right of its name
+      const mini = LC.tree(S, { id: 'recap-m', values: [2, 1, 1], x: 900, y: 493, width: 130, levelGap: 80, size: 66 });
+      mini.nodes.forEach((n, i) => gsap.set(n, { backgroundColor: i ? LC.C.teal : LC.C.coral }));
+      rowIn(0, c.t(0));
+      LC.pop(tl, mini.all(), c.t(0) + 0.25, { stagger: 0.08 });
+      rowIn(1, c.t(1));
+      LC.pop(tl, ['#recap-b0', '#recap-b1', '#recap-b2'], c.t(1) + 0.25, { stagger: 0.12 });
+      rowIn(2, c.t(2));
+      LC.pop(tl, '#recap-tag', c.t(2) + 0.25);
+
+      // "Small trees answer for the big one": rows fold away, the full tree sits under the title.
+      const rows = ['#recap-r0', '#recap-r1', '#recap-r2', '#recap-b0', '#recap-b1', '#recap-b2', '#recap-tag', ...mini.all()];
+      LC.out(tl, rows, c.t(3) - 0.1);
+      LC.blurIn(tl, '#recap-title', c.t(3) + 0.1, { dur: 0.3 });
+      const T = LC.tree(S, { id: 'recap-t', values: [10, 5, 15, null, null, 6, 20], y: 500, width: 420, levelGap: 150, size: 80 });
+      gsap.set(T.nodes, { backgroundColor: LC.C.paper });
+      LC.pop(tl, T.all(), c.t(3) + 0.4, { stagger: 0.07 });
+      LC.stamp(tl, '#recap-seal', c.end(3) - 0.25, { from: 16, to: 5 });
+      window.__timelines['recap'] = tl;
+    })();
+  </script>
+</template>

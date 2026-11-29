@@ -1,0 +1,63 @@
+<!-- Hook: the orange grid is secretly a graph; an unmarked walk circles forever; three ideas promised. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #hook-seal { position: absolute; right: 96px; top: 118px; }
+    #hook-inf { left: 780px; top: 1010px; font-size: 76px; padding: 4px 20px 12px; }
+    #hook-moves { position: absolute; left: 0; top: 1080px; width: 1080px; display: flex; justify-content: center; gap: 44px; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-ground" class="lc-ground">
+      <div id="hook-stage" class="lc-stage">
+        <div id="hook-seal" class="lc-seal">網</div>
+        <div id="hook-inf" class="lc-stamp">∞</div>
+        <div id="hook-moves">
+          <div class="lc-chip" style="--c: #d9776a">I</div>
+          <div class="lc-chip" style="--c: #6fb0a2">II</div>
+          <div class="lc-chip" style="--c: #d7a03a">III</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('hook'), S = '#hook-stage';
+      LC.backdrop('#hook-ground', 'paper');
+      const g = LC.grid(S, { id: 'hook-g', rows: 3, cols: 3, size: 200, y: 440, values: [[2, 1, 1], [1, 1, 0], [0, 1, 1]] });
+      ['RFF', 'FF.', '.FF'].forEach((row, r) => [...row].forEach((s, k) => {
+        if (s !== '.') gsap.set(g.cell(r, k), s === 'R' ? { backgroundColor: LC.C.indigo, color: LC.C.paper } : { backgroundColor: LC.C.ochre, color: LC.C.ink });
+      }));
+      const keys = [[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [2, 1], [2, 2]];
+      const G = LC.graph(S, { id: 'hook-n', size: 40, nodes: keys.map(([r, k]) => ({ key: r + ',' + k, label: '', ...g.pos(r, k) })),
+        edges: [['0,0', '0,1'], ['0,1', '0,2'], ['0,0', '1,0'], ['0,1', '1,1'], ['1,0', '1,1'], ['1,1', '2,1'], ['2,1', '2,2']] });
+      const dots = Object.values(G.nodes);
+      gsap.set(dots, { backgroundColor: LC.C.ink });
+      const tok = LC.token(S, { id: 'hook-tok', size: 40 });
+      const p0 = g.pos(0, 0);
+      tl.set(tok, { x: p0.x - tok._half, y: p0.y - tok._half }, 0);
+      gsap.set('#hook-inf', { opacity: 0 });
+      gsap.set('#hook-moves .lc-chip', { opacity: 0 });
+
+      // "secretly a graph": dots on the seven oranges, then the seven links one after another.
+      const t0 = c.t(0) + 0.15, es = Math.min(0.25, (c.end(0) + 0.3 - t0 - 0.6) / 7);
+      LC.pop(tl, dots, t0, { stagger: 0.07, dur: 0.3 });
+      LC.draw(tl, G.edges, t0 + 0.7, { stagger: es, dur: 0.25 });
+
+      // "circle forever": one lap, then a faster one, back on (0,0).
+      LC.pop(tl, tok, c.t(1));
+      const lap = [[0, 1], [1, 1], [1, 0], [0, 0]], avail = c.end(1) + 0.4 - (c.t(1) + 0.5), u = avail / 10;
+      let t = c.t(1) + 0.5;
+      [1.5, 1].forEach((w) => lap.forEach(([r, k]) => {
+        LC.tokenTo(tl, tok, g.pos(r, k), t, { dur: Math.min(0.45, w * u * 0.85) });
+        t += w * u;
+      }));
+      LC.stamp(tl, '#hook-inf', c.t(1) + 1.6, { from: -14, to: -6 });
+
+      // "Three ideas": loop, token and links go; the three chapter colours are stamped.
+      LC.out(tl, '#hook-inf', c.t(2) - 0.15);
+      LC.out(tl, [tok, ...dots, ...G.edges], c.t(2));
+      tl.fromTo('#hook-moves .lc-chip', { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.24, ease: 'power4.out', stagger: 0.28 }, c.t(2) + 0.35);
+      window.__timelines['hook'] = tl;
+    })();
+  </script>
+</template>

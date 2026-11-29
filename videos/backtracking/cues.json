@@ -1,0 +1,195 @@
+{
+	"total": 55.153,
+	"scenes": {
+		"hook": {
+			"start": 0,
+			"duration": 11.869,
+			"lines": [
+				{
+					"text": "Every subset of [1, 2, 3]: eight answers.",
+					"start": 0.5,
+					"end": 3.57
+				},
+				{
+					"text": "Pick freely, and [2, 1] repeats [1, 2].",
+					"start": 4.32,
+					"end": 7.089
+				},
+				{
+					"text": "Backtracking builds each one once, in three steps.",
+					"start": 8.039,
+					"end": 11.169
+				}
+			]
+		},
+		"choose": {
+			"start": 11.869,
+			"duration": 9.242,
+			"lines": [
+				{
+					"text": "One: choose a number and go deeper.",
+					"start": 0.9,
+					"end": 3.26
+				},
+				{
+					"text": "Then undo that exact choice, and try the next.",
+					"start": 4.41,
+					"end": 7.542
+				}
+			]
+		},
+		"right": {
+			"start": 21.111,
+			"duration": 9.216,
+			"lines": [
+				{
+					"text": "Two: after a choice, only look to its right.",
+					"start": 0.9,
+					"end": 3.684
+				},
+				{
+					"text": "So [2, 1] is never built. No duplicates.",
+					"start": 4.634,
+					"end": 7.716
+				}
+			]
+		},
+		"record": {
+			"start": 30.327,
+			"duration": 13.66,
+			"lines": [
+				{
+					"text": "Three: every node is already a subset. Record it.",
+					"start": 0.9,
+					"end": 4.201
+				},
+				{
+					"text": "Save a copy, because the path keeps changing.",
+					"start": 5.351,
+					"end": 8.206
+				},
+				{
+					"text": "Eight nodes, eight subsets, each exactly once.",
+					"start": 8.956,
+					"end": 12.16
+				}
+			]
+		},
+		"recap": {
+			"start": 43.987,
+			"duration": 9.566,
+			"lines": [
+				{
+					"text": "Choose, explore, undo.",
+					"start": 0.9,
+					"end": 2.778
+				},
+				{
+					"text": "Only look right.",
+					"start": 3.128,
+					"end": 4.26
+				},
+				{
+					"text": "Record every node.",
+					"start": 4.61,
+					"end": 6.249
+				},
+				{
+					"text": "Take it back, then try the next.",
+					"start": 6.799,
+					"end": 8.866
+				}
+			]
+		}
+	},
+	"lines": [
+		{
+			"text": "Every subset of [1, 2, 3]: eight answers.",
+			"start": 0.5,
+			"end": 3.57,
+			"scene": "hook"
+		},
+		{
+			"text": "Pick freely, and [2, 1] repeats [1, 2].",
+			"start": 4.32,
+			"end": 7.089,
+			"scene": "hook"
+		},
+		{
+			"text": "Backtracking builds each one once, in three steps.",
+			"start": 8.039,
+			"end": 11.169,
+			"scene": "hook"
+		},
+		{
+			"text": "One: choose a number and go deeper.",
+			"start": 12.769,
+			"end": 15.129,
+			"scene": "choose"
+		},
+		{
+			"text": "Then undo that exact choice, and try the next.",
+			"start": 16.279,
+			"end": 19.411,
+			"scene": "choose"
+		},
+		{
+			"text": "Two: after a choice, only look to its right.",
+			"start": 22.011,
+			"end": 24.796,
+			"scene": "right"
+		},
+		{
+			"text": "So [2, 1] is never built. No duplicates.",
+			"start": 25.746,
+			"end": 28.827,
+			"scene": "right"
+		},
+		{
+			"text": "Three: every node is already a subset. Record it.",
+			"start": 31.227,
+			"end": 34.528,
+			"scene": "record"
+		},
+		{
+			"text": "Save a copy, because the path keeps changing.",
+			"start": 35.678,
+			"end": 38.533,
+			"scene": "record"
+		},
+		{
+			"text": "Eight nodes, eight subsets, each exactly once.",
+			"start": 39.283,
+			"end": 42.487,
+			"scene": "record"
+		},
+		{
+			"text": "Choose, explore, undo.",
+			"start": 44.887,
+			"end": 46.765,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Only look right.",
+			"start": 47.115,
+			"end": 48.247,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Record every node.",
+			"start": 48.597,
+			"end": 50.236,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Take it back, then try the next.",
+			"start": 50.786,
+			"end": 52.853,
+			"scene": "recap",
+			"caption": false
+		}
+	]
+}

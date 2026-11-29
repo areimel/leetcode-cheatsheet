@@ -1,0 +1,206 @@
+{
+	"total": 55.925,
+	"scenes": {
+		"hook": {
+			"start": 0,
+			"duration": 7.959,
+			"lines": [
+				{
+					"text": "A tree is a node plus two smaller trees.",
+					"start": 0.5,
+					"end": 3.488
+				},
+				{
+					"text": "Most tree problems fall to three ideas.",
+					"start": 4.438,
+					"end": 7.259
+				}
+			]
+		},
+		"recursion": {
+			"start": 7.959,
+			"duration": 12.189,
+			"lines": [
+				{
+					"text": "One: ask each subtree for its answer.",
+					"start": 0.9,
+					"end": 3.264
+				},
+				{
+					"text": "Empty answers zero; a leaf answers one.",
+					"start": 3.914,
+					"end": 6.974
+				},
+				{
+					"text": "One plus the deeper side. Depth: three.",
+					"start": 7.824,
+					"end": 10.689
+				}
+			]
+		},
+		"levels": {
+			"start": 20.148,
+			"duration": 11.665,
+			"lines": [
+				{
+					"text": "Two: for rows, use a queue.",
+					"start": 0.9,
+					"end": 2.92
+				},
+				{
+					"text": "Read its size once: that many nodes, one level.",
+					"start": 3.47,
+					"end": 6.742
+				},
+				{
+					"text": "Their children wait for the next pass.",
+					"start": 7.692,
+					"end": 9.965
+				}
+			]
+		},
+		"bounds": {
+			"start": 31.813,
+			"duration": 13.216,
+			"lines": [
+				{
+					"text": "Three: in a search tree, parent checks are not enough.",
+					"start": 0.9,
+					"end": 3.891
+				},
+				{
+					"text": "Six is left of fifteen, but right of ten.",
+					"start": 4.541,
+					"end": 7.419
+				},
+				{
+					"text": "Pass the range down: six needs ten to fifteen.",
+					"start": 8.269,
+					"end": 11.516
+				}
+			]
+		},
+		"recap": {
+			"start": 45.03,
+			"duration": 9.296,
+			"lines": [
+				{
+					"text": "Trust the recursion.",
+					"start": 0.9,
+					"end": 2.272
+				},
+				{
+					"text": "One level per pass.",
+					"start": 2.622,
+					"end": 4.077
+				},
+				{
+					"text": "Carry the bounds.",
+					"start": 4.427,
+					"end": 5.585
+				},
+				{
+					"text": "Small trees answer for the big one.",
+					"start": 6.135,
+					"end": 8.596
+				}
+			]
+		}
+	},
+	"lines": [
+		{
+			"text": "A tree is a node plus two smaller trees.",
+			"start": 0.5,
+			"end": 3.488,
+			"scene": "hook"
+		},
+		{
+			"text": "Most tree problems fall to three ideas.",
+			"start": 4.438,
+			"end": 7.259,
+			"scene": "hook"
+		},
+		{
+			"text": "One: ask each subtree for its answer.",
+			"start": 8.859,
+			"end": 11.223,
+			"scene": "recursion"
+		},
+		{
+			"text": "Empty answers zero; a leaf answers one.",
+			"start": 11.873,
+			"end": 14.933,
+			"scene": "recursion"
+		},
+		{
+			"text": "One plus the deeper side. Depth: three.",
+			"start": 15.783,
+			"end": 18.648,
+			"scene": "recursion"
+		},
+		{
+			"text": "Two: for rows, use a queue.",
+			"start": 21.048,
+			"end": 23.068,
+			"scene": "levels"
+		},
+		{
+			"text": "Read its size once: that many nodes, one level.",
+			"start": 23.618,
+			"end": 26.891,
+			"scene": "levels"
+		},
+		{
+			"text": "Their children wait for the next pass.",
+			"start": 27.841,
+			"end": 30.113,
+			"scene": "levels"
+		},
+		{
+			"text": "Three: in a search tree, parent checks are not enough.",
+			"start": 32.713,
+			"end": 35.704,
+			"scene": "bounds"
+		},
+		{
+			"text": "Six is left of fifteen, but right of ten.",
+			"start": 36.354,
+			"end": 39.232,
+			"scene": "bounds"
+		},
+		{
+			"text": "Pass the range down: six needs ten to fifteen.",
+			"start": 40.082,
+			"end": 43.33,
+			"scene": "bounds"
+		},
+		{
+			"text": "Trust the recursion.",
+			"start": 45.93,
+			"end": 47.302,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "One level per pass.",
+			"start": 47.652,
+			"end": 49.107,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Carry the bounds.",
+			"start": 49.457,
+			"end": 50.614,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Small trees answer for the big one.",
+			"start": 51.164,
+			"end": 53.625,
+			"scene": "recap",
+			"caption": false
+		}
+	]
+}

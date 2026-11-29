@@ -1,0 +1,46 @@
+<!-- I · Shared Paths: words are inserted letter by letter; shared starts reuse nodes. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .lc-node.lc-node--end::after { opacity: 0; } /* word flags are idea III */
+  </style>
+  <div id="root" data-composition-id="paths" data-width="1080" data-height="1920">
+    <div id="paths-ground" class="lc-ground"><div id="paths-stage" class="lc-stage"></div></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('paths'), S = '#paths-stage';
+      LC.backdrop('#paths-ground', 'dusk');
+      LC.screen(tl, '#paths-ground', { from: 'right' });
+      const T = LC.trie(S, { id: 'paths-t', words: ['car', 'card', 'care', 'cat', 'dog'], y: 440, levelGap: 130, size: 84 });
+      const W = LC.cells(S, { id: 'paths-w', values: ['car', 'card', 'care', 'cat', 'dog'], y: 1066, size: 104, gap: 12, index: false });
+      const word = { car: 0, card: 1, care: 2, cat: 3, dog: 4 };
+      const coral = { bg: LC.C.coral, fg: LC.C.ink }, teal = { bg: LC.C.teal, fg: LC.C.ink }, cream = { bg: LC.C.paper, fg: LC.C.ink };
+      // Only the root dot shows at first.
+      LC.hide(T.all().filter((e) => e !== T.node('')));
+      LC.pop(tl, T.node(''), 0.7);
+      // An edge draws down from the parent, then its new node pops on it.
+      const grow = (p, t) => { LC.draw(tl, T.edge(p), t, { dur: 0.2 }); LC.pop(tl, T.node(p), t + 0.14, { dur: 0.32 }); LC.ink(tl, T.node(p), t + 0.28, coral); };
+
+      // "one letter per node": car, then dog, each laid down c-a-r / d-o-g.
+      const s0 = Math.min(0.25, (c.end(0) + 0.2 - c.t(0) - 0.5) / 7);
+      LC.ink(tl, W.cells[word.car], c.t(0) + 0.1, coral);
+      ['c', 'ca', 'car'].forEach((p, k) => grow(p, c.t(0) + 0.4 + k * s0));
+      LC.ink(tl, W.cells[word.dog], c.t(0) + 0.4 + 3 * s0 + 0.1, coral);
+      ['d', 'do', 'dog'].forEach((p, k) => grow(p, c.t(0) + 0.5 + (4 + k) * s0));
+
+      // "share one path": card, care, cat reuse c-a(-r) and add one new node each.
+      const per = (c.end(1) - c.t(1) - 0.6) / 3;
+      [['card', 'car', 'card'], ['care', 'car', 'care'], ['cat', 'ca', 'cat']].forEach(([w, shared, add], k) => {
+        const t = c.t(1) + 0.1 + k * per;
+        LC.ink(tl, W.cells[word[w]], t, teal);
+        ['c', 'ca', ...(shared === 'car' ? ['car'] : [])].forEach((p, j) => {
+          LC.ink(tl, T.node(p), t + 0.1 + j * 0.08, teal);
+          if (p === 'car') LC.ink(tl, T.node(p), t + 0.45, coral);   // only c and a stay teal
+        });
+        grow(add, t + 0.3);
+      });
+      window.__timelines['paths'] = tl;
+    })();
+  </script>
+</template>

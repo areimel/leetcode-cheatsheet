@@ -1,0 +1,51 @@
+{
+	"slug": "backtracking",
+	"title": "Backtracking",
+	"seal": "戻",
+	"poster": 37,
+	"scenes": [
+		{
+			"id": "hook",
+			"lead": 0.5,
+			"lines": [
+				{ "text": "Every subset of [1, 2, 3]: eight answers.", "say": "Every subset of one, two, three: eight answers.", "after": 0.4 },
+				{ "text": "Pick freely, and [2, 1] repeats [1, 2].", "say": "Pick freely, and two-one repeats one-two.", "after": 0.6 },
+				{ "text": "Backtracking builds each one once, in three steps." }
+			]
+		},
+		{
+			"id": "choose",
+			"card": { "numeral": "I", "title": "Choose, Explore, Undo", "sub": "backtracking, step one", "color": "#d9776a" },
+			"lines": [
+				{ "text": "One: choose a number and go deeper.", "after": 0.8 },
+				{ "text": "Then undo that exact choice, and try the next.", "after": 1.0 }
+			]
+		},
+		{
+			"id": "right",
+			"card": { "numeral": "II", "title": "Only Look Right", "sub": "backtracking, step two", "color": "#6fb0a2" },
+			"lines": [
+				{ "text": "Two: after a choice, only look to its right.", "after": 0.6 },
+				{ "text": "So [2, 1] is never built. No duplicates.", "say": "So two-one is never built. No duplicates.", "after": 0.8 }
+			]
+		},
+		{
+			"id": "record",
+			"card": { "numeral": "III", "title": "Record Every Node", "sub": "backtracking, step three", "color": "#d7a03a" },
+			"lines": [
+				{ "text": "Three: every node is already a subset. Record it.", "after": 0.8 },
+				{ "text": "Save a copy, because the path keeps changing.", "after": 0.4 },
+				{ "text": "Eight nodes, eight subsets, each exactly once.", "after": 0.8 }
+			]
+		},
+		{
+			"id": "recap",
+			"lines": [
+				{ "text": "Choose, explore, undo.", "caption": false },
+				{ "text": "Only look right.", "caption": false },
+				{ "text": "Record every node.", "after": 0.2, "caption": false },
+				{ "text": "Take it back, then try the next.", "caption": false }
+			]
+		}
+	]
+}

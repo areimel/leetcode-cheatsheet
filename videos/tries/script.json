@@ -1,0 +1,52 @@
+{
+	"slug": "tries",
+	"title": "Tries",
+	"seal": "字",
+	"poster": 25,
+	"scenes": [
+		{
+			"id": "hook",
+			"lead": 0.5,
+			"lines": [
+				{ "text": "Does any stored word start with \"da\"?", "say": "Does any stored word start with dee ay?", "after": 0.3 },
+				{ "text": "A hash set must check every word.", "after": 0.6 },
+				{ "text": "Three ideas let a trie check just two letters." }
+			]
+		},
+		{
+			"id": "paths",
+			"card": { "numeral": "I", "title": "Shared Paths", "sub": "tries, idea one", "color": "#d9776a" },
+			"lines": [
+				{ "text": "One: store each word one letter per node.", "after": 0.4 },
+				{ "text": "Words that start the same share one path.", "after": 1.0 }
+			]
+		},
+		{
+			"id": "prefix",
+			"card": { "numeral": "II", "title": "Walk the Prefix", "sub": "tries, idea two", "color": "#6fb0a2" },
+			"lines": [
+				{ "text": "Two: walk a prefix from the root.", "after": 0.2 },
+				{ "text": "Path exists? Then some word starts that way.", "after": 0.5 },
+				{ "text": "A missing letter means no word goes that way.", "after": 0.8 }
+			]
+		},
+		{
+			"id": "flag",
+			"card": { "numeral": "III", "title": "The Word Flag", "sub": "tries, idea three", "color": "#d7a03a" },
+			"lines": [
+				{ "text": "Three: a flag marks where a word ends.", "after": 0.3 },
+				{ "text": "Search walks the word, then checks the flag.", "after": 0.5 },
+				{ "text": "\"ca\" is a path, but not a word.", "say": "see ay is a path, but not a word.", "after": 1.0 }
+			]
+		},
+		{
+			"id": "recap",
+			"lines": [
+				{ "text": "Shared paths.", "caption": false },
+				{ "text": "Walk the prefix.", "caption": false },
+				{ "text": "The word flag.", "after": 0.2, "caption": false },
+				{ "text": "Insert, search, prefix: one walk from the root.", "caption": false }
+			]
+		}
+	]
+}

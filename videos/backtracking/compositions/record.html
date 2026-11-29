@@ -1,0 +1,52 @@
+<!-- III · Record Every Node: every node is already a subset; save a copy of the path at each one. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #record-code { left: 520px; top: 930px; font-size: 36px; }
+    #record-stamp { left: 760px; top: 440px; font-size: 48px; }
+  </style>
+  <div id="root" data-composition-id="record" data-width="1080" data-height="1920">
+    <div id="record-ground" class="lc-ground">
+      <div id="record-stage" class="lc-stage">
+        <div id="record-code" class="lc-code">res.append(<em>path[:]</em>)</div>
+        <div id="record-stamp" class="lc-stamp">8 = 2³</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('record'), S = '#record-stage';
+      LC.backdrop('#record-ground', 'dawn');
+      LC.screen(tl, '#record-ground', { from: 'up' });
+      const N = [['e', '[ ]', 540, 480], [1, '1', 260, 650], [2, '2', 620, 650], [3, '3', 900, 650], [12, '1,2', 160, 820], [13, '1,3', 360, 820], [23, '2,3', 720, 820], [123, '1,2,3', 160, 990]];
+      const G = LC.graph(S, { id: 'record-g', directed: true, size: 120, nodes: N.map(([key, label, x, y]) => ({ key, label, x, y })),
+        edges: [['e', 1], ['e', 2], ['e', 3], [1, 12], [1, 13], [2, 23], [12, 123]] });
+      N.forEach(([k, l]) => { G.node(k).style.fontSize = l.length > 3 ? '32px' : l.length > 1 ? '38px' : ''; });
+      // Start state: seven nodes built (no 3 yet), token on 2,3.
+      gsap.set(G.edge('e', 3), { clipPath: 'inset(-40% 100% -40% 0%)', opacity: 1 });
+      const res = LC.cells(S, { id: 'record-res', values: Array(8).fill(''), y: 1070, size: 108, index: false });
+      const tok = LC.token(S, { id: 'record-tok', size: 120 });
+      gsap.set(tok, { x: G.pos(23).x - tok._half, y: G.pos(23).y - tok._half });
+
+      // "every node is already a subset": 3 is built, then the nodes flash ochre in visit order and drop into the slots.
+      const a = c.t(0) + 0.05;
+      LC.tokenTo(tl, tok, G.pos(2), a, { dur: 0.35 });
+      LC.tokenTo(tl, tok, G.pos('e'), a + 0.4, { dur: 0.35 });
+      LC.draw(tl, G.edge('e', 3), a + 0.8);
+      LC.pop(tl, G.node(3), a + 1.0);
+      LC.pop(tl, res.all(), a + 1.15, { stagger: 0.03 });
+      LC.out(tl, tok, a + 1.55);
+      ['e', 1, 12, 123, 13, 2, 23, 3].forEach((k, i) => {
+        const t = a + 1.7 + i * 0.2;
+        LC.ink(tl, G.node(k), t, { bg: LC.C.ochre, fg: LC.C.ink, dur: 0.15 });
+        LC.setCell(tl, res, i, N.find((n) => n[0] === k)[1], t + 0.05, { dur: 0.18 });
+      });
+
+      // "save a copy": the line that copies the path.
+      LC.pop(tl, '#record-code', c.t(1) + 0.2);
+      // "eight nodes, eight subsets": 8 = 2^3 is stamped.
+      LC.stamp(tl, '#record-stamp', c.t(2) + 0.9, { from: 12, to: -4 });
+      window.__timelines['record'] = tl;
+    })();
+  </script>
+</template>

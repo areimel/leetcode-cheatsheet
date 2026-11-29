@@ -1,0 +1,112 @@
+{
+	"slug": "trees",
+	"title": "Trees",
+	"seal": "木",
+	"poster": 43,
+	"scenes": [
+		{
+			"id": "hook",
+			"lead": 0.5,
+			"lines": [
+				{
+					"text": "A tree is a node plus two smaller trees.",
+					"after": 0.6
+				},
+				{
+					"text": "Most tree problems fall to three ideas."
+				}
+			]
+		},
+		{
+			"id": "recursion",
+			"card": {
+				"numeral": "I",
+				"title": "Trust the Recursion",
+				"sub": "trees, idea one",
+				"color": "#d9776a"
+			},
+			"lines": [
+				{
+					"text": "One: ask each subtree for its answer.",
+					"after": 0.3
+				},
+				{
+					"text": "Empty answers zero; a leaf answers one.",
+					"after": 0.5
+				},
+				{
+					"text": "One plus the deeper side. Depth: three.",
+					"after": 0.8
+				}
+			]
+		},
+		{
+			"id": "levels",
+			"card": {
+				"numeral": "II",
+				"title": "One Level per Pass",
+				"sub": "trees, idea two",
+				"color": "#6fb0a2"
+			},
+			"lines": [
+				{
+					"text": "Two: for rows, use a queue.",
+					"after": 0.2
+				},
+				{
+					"text": "Read its size once: that many nodes, one level.",
+					"after": 0.6
+				},
+				{
+					"text": "Their children wait for the next pass.",
+					"after": 1.0
+				}
+			]
+		},
+		{
+			"id": "bounds",
+			"card": {
+				"numeral": "III",
+				"title": "Carry the Bounds",
+				"sub": "trees, idea three",
+				"color": "#d7a03a"
+			},
+			"lines": [
+				{
+					"text": "Three: in a search tree, parent checks are not enough.",
+					"after": 0.3
+				},
+				{
+					"text": "Six is left of fifteen, but right of ten.",
+					"after": 0.5
+				},
+				{
+					"text": "Pass the range down: six needs ten to fifteen.",
+					"after": 1.0
+				}
+			]
+		},
+		{
+			"id": "recap",
+			"lines": [
+				{
+					"text": "Trust the recursion.",
+					"caption": false
+				},
+				{
+					"text": "One level per pass.",
+					"caption": false
+				},
+				{
+					"text": "Carry the bounds.",
+					"after": 0.2,
+					"caption": false
+				},
+				{
+					"text": "Small trees answer for the big one.",
+					"caption": false
+				}
+			]
+		}
+	]
+}

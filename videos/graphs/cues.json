@@ -1,0 +1,195 @@
+{
+	"total": 54.478,
+	"scenes": {
+		"hook": {
+			"start": 0,
+			"duration": 11.551,
+			"lines": [
+				{
+					"text": "This grid of oranges is secretly a graph.",
+					"start": 0.5,
+					"end": 3.373
+				},
+				{
+					"text": "Walk it without marking, and you circle forever.",
+					"start": 4.123,
+					"end": 7.074
+				},
+				{
+					"text": "Three ideas make the walk safe and short.",
+					"start": 8.024,
+					"end": 10.851
+				}
+			]
+		},
+		"neighbours": {
+			"start": 11.551,
+			"duration": 9.154,
+			"lines": [
+				{
+					"text": "One: a cell's neighbours are the four around it.",
+					"start": 0.9,
+					"end": 3.729
+				},
+				{
+					"text": "Rot moves only along those links, once a minute.",
+					"start": 4.479,
+					"end": 7.654
+				}
+			]
+		},
+		"mark": {
+			"start": 20.705,
+			"duration": 10.246,
+			"lines": [
+				{
+					"text": "Two: mark a cell the moment it joins the queue.",
+					"start": 0.9,
+					"end": 3.879
+				},
+				{
+					"text": "Two rotten oranges touch the centre. It joins once.",
+					"start": 4.829,
+					"end": 8.546
+				}
+			]
+		},
+		"minutes": {
+			"start": 30.951,
+			"duration": 12.701,
+			"lines": [
+				{
+					"text": "Three: each pass over the queue is one minute.",
+					"start": 0.9,
+					"end": 3.708
+				},
+				{
+					"text": "The first arrival at a cell is the shortest way.",
+					"start": 4.458,
+					"end": 7.589
+				},
+				{
+					"text": "The last orange rots at minute four.",
+					"start": 8.539,
+					"end": 11.001
+				}
+			]
+		},
+		"recap": {
+			"start": 43.652,
+			"duration": 9.226,
+			"lines": [
+				{
+					"text": "Spot the graph.",
+					"start": 0.9,
+					"end": 1.957
+				},
+				{
+					"text": "Mark when you add.",
+					"start": 2.307,
+					"end": 3.501
+				},
+				{
+					"text": "Levels are minutes.",
+					"start": 3.851,
+					"end": 5.151
+				},
+				{
+					"text": "Mark once, then spread one ring at a time.",
+					"start": 5.701,
+					"end": 8.526
+				}
+			]
+		}
+	},
+	"lines": [
+		{
+			"text": "This grid of oranges is secretly a graph.",
+			"start": 0.5,
+			"end": 3.373,
+			"scene": "hook"
+		},
+		{
+			"text": "Walk it without marking, and you circle forever.",
+			"start": 4.123,
+			"end": 7.074,
+			"scene": "hook"
+		},
+		{
+			"text": "Three ideas make the walk safe and short.",
+			"start": 8.024,
+			"end": 10.851,
+			"scene": "hook"
+		},
+		{
+			"text": "One: a cell's neighbours are the four around it.",
+			"start": 12.451,
+			"end": 15.28,
+			"scene": "neighbours"
+		},
+		{
+			"text": "Rot moves only along those links, once a minute.",
+			"start": 16.03,
+			"end": 19.205,
+			"scene": "neighbours"
+		},
+		{
+			"text": "Two: mark a cell the moment it joins the queue.",
+			"start": 21.605,
+			"end": 24.583,
+			"scene": "mark"
+		},
+		{
+			"text": "Two rotten oranges touch the centre. It joins once.",
+			"start": 25.533,
+			"end": 29.251,
+			"scene": "mark"
+		},
+		{
+			"text": "Three: each pass over the queue is one minute.",
+			"start": 31.851,
+			"end": 34.659,
+			"scene": "minutes"
+		},
+		{
+			"text": "The first arrival at a cell is the shortest way.",
+			"start": 35.409,
+			"end": 38.539,
+			"scene": "minutes"
+		},
+		{
+			"text": "The last orange rots at minute four.",
+			"start": 39.489,
+			"end": 41.952,
+			"scene": "minutes"
+		},
+		{
+			"text": "Spot the graph.",
+			"start": 44.552,
+			"end": 45.609,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Mark when you add.",
+			"start": 45.959,
+			"end": 47.152,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Levels are minutes.",
+			"start": 47.502,
+			"end": 48.803,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Mark once, then spread one ring at a time.",
+			"start": 49.353,
+			"end": 52.178,
+			"scene": "recap",
+			"caption": false
+		}
+	]
+}

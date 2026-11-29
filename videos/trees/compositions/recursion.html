@@ -1,0 +1,59 @@
+<!-- I · Trust the Recursion: each subtree answers for itself; depth = 1 + the deeper side. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #recursion-depth { position: absolute; left: 0; top: 1080px; width: 1080px; display: flex; justify-content: center; }
+    #recursion-depth .lc-stamp { position: static; font-size: 54px; padding: 8px 26px 12px; }
+    .lc-gnote.recursion-num { font-size: 44px; font-weight: 700; }
+  </style>
+  <div id="root" data-composition-id="recursion" data-width="1080" data-height="1920">
+    <div id="recursion-ground" class="lc-ground">
+      <div id="recursion-stage" class="lc-stage">
+        <div id="recursion-depth"><div id="recursion-stamp" class="lc-stamp">depth 3</div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('recursion'), S = '#recursion-stage';
+      LC.backdrop('#recursion-ground', 'dusk');
+      LC.screen(tl, '#recursion-ground', { from: 'left' });
+      const T = LC.tree(S, { id: 'recursion-t', values: [10, 5, 15, null, null, 6, 20], y: 440, width: 600, levelGap: 230, size: 120 });
+      const tok = LC.token(S, { id: 'recursion-tok', size: 120 });
+      const p = (i) => T.pos(i), coral = { bg: LC.C.coral, fg: LC.C.ink };
+      // number labels sit beside a node, on the side away from its edges
+      const num = (id, text, i, dx, dy) => LC.label(S, { id, text, x: p(i).x + dx, y: p(i).y + dy, color: LC.C.ink }).classList.add('recursion-num') || '#' + id;
+      const q5 = num('recursion-q5', '?', 1, -112, 0), q15 = num('recursion-q15', '?', 2, 112, -30);
+      const a5 = num('recursion-a5', '1', 1, -112, 0), a6 = num('recursion-a6', '1', 5, -112, 0), a20 = num('recursion-a20', '1', 6, 112, 0);
+      const a15 = num('recursion-a15', '2', 2, 112, -30), a10 = num('recursion-a10', '3', 0, 112, -10);
+
+      // "ask each subtree": the token lands on the root, then a question on each child.
+      gsap.set(tok, { x: p(0).x - tok._half, y: p(0).y - tok._half });
+      LC.pop(tl, tok, c.t(0) + 0.15);
+      LC.pop(tl, q5, c.t(0) + 1.2);
+      LC.pop(tl, q15, c.t(0) + 1.5);
+
+      // "empty is zero, a leaf is one": leaves ink one after another, each answers 1.
+      const step = Math.min(0.55, (c.end(1) - c.t(1) - 1.4) / 2);
+      LC.out(tl, q5, c.t(1) + 1.15);
+      [[1, a5], [5, a6], [6, a20]].forEach(([i, a], k) => {
+        const t = c.t(1) + 1.2 + k * step;
+        LC.ink(tl, T.nodes[i], t, coral);
+        LC.pop(tl, a, t + 0.1);
+      });
+
+      // "one plus the deeper side": 15 answers 2; the deeper edge is re-drawn red; the root answers 3.
+      const t2 = c.t(2);
+      LC.out(tl, q15, t2 + 0.1);
+      LC.pop(tl, a15, t2 + 0.2);
+      LC.ink(tl, T.nodes[2], t2 + 0.2, coral);
+      const deep = T.edges[2].cloneNode(true);
+      deep.id = 'recursion-deep'; deep.style.color = LC.C.red; T.edges[2].parentNode.appendChild(deep);
+      LC.draw(tl, deep, t2 + 0.85, { dur: 0.4 });
+      LC.pop(tl, a10, t2 + 1.8);
+      LC.ink(tl, T.nodes[0], t2 + 1.8, coral);
+      LC.stamp(tl, '#recursion-stamp', t2 + 2.3);
+      window.__timelines['recursion'] = tl;
+    })();
+  </script>
+</template>

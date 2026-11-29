@@ -1,0 +1,37 @@
+<!-- I · Spot the Graph: a cell's four neighbours are its links; rot travels along them. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="neighbours" data-width="1080" data-height="1920">
+    <div id="neighbours-ground" class="lc-ground">
+      <div id="neighbours-stage" class="lc-stage"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('neighbours'), S = '#neighbours-stage';
+      LC.backdrop('#neighbours-ground', 'night');
+      LC.screen(tl, '#neighbours-ground', { from: 'left' });
+      const g = LC.grid(S, { id: 'nb-g', rows: 3, cols: 3, size: 200, y: 440, values: [[2, 1, 1], [1, 1, 0], [0, 1, 1]] });
+      ['RFF', 'FF.', '.FF'].forEach((row, r) => [...row].forEach((s, k) => {
+        if (s !== '.') gsap.set(g.cell(r, k), s === 'R' ? { backgroundColor: LC.C.indigo, color: LC.C.paper } : { backgroundColor: LC.C.ochre, color: LC.C.ink });
+      }));
+      const cur = LC.cursor(S, g, { id: 'nb-cur' });
+      gsap.set(cur, { x: g.pos(1, 1).x - 100, y: g.pos(1, 1).y - 100 });
+      const four = [[0, 1], [2, 1], [1, 0], [1, 2]].map(([r, k], i) => LC.link(S, g, { id: 'nb-l' + i, from: [1, 1], to: [r, k] }));
+      const rot = [[1, 0], [0, 1]].map(([r, k], i) => LC.link(S, g, { id: 'nb-r' + i, from: [0, 0], to: [r, k], color: '#f4ecd6' }));
+
+      // "four around it": the cursor lands on the centre, a link goes to each neighbour (even the empty one).
+      LC.pop(tl, cur, c.t(0) + 1.0);
+      const s0 = Math.min(0.4, (c.end(0) - c.t(0) - 1.5) / 4);
+      LC.draw(tl, four, c.t(0) + 1.5, { stagger: Math.max(0.2, s0) });
+
+      // "Rot moves only along those links": back to the rotten corner, its two links.
+      LC.out(tl, four, c.t(1) - 0.05);
+      LC.cursorTo(tl, cur, 0, 0, c.t(1) + 0.1);
+      LC.draw(tl, rot, c.t(1) + 0.7, { stagger: 0.45 });
+      window.__timelines['neighbours'] = tl;
+    })();
+  </script>
+</template>

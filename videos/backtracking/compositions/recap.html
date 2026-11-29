@@ -1,0 +1,59 @@
+<!-- Recap: the three steps named in rows, then the whole tree folds in under the title and the seal. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #recap-title { position: absolute; left: 108px; top: 330px; }
+    #recap-seal { position: absolute; left: 800px; top: 330px; width: 132px; height: 132px; font-size: 88px; }
+    #recap-tree { position: absolute; inset: 0; }
+    .recap-row { position: absolute; left: 108px; display: flex; align-items: center; gap: 30px; }
+    .recap-row p { font: 500 56px/1 var(--lc-serif); letter-spacing: 0.02em; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="recap" data-width="1080" data-height="1920">
+    <div id="recap-ground" class="lc-ground">
+      <div id="recap-stage" class="lc-stage">
+        <h1 id="recap-title" class="lc-title">Backtracking</h1>
+        <div id="recap-seal" class="lc-seal">戻</div>
+        <div id="recap-tree"></div>
+        <div id="recap-r0" class="recap-row" style="top: 500px"><div class="lc-chip" style="--c: #d9776a">I</div><p>Choose, explore, undo</p></div>
+        <div id="recap-r1" class="recap-row" style="top: 700px"><div class="lc-chip" style="--c: #6fb0a2">II</div><p>Only look right</p></div>
+        <div id="recap-r2" class="recap-row" style="top: 900px"><div class="lc-chip" style="--c: #d7a03a">III</div><p>Record every node</p></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), c = LC.scene('recap'), S = '#recap-stage';
+      LC.backdrop('#recap-ground', 'paper');
+      LC.screen(tl, '#recap-ground', { from: 'down' });
+      const row = (i) => tl.fromTo(`#recap-r${i}`, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: 'expo.out' }, c.t(i));
+      const muted = { bg: '#d6cba9', fg: '#5a5247' };
+
+      // Row I: a mini node going down and back up.
+      const V = LC.graph(S, { id: 'recap-v', directed: true, size: 44, nodes: [{ key: 'a', x: 830, y: 520, label: '' }, { key: 'b', x: 900, y: 590, label: '' }, { key: 'c', x: 970, y: 520, label: '' }], edges: [['a', 'b'], ['b', 'c']] });
+      row(0); LC.pop(tl, Object.values(V.nodes), c.t(0) + 0.15, { stagger: 0.1 }); LC.draw(tl, V.edges, c.t(0) + 0.5, { stagger: 0.35 });
+      // Row II: nums with a start tag on 2 and 1 greyed out.
+      const n = LC.cells(S, { id: 'recap-n', values: [1, 2, 3], y: 725, x: 760, size: 56, index: false });
+      const st = LC.label(S, { id: 'recap-st', text: 'start', x: n.cx(1), y: 725 + 56 + 36, color: LC.C.teal });
+      row(1); LC.pop(tl, n.all(), c.t(1) + 0.1, { stagger: 0.06 }); LC.ink(tl, n.cells[1], c.t(1) + 0.4, { bg: LC.C.teal, fg: LC.C.ink });
+      LC.ink(tl, n.cells[0], c.t(1) + 0.5, muted); LC.blurIn(tl, st, c.t(1) + 0.5);
+      // Row III: eight small ochre tiles.
+      const t8 = LC.cells(S, { id: 'recap-t', values: Array(8).fill(''), y: 920, x: 700, size: 34, gap: 6, index: false });
+      row(2); LC.pop(tl, t8.all(), c.t(2) + 0.1, { stagger: 0.05 }); LC.ink(tl, t8.cells, c.t(2) + 0.4, { bg: LC.C.ochre, fg: LC.C.ink });
+
+      // "Take it back, then try the next": the rows fold away, the whole tree (small, no labels) settles under the title.
+      const N = [['e', 540, 480], [1, 260, 650], [2, 620, 650], [3, 900, 650], [12, 160, 820], [13, 360, 820], [23, 720, 820], [123, 160, 990]];
+      const G = LC.graph('#recap-tree', { id: 'recap-g', directed: true, size: 120, nodes: N.map(([key, x, y]) => ({ key, x, y, label: '' })),
+        edges: [['e', 1], ['e', 2], ['e', 3], [1, 12], [1, 13], [2, 23], [12, 123]] });
+      gsap.set('#recap-tree', { scale: 0.8, transformOrigin: '540px 735px', y: 100 });
+      LC.ink(tl, Object.values(G.nodes), 0, { bg: LC.C.ochre, fg: LC.C.ink, dur: 0.01 });
+      const fold = c.t(3) - 0.05;
+      ['#recap-r0', '#recap-r1', '#recap-r2'].forEach((r, i) => LC.out(tl, r, fold + i * 0.08));
+      LC.out(tl, [...V.all(), ...n.all(), st, ...t8.all()], fold);
+      LC.blurIn(tl, '#recap-title', c.t(3) + 0.3, { dur: 0.3 });
+      LC.pop(tl, Object.values(G.nodes), c.t(3) + 0.6, { stagger: 0.07 });
+      LC.draw(tl, G.edges, c.t(3) + 0.7, { stagger: 0.07 });
+      LC.stamp(tl, '#recap-seal', c.end(3) - 0.25, { from: 16, to: 5 });
+      window.__timelines['recap'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,206 @@
+{
+	"total": 53.279,
+	"scenes": {
+		"hook": {
+			"start": 0,
+			"duration": 10.658,
+			"lines": [
+				{
+					"text": "Does any stored word start with \"da\"?",
+					"start": 0.5,
+					"end": 2.819
+				},
+				{
+					"text": "A hash set must check every word.",
+					"start": 3.469,
+					"end": 5.836
+				},
+				{
+					"text": "Three ideas let a trie check just two letters.",
+					"start": 6.786,
+					"end": 9.958
+				}
+			]
+		},
+		"paths": {
+			"start": 10.658,
+			"duration": 8.471,
+			"lines": [
+				{
+					"text": "One: store each word one letter per node.",
+					"start": 0.9,
+					"end": 3.465
+				},
+				{
+					"text": "Words that start the same share one path.",
+					"start": 4.215,
+					"end": 6.771
+				}
+			]
+		},
+		"prefix": {
+			"start": 19.129,
+			"duration": 11.652,
+			"lines": [
+				{
+					"text": "Two: walk a prefix from the root.",
+					"start": 0.9,
+					"end": 2.838
+				},
+				{
+					"text": "Path exists? Then some word starts that way.",
+					"start": 3.388,
+					"end": 6.257
+				},
+				{
+					"text": "A missing letter means no word goes that way.",
+					"start": 7.107,
+					"end": 10.152
+				}
+			]
+		},
+		"flag": {
+			"start": 30.78,
+			"duration": 11.594,
+			"lines": [
+				{
+					"text": "Three: a flag marks where a word ends.",
+					"start": 0.9,
+					"end": 3.264
+				},
+				{
+					"text": "Search walks the word, then checks the flag.",
+					"start": 3.914,
+					"end": 6.59
+				},
+				{
+					"text": "\"ca\" is a path, but not a word.",
+					"start": 7.44,
+					"end": 9.894
+				}
+			]
+		},
+		"recap": {
+			"start": 42.374,
+			"duration": 9.305,
+			"lines": [
+				{
+					"text": "Shared paths.",
+					"start": 0.9,
+					"end": 1.902
+				},
+				{
+					"text": "Walk the prefix.",
+					"start": 2.252,
+					"end": 3.398
+				},
+				{
+					"text": "The word flag.",
+					"start": 3.748,
+					"end": 4.894
+				},
+				{
+					"text": "Insert, search, prefix: one walk from the root.",
+					"start": 5.444,
+					"end": 8.605
+				}
+			]
+		}
+	},
+	"lines": [
+		{
+			"text": "Does any stored word start with \"da\"?",
+			"start": 0.5,
+			"end": 2.819,
+			"scene": "hook"
+		},
+		{
+			"text": "A hash set must check every word.",
+			"start": 3.469,
+			"end": 5.836,
+			"scene": "hook"
+		},
+		{
+			"text": "Three ideas let a trie check just two letters.",
+			"start": 6.786,
+			"end": 9.958,
+			"scene": "hook"
+		},
+		{
+			"text": "One: store each word one letter per node.",
+			"start": 11.558,
+			"end": 14.122,
+			"scene": "paths"
+		},
+		{
+			"text": "Words that start the same share one path.",
+			"start": 14.872,
+			"end": 17.429,
+			"scene": "paths"
+		},
+		{
+			"text": "Two: walk a prefix from the root.",
+			"start": 20.029,
+			"end": 21.966,
+			"scene": "prefix"
+		},
+		{
+			"text": "Path exists? Then some word starts that way.",
+			"start": 22.516,
+			"end": 25.385,
+			"scene": "prefix"
+		},
+		{
+			"text": "A missing letter means no word goes that way.",
+			"start": 26.235,
+			"end": 29.28,
+			"scene": "prefix"
+		},
+		{
+			"text": "Three: a flag marks where a word ends.",
+			"start": 31.68,
+			"end": 34.044,
+			"scene": "flag"
+		},
+		{
+			"text": "Search walks the word, then checks the flag.",
+			"start": 34.694,
+			"end": 37.371,
+			"scene": "flag"
+		},
+		{
+			"text": "\"ca\" is a path, but not a word.",
+			"start": 38.221,
+			"end": 40.674,
+			"scene": "flag"
+		},
+		{
+			"text": "Shared paths.",
+			"start": 43.274,
+			"end": 44.276,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Walk the prefix.",
+			"start": 44.626,
+			"end": 45.772,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "The word flag.",
+			"start": 46.122,
+			"end": 47.268,
+			"scene": "recap",
+			"caption": false
+		},
+		{
+			"text": "Insert, search, prefix: one walk from the root.",
+			"start": 47.818,
+			"end": 50.979,
+			"scene": "recap",
+			"caption": false
+		}
+	]
+}
